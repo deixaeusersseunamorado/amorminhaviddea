@@ -33,7 +33,7 @@ img,canvas{-webkit-user-drag:none;-webkit-touch-callout:none}
 .bubble:before{content:"";position:absolute;left:50%;top:calc(-4.5*var(--s));margin-left:calc(-3*var(--s));border:calc(3*var(--s)) solid transparent;border-bottom-color:var(--ink)}
 .bubble.dark{background:#1a0d14;color:#ffd0da;border-color:#ff2a52}
 .bubble.dark:before{border-bottom-color:#ff2a52}
-.hint{position:absolute;left:0;right:0;top:calc(178*var(--s));text-align:center;color:#fff;font-size:calc(5.8*var(--s));font-weight:700;text-shadow:0 calc(1*var(--s)) 0 rgba(0,0,0,.6)}
+.hint{position:absolute;left:calc(10*var(--s));right:calc(10*var(--s));top:calc(177*var(--s));text-align:center;color:#fff;font-size:calc(5.6*var(--s));font-weight:700;text-shadow:0 calc(1*var(--s)) 0 rgba(0,0,0,.6);background:rgba(28,16,26,.55);border-radius:calc(4*var(--s));padding:calc(1.4*var(--s)) calc(3*var(--s))}
 .chips{position:absolute;left:calc(8*var(--s));right:calc(8*var(--s));top:calc(192*var(--s));display:grid;grid-template-columns:1fr 1fr;gap:calc(5*var(--s))}
 .chip{font:inherit;font-weight:800;font-size:calc(7.2*var(--s));color:var(--ink);background:#fff;border:calc(1.2*var(--s)) solid var(--ink);border-radius:calc(5*var(--s));padding:calc(5.5*var(--s)) calc(2*var(--s));box-shadow:0 calc(1.8*var(--s)) 0 var(--ink);cursor:pointer}
 .chip:active{transform:translateY(calc(1.2*var(--s)));box-shadow:0 calc(.6*var(--s)) 0 var(--ink)}
@@ -289,6 +289,144 @@ function monsterTraicao(eyesOpen) {
   p.outline('#3a0612');
   return p;
 }
+
+// ---------- letrinhas 3x5 (pra escrever no saco e na embalagem) ----------
+var GLYPH = {
+  A: ['.#.', '#.#', '###', '#.#', '#.#'], R: ['##.', '#.#', '##.', '#.#', '#.#'], O: ['.#.', '#.#', '#.#', '#.#', '.#.'],
+  S: ['.##', '#..', '.#.', '..#', '##.'], '1': ['.#.', '##.', '.#.', '.#.', '###'], '0': ['###', '#.#', '#.#', '#.#', '###'],
+  '%': ['#.#', '..#', '.#.', '#..', '#.#']
+};
+function textP(p, str, x, y, c) {
+  for (var i = 0; i < str.length; i++) {
+    var gl = GLYPH[str[i]]; if (!gl) continue;
+    for (var r = 0; r < 5; r++) for (var q = 0; q < 3; q++) if (gl[r][q] === '#') p.px(x + i * 4 + q, y + r, c);
+  }
+}
+
+// ---------- monstrinhos engraçados (das brincadeiras) ----------
+function monsterVampiro(k) {
+  var p = new SP(52, 52, k || 1), cape = '#2a1f3d', lin = '#b8233e', face = '#e6e0f2', fsh = '#cbc1e2', hair = '#1d1628', suit = '#2b2540';
+  // capa aberta (asas)
+  p.poly([[26, 20], [2, 29], [6, 35], [2, 43], [10, 41], [12, 49], [26, 46]], cape);
+  p.poly([[26, 20], [50, 29], [46, 35], [50, 43], [42, 41], [40, 49], [26, 46]], cape);
+  p.poly([[26, 24], [8, 31], [11, 36], [8, 42], [14, 40], [16, 46], [26, 44]], lin);
+  p.poly([[26, 24], [44, 31], [41, 36], [44, 42], [38, 40], [36, 46], [26, 44]], lin);
+  // gola alta
+  p.poly([[13, 20], [8, 7], [21, 15]], cape); p.poly([[39, 20], [44, 7], [31, 15]], cape);
+  p.poly([[14, 18], [11, 10], [19, 15]], lin); p.poly([[38, 18], [41, 10], [33, 15]], lin);
+  // corpinho de terno, camisa e gravata borboleta
+  p.ellipse(26, 38, 10, 10, suit);
+  p.poly([[21, 29], [31, 29], [26, 38]], '#f4f0fa');
+  p.poly([[21, 28], [26, 30.5], [21, 33]], '#d92b4e'); p.poly([[31, 28], [26, 30.5], [31, 33]], '#d92b4e');
+  p.ellipse(21, 48, 3.6, 2, '#1a1424'); p.ellipse(31, 48, 3.6, 2, '#1a1424');
+  // cabeção, orelhas pontudas e topete
+  p.poly([[15, 16], [8, 8], [17, 12]], face); p.poly([[37, 16], [44, 8], [35, 12]], face);
+  p.ellipse(26, 18, 12, 11, face);
+  p.where(face, fsh, function (x, y) { return x > 32 && y > 17; });
+  p.ellipse(26, 8.5, 12, 5, hair); p.poly([[18.5, 10], [33.5, 10], [26, 16]], hair);
+  p.ellipse(22, 7, 3, 1.2, '#3a2c4e');
+  // olhos (sobrancelha levantada, cara de aprontando)
+  p.ellipse(21, 18.5, 3.2, 3.6, '#ffffff'); p.ellipse(31, 18.5, 3.2, 3.6, '#ffffff');
+  p.rect(21, 18, 2, 2.5, '#c2183b'); p.rect(30, 19, 2, 2.5, '#c2183b');
+  p.line(17, 13, 23, 12, hair); p.line(29, 14, 35, 15, hair);
+  // bochechinhas e sorrisão com dentinhos de vampiro
+  p.ellipse(17, 23, 2, 1.2, '#f3b6c8'); p.ellipse(35, 23, 2, 1.2, '#f3b6c8');
+  p.ellipse(26, 24, 6, 2.2, '#3a1626'); p.rect(20, 22, 12, 1.6, face);
+  p.poly([[21.5, 24], [24, 24], [22.8, 27.5]], '#ffffff'); p.poly([[28, 24], [30.5, 24], [29.2, 27.5]], '#ffffff');
+  return p.outline('#140c1c');
+}
+function monsterArroz(k) {
+  var p = new SP(50, 54, k || 1), bur = '#dcb77c', sh = '#c49a5e', dot = '#c9a46a', str = '#7a4a2a', rice = '#fffdf5';
+  // corpo de saco
+  p.ellipse(25, 34, 17, 17, bur); p.rect(8, 34, 34, 14, bur); p.ellipse(25, 48, 17, 3.5, bur);
+  p.rect(18, 11, 14, 6, sh);
+  p.where(bur, sh, function (x, y) { return x > 35 || y > 47; });
+  for (var y = 22; y < 50; y += 4) for (var x = 10 + (y % 8 === 2 ? 2 : 0); x < 40; x += 4) p.where(bur, dot, function (a, b) { return Math.floor(a) === x && Math.floor(b) === y; });
+  // remendinho
+  p.rect(33, 41, 5, 5, '#ecd3a0'); p.line(33, 41, 37, 41, '#a87c48'); p.line(33, 45, 37, 45, '#a87c48');
+  // amarração do saco + laço
+  p.rect(16, 15, 18, 2.4, str); p.ellipse(36.5, 16, 2.6, 1.8, str); p.ellipse(39.5, 14.5, 2.2, 1.6, str); p.line(35, 17, 37, 21, str);
+  // arroz saindo por cima (o cabelo dele kkk)
+  [[17, 9], [21, 6], [25, 4], [29, 6], [33, 9], [19, 12], [24, 9], [29, 10], [22, 3], [27, 1.5], [31, 3.5], [15, 12], [35, 12]].forEach(function (q, i) { p.ellipse(q[0], q[1], 2.6, 1.6, i % 4 === 0 ? '#f0eadb' : rice); });
+  // olhos bravinhos e boca gritando
+  p.ellipse(19, 25, 3.6, 4, '#ffffff'); p.ellipse(31, 25, 3.6, 4, '#ffffff');
+  p.rect(19, 25, 2, 3, '#2a1a10'); p.rect(30, 25, 2, 3, '#2a1a10');
+  p.line(14, 19, 22, 22, '#5a3418'); p.line(36, 19, 28, 22, '#5a3418');
+  p.ellipse(25, 33, 4.6, 3.2, '#5a2a1a'); p.ellipse(25, 34.6, 2.6, 1.2, '#ff7a8a');
+  // bracinho erguendo a colher de pau (com arroz)
+  p.ellipse(8, 30, 3, 5, bur); p.ellipse(42, 33, 3, 5, sh);
+  p.line(6, 28, 3, 12, '#b07a40'); p.line(7, 28, 4, 12, '#b07a40'); p.ellipse(3.5, 9.5, 3.2, 4, '#c48a4a'); p.ellipse(3.5, 8.5, 2, 1.6, rice);
+  // pezinhos
+  p.ellipse(17, 51, 4.5, 2.2, '#b98f56'); p.ellipse(33, 51, 4.5, 2.2, '#b98f56');
+  var q = p.outline('#5a3a1e');
+  textP(q, 'ARROS', Math.round(24 * p.k) - 10, Math.round(40 * p.k), str);
+  return q;
+}
+function monsterCacau(k) {
+  var p = new SP(52, 56, k || 1), hair = '#2a160e', choc = '#4b2a1b', seg = '#6a3d28', hi = '#7d4b33';
+  // cabelão comprido atrás
+  p.ellipse(26, 17, 19, 14, hair); p.rect(7, 17, 9, 29, hair); p.rect(36, 17, 9, 29, hair);
+  p.ellipse(11, 46, 5, 3.5, hair); p.ellipse(41, 46, 5, 3.5, hair); p.ellipse(6, 38, 2.5, 4, hair); p.ellipse(46, 38, 2.5, 4, hair);
+  // barra de chocolate com quadradinhos
+  p.rect(14, 11, 24, 34, choc);
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 3; c++) { var x = 14 + c * 8, y = 11 + r * 8.5; p.rect(x, y, 8, 1, seg); p.rect(x, y, 1, 8.5, seg); p.rect(x + 1.5, y + 1.5, 3, 1, hi); }
+  // franja bagunçada
+  p.ellipse(26, 11, 13, 4.5, hair); p.poly([[14, 11], [17, 19], [20, 12]], hair); p.poly([[33, 12], [36, 20], [38, 11]], hair); p.poly([[23, 13], [25, 17], [27, 13]], hair);
+  // embalagem vermelha 100%
+  p.rect(12, 36, 28, 12, '#d6403f'); p.rect(12, 35, 28, 2, '#d9d9e6'); p.rect(12, 46, 28, 2, '#a82f2f');
+  // óculos escuros e sorriso de canto
+  p.rect(16, 20, 8, 4, '#111111'); p.rect(28, 20, 8, 4, '#111111'); p.rect(24, 21, 4, 1, '#111111');
+  p.rect(17, 21, 2, 1, '#ffffff'); p.rect(29, 21, 2, 1, '#ffffff');
+  p.line(21, 30, 30, 29, '#24120a'); p.px(30, 28, '#24120a');
+  // bracinhos (um fazendo muque) e perninhas
+  p.line(14, 27, 6, 33, choc); p.ellipse(5, 34, 2.2, 2.2, choc);
+  p.line(38, 27, 45, 21, choc); p.ellipse(46, 19.5, 2.4, 2.4, choc);
+  p.rect(19, 48, 3, 5, choc); p.rect(30, 48, 3, 5, choc); p.ellipse(19.5, 53.5, 3.4, 1.6, '#1a0d08'); p.ellipse(32.5, 53.5, 3.4, 1.6, '#1a0d08');
+  var q = p.outline('#1e0f08');
+  textP(q, '100%', Math.round(18 * p.k), Math.round(39.5 * p.k), '#ffffff');
+  return q;
+}
+function monsterKorretor(k) {
+  var p = new SP(48, 56, k || 1), body = '#2d3040', rim = '#4a5068', scr = '#d8ecff', ink = '#22242e', red = '#e23c3c';
+  // celular com cara de nerd
+  p.rect(10, 4, 28, 46, body); p.rect(11, 3, 26, 1, body); p.rect(11, 50, 26, 1, body); p.rect(10, 5, 1, 44, rim);
+  p.rect(12, 8, 24, 37, scr); p.rect(20, 8, 8, 2, body);
+  // óculos redondos
+  p.ellipse(19, 17, 4.4, 4.4, ink); p.ellipse(19, 17, 3.1, 3.1, '#ffffff');
+  p.ellipse(29, 17, 4.4, 4.4, ink); p.ellipse(29, 17, 3.1, 3.1, '#ffffff'); p.rect(23, 16, 2, 1, ink);
+  p.rect(18, 17, 2, 2, ink); p.rect(28, 17, 2, 2, ink);
+  p.line(14, 11, 21, 10, ink); p.line(27, 10, 34, 11, ink);
+  // dentinhos de nerd
+  p.rect(20, 24, 8, 3, ink); p.rect(22, 24, 2, 2, '#ffffff'); p.rect(24.5, 24, 2, 2, '#ffffff');
+  // sublinhado vermelho de "erro"
+  for (var x = 14; x < 34; x++) p.px(x, 29 + (x % 2), red);
+  // tecladinho
+  for (var r = 0; r < 3; r++) for (var c = 0; c < 7; c++) p.rect(13 + c * 3.1, 33 + r * 3, 2, 2, '#9fb6d6');
+  p.rect(17, 42, 14, 1.6, '#9fb6d6');
+  // braço com caneta vermelha erguida + outro braço
+  p.line(10, 26, 4, 32, body); p.ellipse(3.5, 33, 2, 2, body);
+  p.line(38, 24, 42, 16, body); p.ellipse(42.5, 15.5, 2, 2, body);
+  p.line(43, 15, 45, 3, red); p.line(44, 15, 46, 3, red); p.rect(44, 1, 2, 2, '#b02a2a'); p.px(43, 16, ink);
+  // perninhas
+  p.rect(16, 50, 3, 4, body); p.rect(29, 50, 3, 4, body); p.ellipse(17, 54, 3, 1.5, ink); p.ellipse(31, 54, 3, 1.5, ink);
+  return p.outline('#151722');
+}
+// ---------- coisinhas do mapa ----------
+function impala() {   // impala 70 preti
+  var p = new Painter(38, 16), blk = '#141218', glass = '#5a6a94', chrome = '#c9c9d4';
+  p.rect(1, 7, 36, 5, blk); p.rect(3, 6, 32, 1, blk); p.rect(29, 6, 7, 1, blk);
+  p.poly([[9, 7], [12.5, 1.5], [24, 1.5], [28, 7]], blk);
+  p.poly([[11, 6.5], [13.4, 2.6], [17.6, 2.6], [17.6, 6.5]], glass); p.poly([[19, 6.5], [19, 2.6], [23.2, 2.6], [26.2, 6.5]], glass);
+  p.rect(2, 9, 34, 1, '#2c2a38'); p.rect(0, 9, 2, 2, chrome); p.rect(36, 9, 2, 2, chrome);
+  p.px(37, 7, '#fff3a6'); p.px(0, 7, '#ff2a52');
+  p.circle(9, 12.5, 2.8, '#050407'); p.circle(29, 12.5, 2.8, '#050407'); p.px(9, 12, '#8a8a96'); p.px(29, 12, '#8a8a96');
+  return p.canvas();
+}
+function starP(size, col, dark) {
+  var p = new Painter(size, size), c = (size - 1) / 2, pts = [];
+  for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? size * 0.22 : size * 0.5; pts.push([c + 0.5 + Math.cos(a) * r, c + 0.6 + Math.sin(a) * r]); }
+  p.poly(pts, col); p.outline(dark); return p;
+}
 </script>
 <script>(function () {
   'use strict';
@@ -301,24 +439,41 @@ function monsterTraicao(eyesOpen) {
     'verdoka 🤍',
     'lembra kando eo falei ke a gente ia cacar monstro de noite?',
     'entao… xegou a hora 😼',
-    'uns sentimento ruim kebraram o nosso coracao em 4 pedaço 😿',
-    'kada monstro ficou kum um pedasso',
-    'vosse vense eles kom as palavra boa. as ruim vosse ignora',
+    'uns sentimento ruim kebraram o nosso coracao 😿',
+    'mas premero a gente ten ke cacar os monstrinho bobo das nossa brincadeira kkkk',
+    'vosse vense eles kom as palavra serta. as errada vosse ignora',
     'eo to te esperando no final 🤍'
   ];
-  var PREFINAL = ['esse ultimo monstro… fui eo ke criei 😔', 'a culpa e toda mea', 'mas eo kero mt acaba kom ele'];
+  var MIDWAY = [
+    'kkkkk vosse e muito boa nisso 😼',
+    'agora vem os monstro de verdade…',
+    'os sentimento ruim kebraram o nosso coracao em 4 pedaço',
+    'kada um ficou kum um pedasso',
+    'eo to kum vosse 🤍'
+  ];
+  var PREFINAL = ['esse último monstro… fui eu q criei', 'a culpa é toda minha', 'mas eu quero muito acabar com ele'];
   var ENDING = ['vosse konseguiu 🤍', 'nosso coracao ta inteiro dnv', 'agora le isso ake ke eo escrevi pra vosse 😿'];
+  // lembranças: frases reais da conversa (uma no caminho de cada monstro)
   var MEMS = [
+    { date: '18/11', lines: [['jotave', 'ndv parsa ja te falei ke te levo no meu impala'], ['você', 'na volta voke podi'], ['jotave', 'e vo musar meu nome pra Winchester'], ['você', 'pagar um sorvete']] },
+    { date: '17/08', lines: [['jotave', 'kome direito'], ['jotave', 'tem ke comer'], ['jotave', 'mais arros']] },
+    { date: '19/09', lines: [['jotave', 'poh franjatortinhadechoklatu'], ['você', 'poh cabeludecacau100%amargo']] },
+    { date: '15/10', lines: [['jotave', 'i not spek porteguisekkkj']] },
     { date: '17/08', lines: [['jotave', 'sabea bea ke eu te amo'], ['você', 'euu te amo']] },
     { date: '01/10', lines: [['você', 'sinhora ouriça falou que você é lindu']] },
-    { date: '19/09', lines: [['jotave', 'poh franjatortinhadechoklatu'], ['você', 'poh cabeludecacau100%amargo']] },
+    { date: '09/10', lines: [['jotave', 'a melhor namorka do niverso'], ['você', 'eu te amo, melhor namoreco do universo']] },
     { date: '24/09', lines: [['jotave', 'sdds do que a gente não viveu ainda']] }
   ];
+  // 4 monstrinhos das brincadeiras + 4 sentimentos ruins
   var BOSSES = [
-    { name: 'insegurança', place: 'bosque da insegurança', taunt: 'e se não for pra sempre…?', good: ['confiança', 'carinho', 'presença'], bad: ['dúvida', 'medo', 'comparação'], hurt: ['ai…', 'para…', 'nããão…'], laugh: 'hehe… essa me deixa maior', bg: ['#22362c', '#4f8a5e'], ground: '#3d6b4a' },
+    { name: 'o vampiro', place: 'estrada do impala', taunt: 'ninguém caça vampiro sem o kit certo! 🦇', hint: 'toque nas 3 koisa do nosso kit de kaça ✦', good: ['impala 70 preti', 'Winchester', 'sorvete na volta'], bad: ['patinete', 'guarda-chuva', 'alface'], hurt: ['ai! isso é kit de caçador de verdade 😱', 'não! esse kit não!! 😨', 'tá bom… eu vou embora voando 🦇'], laugh: 'kkkk isso não assusta nem morcego', bg: ['#14122e', '#4a3a78'], ground: '#2a2846', fun: true, fx: 'bats', win: 'vampiro caçado! 🦇', conf: ['#ffffff', '#b8233e', '#cdbfe8'] },
+    { name: 'o saquinho de arroz', place: 'plantação de arros', taunt: 'JÁ KOMEU?? tem ke kome mais arros!! 🍚', hint: 'toque nas 3 ke o jotave sempre pergunta ✦', good: ['kade vos?', 'komeu?', 'bebeu agua?'], bad: ['pagou o boleto?', 'lavou a louça?', 'fez a lição?'], hurt: ['é… ele pergunta isso mesmo 🍚', 'ok ok… ele cuida de você 🥺', 'tá bom… mas kome direitinho viu 🍚'], laugh: 'isso o jotave nunca perguntou kkkk', bg: ['#b9772e', '#f3cf86'], ground: '#9a6430', fun: true, fx: 'rice', win: 'saquinho de arroz vencido! 🍚', conf: ['#fffdf5', '#dcb77c', '#ffffff'] },
+    { name: 'cabeludecacau100%amargo', place: 'rio de chocolate', taunt: 'kem é a franjatortinhadechoklatu aki?? 😼', hint: 'toque nos 3 apelido ke o jotave te deu ✦', good: ['verdoka', 'beascoita', 'pankeca'], bad: ['colega', 'madame', 'chefia'], hurt: ['ei… esse apelido é fofo 😳', 'para… tô derretendo 😵', 'tá bom… a franja é linda 🍫'], laugh: 'ele nunca te chamou disso kkkk', bg: ['#3b2216', '#b8735a'], ground: '#5a3424', fun: true, fx: 'choco', win: 'o cabeludo derreteu! 🍫', conf: ['#4b2a1b', '#7d4b33', '#d6403f'] },
+    { name: 'korretor automátiko', place: 'kaderno do korretor', taunt: 'é VOCÊ, não VOSSE!! 🤓 deixa eu corrigir isso…', hint: 'toque nas 3 do jeito ke o jotave escreve ✦', good: ['vosse', 'kero', 'nunk'], bad: ['você', 'quero', 'nunca'], hurt: ['ISSO NEM EXISTE… 😵', 'com K??? 🤯', 'tá bom… vosse venceu… VOSSE kkkk 📵'], laugh: 'isso! português certinho 🤓', bg: ['#24406e', '#7fb2e5'], ground: '#2f4f7a', fun: true, fx: 'redx', win: 'korretor desligado! 📵', conf: ['#e23c3c', '#ffffff', '#9fb6d6'] },
+    { name: 'insegurança', place: 'bosque da insegurança', taunt: 'e se não for pra sempre…?', good: ['confiança', 'carinho', 'presença'], bad: ['dúvida', 'medo', 'comparação'], hurt: ['ai…', 'para…', 'nããão…'], laugh: 'hehe… essa me deixa maior', bg: ['#22362c', '#4f8a5e'], ground: '#3d6b4a', tremble: true },
     { name: 'ciúme', place: 'lago do ciúme', taunt: 'com quem será que tá falando agora…?', good: ['respeito', 'conversa', 'liberdade'], bad: ['controle', 'desconfiança', 'cobrança'], hurt: ['ugh…', 'hmpf…', 'nãão!'], laugh: 'isso… me alimenta 👀', bg: ['#16324a', '#3f86b4'], ground: '#2c5f80' },
-    { name: 'raiva', place: 'vulcão da raiva', taunt: 'GRITA! fala sem pensar!', good: ['calma', 'paciência', 'abraço'], bad: ['grito', 'orgulho', 'rancor'], hurt: ['grr…', 'argh!', 'nããão…'], laugh: 'ISSO! MAIS FOGO!', bg: ['#2e0f0f', '#b8452e'], ground: '#5a2a22' },
-    { name: 'traição', place: 'castelo da traição', taunt: 'vocês nunca mais vão juntar esse coração.', good: ['verdade', 'arrependimento', 'mudança'], bad: ['mentira', 'segredo', 'indiferença'], hurt: ['…', 'NÃO…', 'impossível…'], laugh: 'isso… isso me deixa mais forte', bg: ['#050306', '#24091a'], ground: '#140810', final: true }
+    { name: 'raiva', place: 'vulcão da raiva', taunt: 'GRITA! fala sem pensar!', good: ['calma', 'paciência', 'abraço'], bad: ['grito', 'orgulho', 'rancor'], hurt: ['grr…', 'argh!', 'nããão…'], laugh: 'ISSO! MAIS FOGO!', bg: ['#2e0f0f', '#b8452e'], ground: '#5a2a22', smoke: true },
+    { name: 'você sabe o que fiz', place: 'castelo sombrio', taunt: 'vocês nunca mais vão juntar esse coração.', good: ['verdade', 'arrependimento', 'mudança'], bad: ['mentira', 'segredo', 'indiferença'], hurt: ['…', 'NÃO…', 'impossível…'], laugh: 'isso… isso me deixa mais forte', bg: ['#050306', '#24091a'], ground: '#140810', final: true }
   ];
   var LETTER_HEAD = 'eu sempre vou te amar, independente de tudo, meu amor';
   var LETTER = [
@@ -486,6 +641,7 @@ function monsterTraicao(eyesOpen) {
     win: function () { [523, 659, 784, 1046].forEach(function (f, i) { A.tone(f, 0.16, 'square', 0.045, null, i * 0.1); }); },
     piece: function () { [784, 988, 1175, 1568].forEach(function (f, i) { A.tone(f, 0.14, 'triangle', 0.06, null, i * 0.08); }); },
     boom: function () { A.tone(110, 0.8, 'sawtooth', 0.06, 35); },
+    boing: function () { A.tone(260, 0.22, 'square', 0.035, 620); A.tone(620, 0.18, 'square', 0.03, 300, 0.16); },
     chime: function () { [1046, 1318, 1568, 2093].forEach(function (f, i) { A.tone(f, 0.6, 'sine', 0.05, null, i * 0.2); }); }
   };
   A.startDrone = function () {
@@ -521,16 +677,23 @@ function monsterTraicao(eyesOpen) {
     heartBig: heartC(30).canvas(), heartMid: heartC(14).canvas(), heartHud: heartC(6).canvas(),
     heartHudOff: heartP(6, '#4a3846', '#5a4656', '#1a1018').canvas(),
     halves: splitHeart(heartC(30), 0),
-    boss: [monsterInseguranca(1.5).canvas(), monsterCiume(1.45).canvas(), monsterRaiva(1.45).canvas(), monsterTraicao(true).canvas()],
-    trBlink: monsterTraicao(false).canvas()
+    boss: [monsterVampiro(1.45).canvas(), monsterArroz(1.4).canvas(), monsterCacau(1.38).canvas(), monsterKorretor(1.4).canvas(),
+           monsterInseguranca(1.5).canvas(), monsterCiume(1.45).canvas(), monsterRaiva(1.45).canvas(), monsterTraicao(true).canvas()],
+    trBlink: monsterTraicao(false).canvas(),
+    starHud: starP(7, '#ffd84a', '#8a5a14').canvas(), starHudOff: starP(7, '#4a3846', '#1a1018').canvas(), starMid: starP(13, '#ffd84a', '#a8741a').canvas(),
+    impala: impala()
   };
 
   // ---------- mapa (desenhado pixel a pixel) ----------
-  var WP = [[90, 306], [66, 288], [46, 258], [70, 238], [104, 226], [116, 202], [94, 180], [66, 164], [52, 134], [78, 108], [100, 88], [90, 64]];
-  var NODES = [2, 5, 8, 11];
-  var LABELS = [[112, 256], [150, 212], [114, 128], [142, 78]];
+  var WPB = [[90, 306], [66, 288], [46, 258], [70, 238], [104, 226], [116, 202], [94, 180], [66, 164], [52, 134], [78, 108], [100, 88], [90, 64]];
+  var NODESB = [2, 5, 8, 11];
+  var LABELSB = [[112, 256], [150, 212], [114, 128], [142, 78]];
+  var WPA = [[90, 308], [110, 292], [122, 270], [104, 252], [74, 240], [56, 220], [66, 200], [98, 190], [122, 172], [122, 150], [96, 128], [66, 116], [52, 96], [70, 76], [98, 62], [100, 44], [90, 24]];
+  var NODESA = [2, 5, 10, 13], EXITA = 16;
+  var LABELSA = [[58, 262], [124, 214], [146, 117], [132, 84]];
   function rnd(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
-  function buildMap() {
+  function buildMapB() {
+    var WP = WPB;
     var p = new Painter(W, H), R = rnd(7);
     function zone(x, y) {
       if (y < 54) return y < 18 ? '#140b22' : (y < 36 ? '#1b1030' : '#24153c');
@@ -582,13 +745,102 @@ function monsterTraicao(eyesOpen) {
     }
     return p.canvas();
   }
-  var MAP = buildMap();
+  function riverY(x) { return 148 + Math.sin(x / 14) * 3; }
+  function buildMapA() {
+    var p = new Painter(W, H), R = rnd(21), WP = WPA, i, k, a, b, n, s2;
+    function zc(z, x, y) {
+      if (z === 0) return y < 14 ? '#1b1030' : (y < 28 ? '#24153c' : '#2e1b4a');                                   // céu do portal
+      if (z === 1) return (y % 6 === 3) ? '#cfdcf2' : ((x === 14 || x === 15) ? '#f3b3b3' : '#fbf6ea');            // folha de caderno
+      if (z === 2) return ((x * 5 + y * 7) % 19 === 0) ? '#dcb78e' : '#e8c9a2';                                    // chão de caramelo
+      if (z === 3) return (y % 5 === 0) ? '#8cc773' : ((((x * 3 + y * 7) % 11) === 0) ? '#fffdf2' : '#a5d88a');   // plantação de arros
+      return ((x * 7 + y * 3) % 17 === 0) ? '#4e4278' : '#5b4d8a';                                                 // estrada de noite
+    }
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var top = 40 + Math.round(Math.sin(x / 6) * 1.5 + Math.sin(x / 2.3) * 0.8), bot = 112 + Math.round(Math.sin(x / 5) * 1.5 + Math.sin(x / 1.7) * 0.9);
+      var z = y < top ? 0 : (y < bot ? 1 : (y < 184 ? 2 : (y < 252 ? 3 : 4)));
+      if (y >= 178 && y < 190) z = R() < (y - 178) / 12 ? 3 : 2;            // caramelo → arrozal
+      if (y >= 246 && y < 258) z = R() < (y - 246) / 12 ? 4 : 3;            // arrozal → estrada
+      var c = zc(z, x, y);
+      if (z === 2 && y >= bot && y < bot + 2) c = '#c9a882';                // sombrinha do papel
+      p.px(x, y, c);
+    }
+    // estrelas do céu do portal e vagalumes da estrada
+    for (i = 0; i < 22; i++) p.px(Math.floor(R() * W), Math.floor(R() * 34), R() < 0.3 ? '#ffe9a8' : '#cdbfe8');
+    for (i = 0; i < 14; i++) p.px(Math.floor(R() * W), 262 + Math.floor(R() * 56), '#cfe86a');
+    // rio de chocolate
+    for (x = 0; x < W; x++) {
+      var cy = riverY(x);
+      for (y = Math.floor(cy - 8); y <= Math.ceil(cy + 8); y++) {
+        var d = y - cy; if (Math.abs(d) > 7.5) continue;
+        p.px(x, y, Math.abs(d) > 6.5 ? '#4a2a1b' : (d < -4 ? '#8a5538' : '#6b3f2a'));
+      }
+    }
+    for (i = 0; i < 30; i++) { var rx = Math.floor(R() * W); p.px(rx, Math.round(riverY(rx) + (R() - 0.5) * 8), '#7d4b33'); }
+    // pés de cacau
+    function cacau(x, y) {
+      p.rect(x - 1, y, 3, 6, '#7a4b35'); p.circle(x, y - 4, 6, '#2f7d43'); p.circle(x - 3, y - 6, 3.6, '#3f9a4f'); p.circle(x + 3, y - 3, 3.2, '#3f9a4f'); p.px(x - 3, y - 8, '#6fcf7a');
+      p.ellipse(x - 2.5, y + 1, 1.4, 2.2, '#c26a2a'); p.ellipse(x + 2.5, y + 2, 1.4, 2.2, '#a8541f'); p.ellipse(x + 4, y - 2, 1.2, 1.9, '#d98a3a');
+    }
+    [[22, 128], [40, 172], [166, 136], [152, 176], [10, 166]].forEach(function (t) { cacau(t[0], t[1]); });
+    // saquinhos de arroz e tigela
+    function saco(x, y) {
+      p.ellipse(x, y + 4, 5.5, 5.5, '#8a5e30'); p.ellipse(x, y + 4, 4.5, 4.6, '#dcb77c'); p.ellipse(x + 2, y + 6, 2.2, 2.4, '#c49a5e');
+      p.rect(x - 2, y - 2, 4, 3, '#c49a5e'); p.rect(x - 2, y, 5, 1, '#7a4a2a'); p.ellipse(x, y - 2.5, 2.6, 1.5, '#fffdf5');
+    }
+    [[152, 238], [162, 230], [24, 236], [142, 244]].forEach(function (t) { saco(t[0], t[1]); });
+    p.ellipse(140, 196, 8, 4, '#fffdf5'); p.ellipse(140, 198, 9, 4.5, '#3f6fb8', function (x, y, dx, dy) { return dy > 0; }); p.rect(132, 197, 17, 1, '#5a8fd6'); p.px(137, 194, '#f0e6d0'); p.px(142, 195, '#f0e6d0');
+    // caderno: x vermelhos de "erro" e um lápis
+    function xis(x, y) { p.line(x - 2, y - 2, x + 2, y + 2, '#e23c3c'); p.line(x - 2, y + 2, x + 2, y - 2, '#e23c3c'); }
+    [[150, 58], [26, 70], [36, 102], [158, 104], [122, 50], [30, 50]].forEach(function (t) { xis(t[0], t[1]); });
+    for (k = 0; k < 3; k++) p.line(131, 67 + k, 152, 57 + k, '#ffd84a');
+    p.line(131, 67, 152, 57, '#f2b73a'); p.rect(152, 56, 3, 4, '#ff9fbf'); p.rect(150, 56, 2, 4, '#b8b8c8'); p.poly([[131, 66], [131, 70], [126, 70]], '#e8c9a2'); p.px(126, 70, '#3b2430');
+    // caminho: estrada (noite), trilha (dia) e pedra (portal)
+    function blob(cx, cy, r, c) { p.circle(cx, cy, r, c); }
+    function kind(y) { return y > 250 ? 0 : (y < 44 ? 2 : 1); }
+    var BORD = ['#2c2740', '#b9925f', '#3a2448'], FILL = ['#3a3550', '#ead2a4', '#6d5466'];
+    for (k = 0; k + 1 < WP.length; k++) {
+      a = WP[k]; b = WP[k + 1]; n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]));
+      for (s2 = 0; s2 <= n; s2++) { var bx = a[0] + (b[0] - a[0]) * s2 / n, by = a[1] + (b[1] - a[1]) * s2 / n; blob(bx, by, kind(by) === 0 ? 5.4 : 4.2, BORD[kind(by)]); }
+    }
+    var dist = 0;
+    for (k = 0; k + 1 < WP.length; k++) {
+      a = WP[k]; b = WP[k + 1]; n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]));
+      for (s2 = 0; s2 <= n; s2++) {
+        bx = a[0] + (b[0] - a[0]) * s2 / n; by = a[1] + (b[1] - a[1]) * s2 / n;
+        blob(bx, by, kind(by) === 0 ? 4.3 : 3.1, FILL[kind(by)]);
+      }
+    }
+    for (k = 0; k + 1 < WP.length; k++) {   // faixa amarela tracejada na estrada
+      a = WP[k]; b = WP[k + 1]; n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]));
+      for (s2 = 0; s2 < n; s2++) { dist++; bx = a[0] + (b[0] - a[0]) * s2 / n; by = a[1] + (b[1] - a[1]) * s2 / n; if (by > 256 && dist % 8 < 3) p.px(bx, by, '#ffe07a'); }
+    }
+    // pontinha de madeira sobre o rio
+    p.rect(112, 138, 20, 21, '#7a4a22'); p.rect(114, 138, 16, 21, '#b07a40');
+    for (y = 139; y < 159; y += 3) p.rect(114, y, 16, 1, '#8a5a2a');
+    p.rect(112, 137, 2, 23, '#5a3418'); p.rect(130, 137, 2, 23, '#5a3418');
+    // poste de luz e o impala 70 preti estacionado
+    p.ellipse(152, 284, 14, 4.5, '#6e5fa0'); p.ellipse(152, 284, 8, 2.5, '#7d6db0');
+    p.rect(151, 256, 2, 28, '#2a2540'); p.rect(147, 253, 9, 3, '#2a2540'); p.rect(149, 256, 5, 2, '#fff3a6');
+    // portal (arco de pedra) no alto
+    p.ellipse(90, 25, 15.5, 18, '#3a2448', function (x, y) { return y < top0(x); });
+    p.ellipse(90, 25, 14, 16.5, '#6d5466', function (x, y) { return y < top0(x); });
+    p.ellipse(90, 27, 10, 13, '#120818', function (x, y) { return y < top0(x) - 1; });
+    for (i = 0; i < 6; i++) { p.px(78 + i * 0.2, 10 + i * 5, '#8a6f84'); p.px(102 - i * 0.2, 10 + i * 5, '#4f3a4a'); }
+    function top0(x) { return 41 + Math.round(Math.sin(x / 6) * 1.5 + Math.sin(x / 2.3) * 0.8); }
+    return p.canvas();
+  }
+  var CH = [
+    { map: buildMapA(), WP: WPA, NODES: NODESA, LABELS: LABELSA },
+    { map: buildMapB(), WP: WPB, NODES: NODESB, LABELS: LABELSB }
+  ];
+  var STARSA = []; (function () { var R = rnd(5); for (var i = 0; i < 18; i++) STARSA.push([Math.floor(R() * W), Math.floor(R() * 32), R() * 6]); })();
+  var FLIES = []; (function () { var R = rnd(9); for (var i = 0; i < 9; i++) FLIES.push([10 + Math.floor(R() * 160), 262 + Math.floor(R() * 50), R() * 6]); })();
   var STARS = []; (function () { var R = rnd(3); for (var i = 0; i < 26; i++) STARS.push([Math.floor(R() * W), Math.floor(R() * 52), R() * 6]); })();
   var TSTARS = []; (function () { var R = rnd(11); for (var i = 0; i < 60; i++) TSTARS.push([Math.floor(R() * W), Math.floor(R() * 230), R() * 6]); })();
 
   // ---------- estado ----------
-  var S = { scene: 'title', pieces: 0, cleared: [false, false, false, false], hero: { x: WP[0][0], y: WP[0][1], dir: 1, walk: false, wp: 0 },
-            boss: null, bi: 0, hp: 3, hitT: 0, shake: 0, flash: 0, gone: 0, parts: [], fadeBoss: 0, target: 0 };
+  var S = { scene: 'title', ch: 0, pieces: 0, stars: 0, cleared: [[false, false, false, false], [false, false, false, false]], hero: { x: WPA[0][0], y: WPA[0][1], dir: 1, walk: false, wp: 0 },
+            boss: null, bi: 0, hp: 3, hitT: 0, shake: 0, flash: 0, gone: 0, parts: [], target: 0, fade: 0 };
   function part(x, y, n, cols, spd, life, up, size) {
     for (var i = 0; i < n; i++) S.parts.push({ x: x, y: y, vx: (Math.random() - 0.5) * spd, vy: (Math.random() - 0.5) * spd - (up || 0), l: life * (0.6 + Math.random() * 0.6), m: life, c: cols[Math.floor(Math.random() * cols.length)], s: size || (Math.random() < 0.3 ? 2 : 1) });
   }
@@ -599,7 +851,10 @@ function monsterTraicao(eyesOpen) {
     if (flip) { g.save(); g.translate(x + img.width, y); g.scale(-1, 1); g.drawImage(img, 0, 0); g.restore(); } else g.drawImage(img, x, y);
   }
   function grad(c1, c2) { var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, c1); gr.addColorStop(1, c2); g.fillStyle = gr; g.fillRect(0, 0, W, H); }
-  function hud() { for (var i = 0; i < 4; i++) spr(i < S.pieces ? SPR.heartHud : SPR.heartHudOff, 5 + i * 10, 5); }
+  function hud() {
+    if (S.ch === 0) for (var i = 0; i < 4; i++) spr(i < S.stars ? SPR.starHud : SPR.starHudOff, 5 + i * 10, 5);
+    else for (i = 0; i < 4; i++) spr(i < S.pieces ? SPR.heartHud : SPR.heartHudOff, 5 + i * 10, 5);
+  }
   function stepParts(dt) {
     for (var i = S.parts.length - 1; i >= 0; i--) {
       var q = S.parts[i]; q.l -= dt; if (q.l <= 0) { S.parts.splice(i, 1); continue; }
@@ -616,19 +871,35 @@ function monsterTraicao(eyesOpen) {
     g.fillStyle = '#2a1838'; g.fillRect(0, 262, W, 58); g.fillStyle = '#3a2248'; g.fillRect(0, 262, W, 2);
     spr(SPR.bea[0], 40, 242); spr(SPR.jv, 120, 242, true);
   }
+  function bat(x, y, t) {   // morceguinho batendo asa
+    x = Math.round(x); y = Math.round(y); var up = Math.floor(t * 10) % 2;
+    g.fillStyle = '#120a1c'; g.fillRect(x, y, 2, 2); g.fillRect(x - 2, y + (up ? -1 : 1), 2, 1); g.fillRect(x + 2, y + (up ? -1 : 1), 2, 1); g.fillRect(x - 3, y + (up ? -2 : 2), 1, 1); g.fillRect(x + 4, y + (up ? -2 : 2), 1, 1);
+  }
   function drawMap(t, dt) {
-    g.drawImage(MAP, 0, 0);
-    STARS.forEach(function (s) { if (Math.sin(t * 2.4 + s[2]) > 0.7) { g.fillStyle = '#fff6d0'; g.fillRect(s[0], s[1], 1, 1); } });
-    var lv = Math.sin(t * 4) > 0 ? '#ffd04a' : '#ff9a3d'; g.fillStyle = lv; g.fillRect(45, 86, 6, 1);
-    if (Math.random() < dt * 3) S.parts.push({ x: 46 + Math.random() * 4, y: 82, vx: (Math.random() - 0.5) * 3, vy: -6, l: 2.2, m: 2.2, c: '#8a7480', s: 2 });
-    g.fillStyle = '#9ad8f5'; for (var r = 0; r < 4; r++) { var wx = 116 + ((t * 8 + r * 17) % 44); g.fillRect(Math.round(wx), 172 + r * 5, 3, 1); }
+    var c = CH[S.ch], WP = c.WP;
+    g.drawImage(c.map, 0, 0);
+    if (S.ch === 0) {
+      STARSA.forEach(function (s) { if (Math.sin(t * 2.4 + s[2]) > 0.6) { g.fillStyle = '#fff6d0'; g.fillRect(s[0], s[1], 1, 1); } });
+      for (var q = 0; q < 6; q++) { var an = t * 2.2 + q * 1.05; g.fillStyle = q % 2 ? '#d9a6ff' : '#8a4fd0'; g.fillRect(Math.round(90 + Math.cos(an) * 6), Math.round(28 + Math.sin(an) * 8), 1, 1); }
+      g.fillStyle = 'rgba(255,42,82,' + (0.35 + Math.sin(t * 3) * 0.2) + ')'; g.fillRect(88, 33, 4, 4);
+      FLIES.forEach(function (f) { if (Math.sin(t * 3 + f[2]) > 0.3) { g.fillStyle = '#e6ff8a'; g.fillRect(f[0] + Math.round(Math.sin(t + f[2]) * 2), f[1], 1, 1); } });
+      if (Math.sin(t * 7) > -0.92) { g.fillStyle = '#fff3a6'; g.fillRect(149, 256, 5, 2); } else { g.fillStyle = '#b8a85a'; g.fillRect(149, 256, 5, 2); }
+      for (q = 0; q < 2; q++) bat(((t * 16 + q * 95) % 210) - 15, 266 + q * 18 + Math.sin(t * 2.5 + q * 2) * 5, t + q);
+      g.fillStyle = '#a0694a'; for (q = 0; q < 6; q++) { var rx = ((t * 9 + q * 31) % 190) - 5; if (rx > 110 && rx < 134) continue; g.fillRect(Math.round(rx), Math.round(riverY(rx) + (q % 3 - 1) * 3), 3, 1); }
+      spr(SPR.impala, 14, 289);
+    } else {
+      STARS.forEach(function (s) { if (Math.sin(t * 2.4 + s[2]) > 0.7) { g.fillStyle = '#fff6d0'; g.fillRect(s[0], s[1], 1, 1); } });
+      var lv = Math.sin(t * 4) > 0 ? '#ffd04a' : '#ff9a3d'; g.fillStyle = lv; g.fillRect(45, 86, 6, 1);
+      if (Math.random() < dt * 3) S.parts.push({ x: 46 + Math.random() * 4, y: 82, vx: (Math.random() - 0.5) * 3, vy: -6, l: 2.2, m: 2.2, c: '#8a7480', s: 2 });
+      g.fillStyle = '#9ad8f5'; for (var r = 0; r < 4; r++) { var wx = 116 + ((t * 8 + r * 17) % 44); g.fillRect(Math.round(wx), 172 + r * 5, 3, 1); }
+    }
     stepParts(dt);
-    NODES.forEach(function (wi, i) {
+    c.NODES.forEach(function (wi, i) {
       var x = WP[wi][0], y = WP[wi][1];
-      if (S.cleared[i]) spr(SPR.heartMid, x - 8, y - 9);
-      else { var pulse = (Math.sin(t * 4) + 1) / 2; g.fillStyle = i === 3 ? '#ff2a52' : '#ffffff'; g.globalAlpha = 0.5 + pulse * 0.5; g.fillRect(x - 3, y - 1, 7, 3); g.fillRect(x - 1, y - 3, 3, 7); g.globalAlpha = 1; }
+      if (S.cleared[S.ch][i]) { if (S.ch === 0) spr(SPR.starMid, x - 6, y - 8); else spr(SPR.heartMid, x - 8, y - 9); }
+      else { var pulse = (Math.sin(t * 4) + 1) / 2; g.fillStyle = (S.ch === 1 && i === 3) ? '#ff2a52' : '#ffffff'; g.globalAlpha = 0.5 + pulse * 0.5; g.fillRect(x - 3, y - 1, 7, 3); g.fillRect(x - 1, y - 3, 3, 7); g.globalAlpha = 1; }
     });
-    if (!S.hero.walk && S.target < 4 && S.scene === 'map') { var nx = WP[NODES[S.target]]; var ay = Math.round(Math.sin(t * 6) * 2); g.fillStyle = '#ffffff'; g.fillRect(nx[0] - 2, nx[1] - 18 + ay, 5, 2); g.fillRect(nx[0] - 1, nx[1] - 16 + ay, 3, 2); g.fillRect(nx[0], nx[1] - 14 + ay, 1, 1); }
+    if (!S.hero.walk && S.target >= 0 && S.target < 4 && S.scene === 'map') { var nx = WP[c.NODES[S.target]]; var ay = Math.round(Math.sin(t * 6) * 2); g.fillStyle = '#ffffff'; g.fillRect(nx[0] - 2, nx[1] - 18 + ay, 5, 2); g.fillRect(nx[0] - 1, nx[1] - 16 + ay, 3, 2); g.fillRect(nx[0], nx[1] - 14 + ay, 1, 1); }
     var fr = S.hero.walk ? 1 + (Math.floor(t * 6) % 2) : 0;
     spr(SPR.bea[fr], S.hero.x - 10, S.hero.y - 19 + (S.hero.walk ? 0 : Math.round(Math.sin(t * 3))), S.hero.dir < 0);
     hud();
@@ -639,14 +910,29 @@ function monsterTraicao(eyesOpen) {
     if (fin) {
       for (var i = 0; i < 3; i++) if (Math.random() < dt * 20) S.parts.push({ x: Math.random() * W, y: -2, vx: (Math.random() - 0.5) * 4, vy: 10 + Math.random() * 14, l: 6, m: 6, c: Math.random() < 0.2 ? '#5a0f22' : '#2a1a22', s: 1 });
       var vg = g.createRadialGradient(90, 100, 30, 90, 110, 170); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(120,0,30,' + (0.35 + Math.sin(t * 2) * 0.1) + ')'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    } else if (b.fx === 'bats') {
+      g.fillStyle = '#fff6d0'; g.beginPath(); g.arc(148, 36, 11, 0, Math.PI * 2); g.fill(); g.fillStyle = '#e8dcb0'; g.fillRect(143, 33, 3, 2); g.fillRect(150, 40, 2, 2);
+      TSTARS.forEach(function (s, n) { if (n < 24 && Math.sin(t * 2 + s[2]) > 0.2) { g.fillStyle = '#cdbfe8'; g.fillRect(s[0], Math.floor(s[1] / 2), 1, 1); } });
+      for (var bb = 0; bb < 3; bb++) bat(((t * (14 + bb * 5) + bb * 70) % 210) - 15, 52 + bb * 14 + Math.sin(t * 3 + bb) * 4, t + bb);
+    } else if (b.fx === 'rice') {
+      if (S.gone < 1 && Math.random() < dt * 16) S.parts.push({ x: Math.random() * W, y: -2, vx: (Math.random() - 0.5) * 4, vy: 22 + Math.random() * 18, l: 8, m: 8, c: Math.random() < 0.6 ? '#fffdf5' : '#efe4cc', s: 1 });
+      g.fillStyle = 'rgba(255,255,255,.10)'; for (var k = 0; k < 6; k++) g.fillRect(((k * 47 + t * 6) % (W + 30)) - 30, 30 + k * 19, 24, 3);
+    } else if (b.fx === 'choco') {
+      g.fillStyle = '#4b2a1b'; for (var dq = 0; dq < 9; dq++) { var dl = 6 + ((dq * 37) % 13) + Math.sin(t * 1.5 + dq) * 3; g.fillRect(dq * 21, 0, 12, Math.round(dl)); g.beginPath(); g.arc(dq * 21 + 6, dl, 6, 0, Math.PI); g.fill(); }
+      if (S.gone < 1 && Math.random() < dt * 5) S.parts.push({ x: Math.random() * W, y: 10, vx: 0, vy: 16 + Math.random() * 10, l: 6, m: 6, c: '#5a3424', s: 2 });
+    } else if (b.fx === 'redx') {
+      g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1; for (var ln = 0; ln < 12; ln++) { g.beginPath(); g.moveTo(0, 24 + ln * 12 + 0.5); g.lineTo(W, 24 + ln * 12 + 0.5); g.stroke(); }
+      var R2 = rnd(1 + Math.floor(t * 1.5)); g.fillStyle = '#e23c3c';
+      for (var xx = 0; xx < 4; xx++) { var px0 = Math.floor(R2() * 160) + 10, py0 = Math.floor(R2() * 60) + 46; if (Math.abs(px0 - 90) < 38) continue; for (var d = -2; d <= 2; d++) { g.fillRect(px0 + d, py0 + d, 1, 1); g.fillRect(px0 + d, py0 - d, 1, 1); } }
     } else {
-      g.fillStyle = 'rgba(255,255,255,.06)'; for (var k = 0; k < 6; k++) g.fillRect(((k * 47 + t * 6) % (W + 30)) - 30, 30 + k * 19, 24, 3);
+      g.fillStyle = 'rgba(255,255,255,.06)'; for (var k2 = 0; k2 < 6; k2++) g.fillRect(((k2 * 47 + t * 6) % (W + 30)) - 30, 30 + k2 * 19, 24, 3);
     }
     g.fillStyle = b.ground; g.beginPath(); g.ellipse(90, 146, 70, 12, 0, 0, Math.PI * 2); g.fill();
     var img = SPR.boss[S.bi];
     if (fin && Math.sin(t * 1.7) > 0.96) img = SPR.trBlink;
     var sx = 0, sy = Math.round(Math.sin(t * (fin ? 1.4 : 2.2)) * 2);
-    if (S.bi === 0) sx = Math.round(Math.sin(t * 40) * 0.6);
+    if (b.tremble) sx = Math.round(Math.sin(t * 40) * 0.6);
+    if (b.fun && S.hitT <= 0) sy += Math.round(Math.abs(Math.sin(t * 3.2)) * -3);
     if (S.hitT > 0) { sx += Math.round((Math.random() - 0.5) * 6); S.hitT -= dt; }
     if (S.shake > 0) { S.shake -= dt; g.save(); g.translate(Math.round((Math.random() - 0.5) * 4), Math.round((Math.random() - 0.5) * 3)); }
     if (S.gone < 1) {
@@ -655,7 +941,7 @@ function monsterTraicao(eyesOpen) {
       if (S.hitT > 0 && Math.floor(t * 30) % 2 === 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.35; spr(img, 90 - img.width / 2 + sx, 146 - img.height + 8 + sy - (fin ? 4 : 0)); g.globalCompositeOperation = 'source-over'; }
       g.globalAlpha = 1;
     }
-    if (S.bi === 2 && S.gone < 1 && Math.random() < dt * 5) S.parts.push({ x: 70 + Math.random() * 40, y: 70, vx: (Math.random() - 0.5) * 6, vy: -10, l: 1.4, m: 1.4, c: '#d9cfd4', s: 2 });
+    if (b.smoke && S.gone < 1 && Math.random() < dt * 5) S.parts.push({ x: 70 + Math.random() * 40, y: 70, vx: (Math.random() - 0.5) * 6, vy: -10, l: 1.4, m: 1.4, c: '#d9cfd4', s: 2 });
     if (S.gone < 1) { g.globalAlpha = 1 - S.gone; for (var h = 0; h < 3; h++) spr(h < S.hp ? SPR.heartHud : SPR.heartHudOff, 76 + h * 10, 34); g.globalAlpha = 1; }
     stepParts(dt);
     if (S.shake > 0) g.restore();
@@ -683,6 +969,7 @@ function monsterTraicao(eyesOpen) {
     else if (S.scene === 'map') drawMap(t, dt);
     else if (S.scene === 'battle') drawBattle(t, dt);
     else drawEnding(t, dt);
+    if (S.fade > 0) { g.fillStyle = 'rgba(12,6,16,' + S.fade + ')'; g.fillRect(0, 0, W, H); }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
@@ -722,8 +1009,11 @@ function monsterTraicao(eyesOpen) {
     });
   }
   function banner(text, ms) { var b = el('div', 'banner'); b.textContent = text; return wait(ms || 1800).then(function () { b.remove(); }); }
-  function walkTo(stage) {
-    var to = NODES[stage], pts = [];
+  function fade(to) {
+    return new Promise(function (res) { var from = S.fade, t0 = performance.now(); (function f(now) { var k = Math.min(1, (now - t0) / 550); S.fade = from + (to - from) * k; if (k < 1) requestAnimationFrame(f); else res(); })(t0); });
+  }
+  function walkTo(to, mem) {
+    var WP = CH[S.ch].WP, pts = [];
     for (var k = S.hero.wp; k <= to; k++) pts.push(WP[k]);
     var memAt = Math.max(1, Math.floor(pts.length / 2));
     return new Promise(function (res) {
@@ -738,9 +1028,9 @@ function monsterTraicao(eyesOpen) {
         if (b[0] !== a[0]) S.hero.dir = b[0] > a[0] ? 1 : -1;
         if (pos >= len) {
           pos -= len; seg++;
-          if (seg === memAt && !S.memShown[stage]) {
-            S.memShown[stage] = true; paused = true; S.hero.walk = false; S.hero.x = b[0]; S.hero.y = b[1];
-            memory(MEMS[stage]).then(function () { paused = false; S.hero.walk = true; lastT = performance.now(); });
+          if (seg === memAt && mem && !mem.shown) {
+            mem.shown = true; paused = true; S.hero.walk = false; S.hero.x = b[0]; S.hero.y = b[1];
+            memory(mem).then(function () { paused = false; S.hero.walk = true; lastT = performance.now(); });
             requestAnimationFrame(tick); return;
           }
           requestAnimationFrame(tick); return;
@@ -751,20 +1041,26 @@ function monsterTraicao(eyesOpen) {
       requestAnimationFrame(tick);
     });
   }
-  S.memShown = [false, false, false, false];
   function mapLabels() {
-    BOSSES.forEach(function (b, i) { var l = el('div', 'lbl' + (S.cleared[i] ? ' done' : '')); l.textContent = (S.cleared[i] ? '♥ ' : '') + b.place; l.style.left = u(LABELS[i][0]); l.style.top = u(LABELS[i][1]); });
+    var c = CH[S.ch];
+    for (var li = 0; li < 4; li++) {
+      var b = BOSSES[S.ch * 4 + li], done = S.cleared[S.ch][li];
+      var l = el('div', 'lbl' + (done ? ' done' : '')); l.textContent = (done ? (S.ch ? '♥ ' : '★ ') : '') + b.place;
+      l.style.left = u(c.LABELS[li][0]); l.style.top = u(c.LABELS[li][1]);
+    }
   }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   function battle(i) {
-    var b = BOSSES[i];
+    var b = BOSSES[i], li = i % 4;
     S.scene = 'battle'; S.boss = b; S.bi = i; S.hp = 3; S.gone = 0; S.parts = []; S.flash = 0.6;
     clearUI();
-    if (b.final) { A.startDrone(); S.shake = 1.2; sfx.boom(); }
+    if (b.final) { A.startDrone(); S.shake = 1.2; sfx.boom(); } else if (b.fun) sfx.boing();
     return new Promise(function (res) {
-      var nm = el('div', 'bname'); nm.textContent = b.name; if (b.final) nm.style.color = '#ff2a52';
+      var nm = el('div', 'bname'); nm.textContent = b.name;
+      if (b.name.length > 17) nm.style.fontSize = u(7.2);
+      if (b.final) { nm.style.color = '#ff2a52'; nm.style.textTransform = 'none'; nm.style.letterSpacing = '.03em'; nm.style.fontSize = u(8.4); }
       var bub = el('div', 'bubble' + (b.final ? ' dark' : '')); bub.textContent = b.taunt;
-      var hint = el('div', 'hint'); hint.textContent = 'toque nas 3 palavras boas ✦ ignore as ruins';
+      var hint = el('div', 'hint'); hint.textContent = b.hint || 'toque nas 3 palavras boas ✦ ignore as ruins';
       var box = el('div', 'chips' + (b.final ? ' final' : '')), hits = 0, over = false;
       shuffle(b.good.map(function (w) { return [w, true]; }).concat(b.bad.map(function (w) { return [w, false]; }))).forEach(function (wd) {
         var c = el('button', 'chip', box); c.textContent = wd[0];
@@ -784,13 +1080,14 @@ function monsterTraicao(eyesOpen) {
         Array.prototype.forEach.call(box.children, function (c) { c.disabled = true; });
         setTimeout(function () {
           if (b.final) { A.stopDrone(); sfx.boom(); S.flash = 1.4; S.shake = 1; part(90, 100, 90, ['#0a0608', '#1d1418', '#ff2a52', '#3a0612'], 140, 1.6, 10, 2); }
-          else { sfx.win(); part(90, 100, 40, ['#d9cfd4', '#ffffff', '#ff9fbf'], 90, 1.2, 6); }
+          else { sfx.win(); part(90, 100, 40, b.conf || ['#d9cfd4', '#ffffff', '#ff9fbf'], 90, 1.2, 6); }
           var t0 = performance.now();
           (function fade(now) { S.gone = Math.min(1, (now - t0) / 900); if (S.gone < 1) requestAnimationFrame(fade); })(t0);
           setTimeout(function () {
             nm.remove(); bub.remove(); hint.remove(); box.remove();
-            S.pieces = i + 1; S.cleared[i] = true; sfx.piece();
-            var msg = b.final ? 'a traição virou pó… ✦' : 'pedaço do coração recuperado! ' + (i + 1) + '/4 🤍';
+            var msg; sfx.piece();
+            if (b.fun) { S.stars = li + 1; S.cleared[0][li] = true; msg = b.win + ' ' + (li + 1) + '/4'; }
+            else { S.pieces = li + 1; S.cleared[1][li] = true; msg = b.final ? 'o monstro virou pó… ✦' : 'pedaço do coração recuperado! ' + (li + 1) + '/4 🤍'; }
             banner(msg, 2000).then(res);
           }, b.final ? 1500 : 1000);
         }, 450);
@@ -806,18 +1103,29 @@ function monsterTraicao(eyesOpen) {
     await button('começar ▶', 214);
     A.unlock();
     tt.remove(); clearUI();
-    S.scene = 'map'; mapLabels();
+    S.scene = 'map'; S.ch = 0; S.target = 0; mapLabels();
     for (var k = 0; k < INTRO.length; k++) await say(INTRO[k], 'jotave');
     var how = el('div', 'howto');
-    how.innerHTML = 'em cada monstro aparecem <b>6 palavras</b>.<br>toque nas <b>3 boas</b> e ignore as <b>3 ruins</b>.' +
+    how.innerHTML = 'em cada monstro aparecem <b>6 palavras</b>.<br>toque nas <b>3 certas</b> e ignore as <b>3 erradas</b>.' +
                     '<div class="ex"><span class="g">carinho ✓</span><span class="r">medo</span></div>';
     await button('bora ▶', 168);
     how.remove();
-    for (var i = 0; i < 4; i++) {
-      clearUI(); S.scene = 'map'; S.target = i; mapLabels();
+    for (var i = 0; i < 8; i++) {
+      var li = i % 4;
+      if (i === 4) {   // fim das brincadeiras: passa pelo portal pros sentimentos ruins
+        clearUI(); S.scene = 'map'; S.target = -1; mapLabels();
+        await wait(250);
+        await walkTo(EXITA, null);
+        for (k = 0; k < MIDWAY.length; k++) await say(MIDWAY[k], 'jotave');
+        await fade(1);
+        S.ch = 1; S.hero.wp = 0; S.hero.x = WPB[0][0]; S.hero.y = WPB[0][1]; S.hero.dir = 1; S.parts = [];
+        clearUI(); mapLabels();
+        await fade(0);
+      }
+      clearUI(); S.scene = 'map'; S.target = li; mapLabels();
       await wait(250);
-      await walkTo(i);
-      if (i === 3) for (k = 0; k < PREFINAL.length; k++) await say(PREFINAL[k], 'jotave');
+      await walkTo(CH[S.ch].NODES[li], MEMS[i]);
+      if (i === 7) for (k = 0; k < PREFINAL.length; k++) await say(PREFINAL[k], 'jotave');
       else await wait(200);
       await battle(i);
     }
