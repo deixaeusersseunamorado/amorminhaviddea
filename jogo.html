@@ -217,6 +217,15 @@ img,canvas{-webkit-user-drag:none;-webkit-touch-callout:none}
 .lrow .btn:active{transform:translateY(calc(1.5*var(--s)))}
 .tapcover.dim{z-index:4}
 .memo,.rw,.panel,.ask{z-index:6}
+/* ---------- v4.1: jogo salvo ---------- */
+.tchoice{position:absolute;left:0;right:0;top:calc(200*var(--s));display:flex;flex-direction:column;align-items:center;gap:calc(6*var(--s))}
+.tchoice.many{top:calc(150*var(--s))}
+.tchoice .btn{position:static;transform:none}
+.tchoice .btn:active{transform:translateY(calc(1.5*var(--s)))}
+.tchoice .btn.sm{font-size:calc(6.4*var(--s));padding:calc(2.8*var(--s)) calc(7*var(--s))}
+.ask .q small{display:block;font-size:calc(5.6*var(--s));color:#8a7680;font-weight:700;margin-top:calc(3*var(--s))}
+.saved{position:absolute;left:calc(4*var(--s));bottom:calc(4*var(--s));background:rgba(43,33,99,.8);color:#fff3a6;font-size:calc(5*var(--s));font-weight:800;padding:calc(1.4*var(--s)) calc(3.4*var(--s));border-radius:calc(3*var(--s));pointer-events:none;z-index:3;animation:savedin 2.6s ease-in-out forwards}
+@keyframes savedin{0%{opacity:0;transform:translateY(calc(3*var(--s)))}12%,75%{opacity:1;transform:none}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -736,6 +745,7 @@ function envelope() {   // a cartinha na mesa
     '<p>🎁 os <b>bauzinhos</b> têm lanchinhos e lembranças.</p>' +
     '<p>🎒 tudo que você ganha fica na <b>mochila</b>.</p>' +
     '<p>🚪 com as 8 estrelinhas, o <b>portal</b> lá no alto abre.</p>' +
+    '<p>💾 o jogo <b>salva sozinho</b>: se fechar, é só abrir de novo e tocar em continuar.</p>' +
     '<p>esqueceu? toque no <b>?</b> lá em cima ✦</p></div>';
   var ALLDONE = ['vosse venceu os 8 monstrinho!! 😼', 'o portal abriu la no alto ✦ bora?'];
   var PORTAL = [
@@ -2702,7 +2712,7 @@ function envelope() {   // a cartinha na mesa
         A1.node = id;
         var end = await arrive(id);
         if (end) { finish(); return; }
-        A1.busy = false; renderA();
+        A1.busy = false; renderA(); save('mapa');
       };
       A1.busy = false; renderA();
     });
@@ -2785,7 +2795,7 @@ function envelope() {   // a cartinha na mesa
       el('div', 'said', d).textContent = f.said[0] === 'você' ? 'porque um dia você disse:' : 'porque um dia eu disse:';
       el('div', 'q', d).textContent = '“' + f.said[1] + '”';
       el('div', 'd', d).textContent = f.said[2] + ' · toque pra seguir';
-      sfx.chime(); D.seen[id] = true;
+      sfx.chime(); D.seen[id] = true; if (D.casaOk) saveCasa();
       var ok = false; setTimeout(function () { ok = true; }, 900 * TS);
       function adv() { if (!ok) return; ok = false; sfx.tap(); cover.remove(); d.classList.add('out'); setTimeout(function () { d.remove(); res(); }, 260 * TS); }
       cover.addEventListener('click', adv); d.addEventListener('click', adv);
@@ -2833,17 +2843,18 @@ function envelope() {   // a cartinha na mesa
     await fade(1, 900);
     await casa();
   }
-  async function casa() {
-    S.scene = 'casa'; S.parts = []; D.where = 'casa'; D.node = 'entrada'; D.busy = true;
+  async function casa(revisit) {
+    S.scene = 'casa'; S.parts = []; D.where = 'casa'; D.node = 'entrada'; D.busy = true; D.casaOk = true;
     S.hero.x = CASAN.entrada[0]; S.hero.y = CASAN.entrada[1]; S.hero.dir = 1; S.hero.walk = false;
     S.trail = [[S.hero.x, S.hero.y, 1]];
-    clearUI();
-    await fade(0, 1000);
+    clearUI(); saveCasa();
+    await fade(0, 1000); S.fadeC = '12,6,16';
     await wait(500);
     D.echoMode = 'full'; D.echo = performance.now();
     await gwalk(CASAN, CASAE, 'mesa', 24);   // poucos passinhos… e os ursinhos vêm junto
     await wait(1800);
-    await sayAll(DREAM2, 'jotave');
+    if (revisit) await say('vosse voltou 🤍 a carta ainda ta aki na mesa', 'jotave');
+    else await sayAll(DREAM2, 'jotave');
     for (;;) {
       var yes = await letterPrompt();
       if (yes) { var r = await showLetter(); if (r !== 'kasinha') return; }
@@ -2887,7 +2898,7 @@ function envelope() {   // a cartinha na mesa
   }
   function showLetter() {
     return new Promise(function (res) {
-      S.scene = 'letter'; clearUI(); D.read = true; sfx.open();
+      S.scene = 'letter'; clearUI(); D.read = true; saveCasa(); sfx.open();
       var L = el('div', 'letter');
       el('div', 'lh', L).textContent = LETTER_HEAD;
       el('div', 'lb', L).textContent = LETTER;
@@ -2909,54 +2920,116 @@ function envelope() {   // a cartinha na mesa
   }
 
   // =====================================================================
+  // jogo salvo (fica guardado só no aparelho dela)
+  // =====================================================================
+  var SAVE_KEY = 'missaoCoracao.v4.jogo', CASA_KEY = 'missaoCoracao.v4.kasinha';
+  function savedToast() {   // fica fora do #ui pra não sumir quando a tela troca
+    var gm = document.getElementById('game'), old = gm.querySelector('.saved'); if (old) old.remove();
+    var t = document.createElement('div'); t.className = 'saved'; t.textContent = '✦ jogo salvo'; gm.appendChild(t);
+    setTimeout(function () { t.remove(); }, 2700);
+  }
+  function save(stage) {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ v: 4, stage: stage, done: A1.done, opened: A1.opened, node: A1.node, told: A1.told, mems: S.mems,
+        pieces: S.pieces, cleared: S.clearedB, inv: INV, tut: { funCard: !!TUT.funCard, brincar: !!TUT.brincar, fup: !!TUT.fup } }));
+      savedToast();
+    } catch (e) {}
+  }
+  function isIds(a, table) { return Array.isArray(a) && a.every(function (x) { return typeof x === 'string' && table.hasOwnProperty(x); }); }
+  function loadSave() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+      if (!s || s.v !== 4 || ['mapa', 'caminho', 'sonho'].indexOf(s.stage) < 0) return null;
+      if (!Array.isArray(s.done) || s.done.length !== 8 || !Array.isArray(s.opened) || s.opened.length !== 3 || typeof s.node !== 'string' || !NA.hasOwnProperty(s.node)) return null;
+      if (!Array.isArray(s.cleared) || s.cleared.length !== 4 || typeof s.pieces !== 'number' || s.pieces < 0 || s.pieces > 4 || s.pieces % 1) return null;
+      var inv = s.inv;
+      if (!inv || !Array.isArray(inv.dons) || inv.dons.length !== 2 || !isIds(inv.dons[0], DONS) || !isIds(inv.dons[1], DONS) || !isIds(inv.duplas, DUPLAS) || !isIds(inv.especial, ESPECIAL) || !inv.snacks || typeof inv.snacks !== 'object') return null;
+      for (var k in inv.snacks) if (!LANCHES.hasOwnProperty(k) || typeof inv.snacks[k] !== 'number' || !(inv.snacks[k] >= 0)) return null;
+      if (s.stage === 'caminho' && !s.done.every(Boolean)) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function restore(s) {
+    A1.done = s.done.map(Boolean); A1.opened = s.opened.map(Boolean); A1.node = s.node; A1.told = !!s.told;
+    S.stars = A1.done.filter(Boolean).length; S.mems = +s.mems || 0; S.pieces = s.pieces; S.clearedB = s.cleared.map(Boolean);
+    INV.dons = [s.inv.dons[0].slice(), s.inv.dons[1].slice()]; INV.duplas = s.inv.duplas.slice(); INV.especial = s.inv.especial.slice();
+    INV.snacks = {}; Object.keys(s.inv.snacks).forEach(function (k) { INV.snacks[k] = Math.floor(s.inv.snacks[k]); });
+    if (s.tut) { TUT.funCard = !!s.tut.funCard; TUT.brincar = !!s.tut.brincar; TUT.fup = !!s.tut.fup; }
+  }
+  function saveCasa() { try { localStorage.setItem(CASA_KEY, JSON.stringify({ seen: Object.keys(D.seen), read: !!D.read })); } catch (e) {} }
+  function casaInfo() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CASA_KEY) || 'null'); if (!c || typeof c !== 'object') return null;
+      return { seen: Array.isArray(c.seen) ? c.seen.filter(function (k) { return typeof k === 'string' && FUTURO.hasOwnProperty(k); }) : [], read: !!c.read };
+    } catch (e) { return null; }
+  }
+  function progTxt(s) { return s.stage === 'mapa' ? '★ ' + s.done.filter(Boolean).length + '/8' : (s.stage === 'caminho' ? '♥ ' + s.pieces + '/4' : '✦ campos dos sonhos'); }
+  function titleChoice(opts) {
+    return new Promise(function (res) {
+      var box = el('div', 'tchoice' + (opts.length > 1 ? ' many' : '')), done = false;
+      opts.forEach(function (o, i) {
+        var b = el('button', 'btn' + (i ? ' alt sm' : ''), box); b.textContent = o[1];
+        b.addEventListener('click', function () { if (done) return; done = true; A.unlock(); sfx.tap(); box.remove(); res(o[0]); });
+      });
+    });
+  }
+  function confirmNovo(sv) {
+    return new Promise(function (res) {
+      var cover = el('div', 'tapcover dim'), box = el('div', 'ask'), done = false;
+      el('div', 'q', box).innerHTML = 'começar do zero?<small>o jogo salvo (' + progTxt(sv) + ') vai ser trocado pelo novo</small>';
+      var row = el('div', 'row', box), no = el('button', 'btn alt', row), yes = el('button', 'btn', row);
+      no.textContent = 'voltar'; yes.textContent = 'sim';
+      function pick(v) { if (done) return; done = true; sfx.tap(); cover.remove(); box.remove(); res(v); }
+      no.addEventListener('click', function () { pick(false); }); yes.addEventListener('click', function () { pick(true); });
+    });
+  }
+
+  // =====================================================================
   // roteiro
   // =====================================================================
-  async function main() {
-    clearUI(); S.scene = 'title';
-    var tt = el('div', 'title'); tt.innerHTML = 'missão<br>coração';
-    el('div', 'sub').textContent = 'um joguinho do jotave pra verdoka 🤍';
-    await button('começar ▶', 214);
-    A.unlock();
-    var Q = location.search, jump = TESTE ? (/sonho/.test(Q) ? 'sonho' : (/final/.test(Q) ? 'final' : (/cap2/.test(Q) ? 'cap2' : ''))) : '';
-    if (!jump) {
-      // prólogo: o coração quebra
-      S.scene = 'prologo'; S.pro = { k: 0, t: performance.now() }; S.parts = []; clearUI();
-      await wait(500);
-      await sayAll(PROLOGO, null);
-      S.pro = { k: 1, t: performance.now() }; S.flash = 0.9; S.shake = 0.8; sfx.boom(); await wait(1300);
-      S.pro = { k: 2, t: performance.now() }; sfx.bad(); await wait(1900);
-      await sayAll(PROLOGO2, null);
-      await fade(1); S.scene = 'mapA'; S.parts = []; await fade(0);
-      // capítulo 1
-      clearUI(); Music.play('mapa');
+  async function prologo() {
+    S.scene = 'prologo'; S.pro = { k: 0, t: performance.now() }; S.parts = []; clearUI();
+    await wait(500);
+    await sayAll(PROLOGO, null);
+    S.pro = { k: 1, t: performance.now() }; S.flash = 0.9; S.shake = 0.8; sfx.boom(); await wait(1300);
+    S.pro = { k: 2, t: performance.now() }; sfx.bad(); await wait(1900);
+    await sayAll(PROLOGO2, null);
+    await fade(1); S.scene = 'mapA'; S.parts = []; await fade(0);
+  }
+  async function cap1(resumed) {
+    if (resumed) {
+      await fade(1, 500);
+      S.hero.x = NA[A1.node].x; S.hero.y = NA[A1.node].y; S.hero.dir = 1; S.hero.walk = false; S.parts = [];
+      S.scene = 'mapA'; clearUI(); Music.play('mapa');
+      await fade(0, 700);
+      await say('vosse voltou 🥺 bora continua?', 'jotave');
+    } else {
+      S.scene = 'mapA'; clearUI(); Music.play('mapa');
       await sayAll(INTRO, 'jotave');
       await card(MAPHELP, 'bora ▶');
-      await exploreA();
-    } else {
-      A1.done = A1.done.map(function () { return true; }); A1.opened = [true, true, true]; S.stars = 8; A1.node = 'portal';
-      FUN.forEach(function (f) { grant(f.reward); }); BAUS.forEach(function (b) { b.items.forEach(grant); });
-      TUT.funCard = true; TUT.brincar = true;
     }
-    if (jump === 'sonho') { S.pieces = 4; await healScene(); return; }
-    // portal
+    save('mapa');
+    await exploreA();
+  }
+  async function cap2(mode) {
     clearUI(); Music.play('caminho');
-    if (jump !== 'final') await sayAll(PORTAL, 'jotave');
+    if (mode === 'novo') await sayAll(PORTAL, 'jotave');
     await fade(1);
-    S.hero.wp = 0; S.hero.x = WPB[0][0]; S.hero.y = WPB[0][1]; S.hero.dir = 1; S.parts = []; S.targetB = 0;
+    var p = Math.min(3, S.pieces);
+    S.hero.wp = p > 0 ? NODESB[p - 1] : 0; S.hero.x = WPB[S.hero.wp][0]; S.hero.y = WPB[S.hero.wp][1]; S.hero.dir = 1; S.hero.walk = false; S.parts = []; S.targetB = p;
     renderB(); S.scene = 'mapB';
     await fade(0);
-    // capítulo 2
-    if (jump === 'final') { S.pieces = 3; S.clearedB = [true, true, true, false]; S.hero.wp = NODESB[2]; S.hero.x = WPB[NODESB[2]][0]; S.hero.y = WPB[NODESB[2]][1]; }
-    else {
-      for (var i = 0; i < 3; i++) {
-        renderB(); S.targetB = i; await wait(300);
-        await walkB(i, MEMS_B[i]);
-        if (i === 0) await card(HELP.bad, 'entendi ▶');
-        await battle(RPGB[i], 'bad');
-        S.pieces = i + 1; S.clearedB[i] = true;
-        renderB(); Music.play('caminho'); sfx.piece();
-        await banner('pedaço do coração recuperado! ' + (i + 1) + '/4 🤍', 2600);
-      }
+    if (mode === 'volta') await say('vosse voltou 🥺 bora continua?', 'jotave');
+    save('caminho');
+    for (var i = p; i < 3; i++) {
+      renderB(); S.targetB = i; await wait(300);
+      await walkB(i, MEMS_B[i]);
+      if (i === 0) await card(HELP.bad, 'entendi ▶');
+      await battle(RPGB[i], 'bad');
+      S.pieces = i + 1; S.clearedB[i] = true;
+      renderB(); Music.play('caminho'); sfx.piece();
+      save('caminho');
+      await banner('pedaço do coração recuperado! ' + (i + 1) + '/4 🤍', 2600);
     }
     renderB(); S.targetB = 3; await wait(300);
     await walkB(3, null);
@@ -2965,7 +3038,51 @@ function envelope() {   // a cartinha na mesa
     await card(HELP.final, 'tô pronta ▶');
     await battle(FINAL, 'final');
     S.pieces = 4; S.clearedB[3] = true;
+    save('sonho');
     await healScene();
+  }
+  async function kasinhaDireto(cz) {
+    S.pieces = 4; S.clearedB = [true, true, true, true];
+    cz.seen.forEach(function (k) { D.seen[k] = true; }); D.read = cz.read;
+    Music.play('sonhos');
+    S.fadeC = '255,255,255'; await fade(1, 700);
+    await casa(true);
+  }
+  async function main() {
+    var Q = location.search, jump = TESTE ? (/sonho/.test(Q) ? 'sonho' : (/final/.test(Q) ? 'final' : (/cap2/.test(Q) ? 'cap2' : ''))) : '';
+    var sv = jump ? null : loadSave(), cz = jump ? null : casaInfo(), pick;
+    for (;;) {
+      clearUI(); S.scene = 'title';
+      var tt = el('div', 'title'); tt.innerHTML = 'missão<br>coração';
+      el('div', 'sub').textContent = 'um joguinho do jotave pra verdoka 🤍';
+      var opts = [], canCont = !!sv && !(sv.stage === 'sonho' && cz);
+      if (canCont) opts.push(['cont', '▶ continuar · ' + progTxt(sv)]);
+      if (cz) opts.push(['casa', '🏡 ir pra kasinha']);
+      opts.push(['novo', !opts.length ? 'começar ▶' : (cz ? '↺ jogar de novo' : 'começar do zero')]);
+      pick = await titleChoice(opts);
+      if (pick === 'novo' && canCont && !(await confirmNovo(sv))) continue;
+      break;
+    }
+    A.unlock();
+    if (jump) {   // atalhos só dos testes automáticos
+      A1.done = A1.done.map(function () { return true; }); A1.opened = [true, true, true]; S.stars = 8; A1.node = 'portal';
+      FUN.forEach(function (f) { grant(f.reward); }); BAUS.forEach(function (b) { b.items.forEach(grant); });
+      TUT.funCard = true; TUT.brincar = true;
+      if (jump === 'sonho') { S.pieces = 4; await healScene(); return; }
+      if (jump === 'final') { S.pieces = 3; S.clearedB = [true, true, true, false]; await cap2('teste'); return; }
+      await cap2('novo'); return;
+    }
+    if (pick === 'casa') { await kasinhaDireto(cz); return; }
+    if (pick === 'cont') {
+      restore(sv);
+      if (sv.stage === 'mapa') { await cap1(true); await cap2('novo'); }
+      else if (sv.stage === 'caminho') await cap2('volta');
+      else { S.pieces = 4; S.clearedB = [true, true, true, true]; await healScene(); }
+      return;
+    }
+    await prologo();
+    await cap1(false);
+    await cap2('novo');
   }
 
   // ---------- só visualização ----------
