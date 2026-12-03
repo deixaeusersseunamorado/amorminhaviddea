@@ -150,6 +150,73 @@ img,canvas{-webkit-user-drag:none;-webkit-touch-callout:none}
 .cb.sp small{color:#ffe9a8}
 .fup{position:absolute;left:calc(14*var(--s));right:calc(14*var(--s));top:calc(118*var(--s));background:var(--paper);border:calc(1.2*var(--s)) solid var(--ink);border-radius:calc(4*var(--s));box-shadow:0 calc(2*var(--s)) 0 var(--ink);padding:calc(5*var(--s));display:grid;gap:calc(3*var(--s));animation:pop .3s steps(3);z-index:6}
 .fup .t{text-align:center;font-weight:900;font-size:calc(7.4*var(--s));color:var(--pinkD)}
+/* ---------- v4: transições, ajuda, lutas do jeitinho do omori, campos dos sonhos ---------- */
+.dlg.in{animation:dlgin .34s ease-out}
+.dlg.out{animation:dlgout .3s ease-in forwards}
+@keyframes dlgin{0%{opacity:0;transform:translateY(calc(6*var(--s)))}100%{opacity:1;transform:none}}
+@keyframes dlgout{0%{opacity:1}100%{opacity:0;transform:translateY(calc(4*var(--s)))}}
+.banner.out,.howto.out,.memo.out,.rw.out,.ask.out{animation:fadeout .3s forwards}
+@keyframes fadeout{to{opacity:0;transform:scale(.96)}}
+.blog{white-space:pre-line;transition:opacity .17s}
+.blog.fo{opacity:.12}
+.howto.card{max-height:calc(268*var(--s));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.btn:disabled{opacity:.55}
+.help{position:absolute;top:calc(4*var(--s));right:calc(42*var(--s));width:calc(16*var(--s));height:calc(14*var(--s));font:inherit;font-weight:900;font-size:calc(8*var(--s));line-height:1;background:rgba(255,255,255,.85);color:var(--ink);border:calc(1*var(--s)) solid var(--ink);border-radius:calc(3*var(--s));cursor:pointer;padding:0;z-index:5}
+.inb .mute{top:calc(38*var(--s))}
+.inb .help{top:calc(38*var(--s));right:auto;left:calc(4*var(--s));display:none}
+.inb.choosing .help{display:block}
+.bhead .bn.long{font-size:calc(5.6*var(--s));letter-spacing:.02em}
+.bhead.fin .bn{text-transform:none;letter-spacing:.02em;color:#ff7a94}
+.bhead .bhp{position:relative;height:calc(6.2*var(--s))}
+.bhead .bhp span{font-size:calc(4.2*var(--s));line-height:calc(6.2*var(--s));left:calc(3*var(--s))}
+.bhp.fun i{background:linear-gradient(#ffe680,#ffb84a)}
+.bhp.final i{background:linear-gradient(#ff5a7a,#8a1030)}
+.e-medo{background:#4a4452;color:#fff}.e-sombra{background:#1a0d14;color:#ff9fb5}
+.face.f-normal{background:#e9dfe6}.face.f-feliz{background:#ffe680}.face.f-triste{background:#a9c9ff}.face.f-raiva{background:#ff9a9a}.face.f-furia{background:#ff4a4a}.face.f-medo{background:linear-gradient(#8a8492,#2a2430)}
+.face{transition:background .3s}
+.cmd .grid.ops{grid-template-columns:1fr 1fr}
+.cb.wide{grid-column:1 / -1}
+.cb.op b{font-size:calc(5.6*var(--s))}
+.cb.used{opacity:.5}
+.cb.used.ok{background:#ffe3ec}
+.cb.act{background:#fff3d6}
+.cb.hl{animation:hl 1.1s ease-in-out infinite}
+@keyframes hl{0%,100%{box-shadow:0 calc(1.4*var(--s)) 0 var(--ink)}50%{box-shadow:0 0 0 calc(1.6*var(--s)) #ff6f9c,0 calc(1.4*var(--s)) 0 var(--ink)}}
+.fup .tut{font-size:calc(5*var(--s));text-align:center;color:#7a6470;font-weight:700;line-height:1.35}
+.truth{position:absolute;left:calc(10*var(--s));right:calc(10*var(--s));top:calc(158*var(--s));background:#1a0d14;border:calc(1.2*var(--s)) solid #ff2a52;border-radius:calc(5*var(--s));box-shadow:0 calc(2*var(--s)) 0 #000;padding:calc(6*var(--s));z-index:6;animation:pop .3s steps(3)}
+.truth .t{text-align:center;color:#ffd0da;font-weight:900;font-size:calc(7.2*var(--s))}
+.truth .s{min-height:calc(24*var(--s));text-align:center;color:#fff;font-size:calc(6*var(--s));font-weight:700;line-height:1.4;margin:calc(4*var(--s)) 0;display:flex;align-items:center;justify-content:center}
+.truth .s.pop{animation:pop .25s steps(3)}
+.truth .chips{position:static;left:auto;right:auto;top:auto}
+.ask{position:absolute;left:calc(22*var(--s));right:calc(22*var(--s));top:calc(92*var(--s));background:var(--paper);border:calc(1.2*var(--s)) solid var(--ink);border-radius:calc(5*var(--s));box-shadow:0 calc(2*var(--s)) 0 var(--ink),0 0 calc(12*var(--s)) rgba(255,240,180,.55);padding:calc(8*var(--s));text-align:center;z-index:6;animation:pop .35s steps(4)}
+.ask .env{font-size:calc(16*var(--s));line-height:1;animation:bob 1s steps(2) infinite}
+.ask .q{font-size:calc(7.4*var(--s));font-weight:700;line-height:1.45;margin:calc(5*var(--s)) 0 calc(8*var(--s))}
+.ask .q b{color:var(--pinkD);font-size:calc(9.4*var(--s))}
+.ask .row{display:flex;gap:calc(7*var(--s));justify-content:center}
+.ask .btn{position:static;transform:none;min-width:calc(46*var(--s))}
+.ask .btn:active{transform:translateY(calc(1.5*var(--s)))}
+.memo.dream{background:linear-gradient(#2b2163,#7a4a9a 62%,#d97aa8);border-color:#fff3c8;color:#fff;text-align:center;top:calc(64*var(--s));box-shadow:0 0 calc(10*var(--s)) rgba(255,214,228,.6),0 calc(2*var(--s)) 0 var(--ink)}
+.memo.dream h3{color:#fff3a6;font-size:calc(5.9*var(--s))}
+.memo.dream .fe{font-size:calc(18*var(--s));line-height:1.25;margin:calc(2*var(--s)) 0}
+.memo.dream .fl{font-size:calc(6.9*var(--s));font-weight:800;line-height:1.45}
+.memo.dream .said{margin-top:calc(8*var(--s));font-size:calc(5.3*var(--s));color:#ffd6e4;font-weight:700}
+.memo.dream .q{color:#fff;font-size:calc(6.2*var(--s))}
+.memo.dream .d{color:#ffe3ec;text-align:center}
+.dtitle{position:absolute;left:0;right:0;top:calc(50*var(--s));text-align:center;color:#fff;font-weight:900;font-size:calc(13*var(--s));line-height:1.1;text-shadow:0 0 calc(6*var(--s)) #ff9fbf,calc(1*var(--s)) calc(1.2*var(--s)) 0 var(--pinkD);animation:tin 1.8s ease-out;pointer-events:none}
+.dtitle span{display:block;font-size:calc(9*var(--s));color:#fff3a6;margin-top:calc(3*var(--s))}
+.dtitle.out{animation:tout .9s ease-in forwards}
+@keyframes tin{0%{opacity:0;letter-spacing:.3em}100%{opacity:1;letter-spacing:normal}}
+@keyframes tout{to{opacity:0;transform:translateY(calc(-6*var(--s)))}}
+.dtip{position:absolute;left:calc(10*var(--s));right:calc(10*var(--s));bottom:calc(8*var(--s));text-align:center;background:rgba(43,33,99,.74);color:#fff;font-size:calc(5.6*var(--s));font-weight:800;border-radius:calc(4*var(--s));padding:calc(2.4*var(--s)) calc(4*var(--s));pointer-events:none;transition:opacity .3s;animation:dlgin .5s ease-out}
+.maptag.dtag{background:rgba(255,111,156,.92);font-size:calc(5.2*var(--s));padding:calc(.8*var(--s)) calc(3*var(--s))}
+.letter{bottom:calc(50*var(--s))}
+.more{bottom:calc(40.3*var(--s))}
+.lbtns{flex-direction:column;align-items:center;gap:calc(3.5*var(--s));bottom:calc(6*var(--s))}
+.lrow{display:flex;gap:calc(5*var(--s));justify-content:center}
+.lrow .btn{position:static;transform:none;font-size:calc(5.4*var(--s));padding:calc(2.6*var(--s)) calc(4*var(--s))}
+.lrow .btn:active{transform:translateY(calc(1.5*var(--s)))}
+.tapcover.dim{z-index:4}
+.memo,.rw,.panel,.ask{z-index:6}
 </style>
 </head>
 <body>
@@ -521,6 +588,7 @@ function bearFace(bow, expr) {
   if (expr === 'feliz') { p.line(8, 16, 10, 14, ink); p.line(10, 14, 12, 16, ink); p.line(18, 16, 20, 14, ink); p.line(20, 14, 22, 16, ink); }
   else if (expr === 'dor') { p.line(8, 13, 11, 15, ink); p.line(8, 17, 11, 15, ink); p.line(22, 13, 19, 15, ink); p.line(22, 17, 19, 15, ink); }
   else if (expr === 'dormindo') { p.rect(8, 15, 4, 1, ink); p.rect(18, 15, 4, 1, ink); p.line(24, 3, 27, 3, ink); p.line(27, 3, 24, 6, ink); p.line(24, 6, 27, 6, ink); }
+  else if (expr === 'medo') { p.rect(8, 13, 4, 4, ink); p.rect(9, 14, 2, 2, '#ffffff'); p.rect(18, 13, 4, 4, ink); p.rect(19, 14, 2, 2, '#ffffff'); p.line(7, 11, 11, 10, ink); p.line(19, 10, 23, 11, ink); p.px(25, 9, '#8fd0ff'); p.rect(24, 10, 2, 2, '#8fd0ff'); }
   else { p.rect(9, 14, 2, 3, ink); p.rect(19, 14, 2, 3, ink); }
   if (expr === 'triste') { p.line(7, 12, 11, 11, ink); p.line(19, 11, 23, 12, ink); p.px(9, 18, '#6fa8ff'); p.px(9, 19, '#6fa8ff'); p.px(20, 18, '#6fa8ff'); }
   if (expr === 'raiva') { p.line(7, 10, 11, 12, ink); p.line(23, 10, 19, 12, ink); p.rect(25, 3, 1, 3, '#ff3b3b'); p.rect(24, 4, 3, 1, '#ff3b3b'); }
@@ -530,8 +598,9 @@ function bearFace(bow, expr) {
   else if (expr === 'raiva') { p.rect(13, 21, 5, 1, ink); p.px(12, 22, ink); p.px(18, 22, ink); }
   else if (expr === 'dor') { p.px(13, 21, ink); p.px(14, 22, ink); p.px(15, 21, ink); p.px(16, 22, ink); p.px(17, 21, ink); }
   else if (expr === 'dormindo') { p.px(15, 21, ink); }
+  else if (expr === 'medo') { p.px(12, 22, ink); p.px(13, 21, ink); p.px(14, 22, ink); p.px(15, 21, ink); p.px(16, 22, ink); p.px(17, 21, ink); p.px(18, 22, ink); }
   else { p.px(14, 21, ink); p.px(15, 22, ink); p.px(16, 21, ink); }
-  if (expr !== 'raiva' && expr !== 'dor') { p.ellipse(7.5, 19.5, 1.7, 1, C.blush); p.ellipse(22.5, 19.5, 1.7, 1, C.blush); }
+  if (expr !== 'raiva' && expr !== 'dor' && expr !== 'medo') { p.ellipse(7.5, 19.5, 1.7, 1, C.blush); p.ellipse(22.5, 19.5, 1.7, 1, C.blush); }
   p.outline(ink);
   return p;
 }
@@ -612,6 +681,29 @@ function chestP(open) {
   else { p.rect(1, 3, 13, 4, lid); p.rect(1, 7, 13, 5, br); p.rect(1, 7, 13, 1, gold); p.rect(6, 6, 3, 3, gold); p.px(7, 7, '#6a3a1a'); }
   p.outline('#3a2010'); return p.canvas();
 }
+
+// ---------- campos dos sonhos ----------
+function bearCub(bow, step) {   // ursinho filhote
+  var p = new Painter(16, 16); step = step || 0;
+  p.ellipse(5.5, 13.6 - (step === 1 ? 0.8 : 0), 1.7, 1.2, C.white); p.ellipse(10.5, 13.6 - (step === 2 ? 0.8 : 0), 1.7, 1.2, C.white);
+  p.ellipse(8, 11.2, 3.6, 3, C.white); p.ellipse(8, 11.2, 3.6, 3, C.shade, function (x, y, dx, dy) { return dx * 0.5 + dy * 0.9 > 0.6; });
+  p.circle(3.6, 3.4, 1.9, C.white); p.circle(12.4, 3.4, 1.9, C.white); p.px(3, 3, C.earIn); p.px(12, 3, C.earIn);
+  p.ellipse(8, 6.6, 5.4, 4.3, C.white); p.ellipse(8, 6.6, 5.4, 4.3, C.shade, function (x, y, dx, dy) { return dx * 0.35 + dy * 0.95 > 0.72; });
+  p.px(5, 6, C.ink); p.px(10, 6, C.ink); p.px(7, 7, C.nose); p.px(8, 7, C.nose); p.px(7, 8, C.ink); p.px(8, 8, C.ink);
+  p.px(3, 8, C.blush); p.px(12, 8, C.blush);
+  if (bow) { p.rect(10, 1, 2, 2, C.bow); p.rect(13, 1, 2, 2, C.bow); p.px(12, 1, C.bowD); p.px(12, 2, C.bowD); }
+  p.outline(C.ink);
+  return p.canvas();
+}
+function envelope() {   // a cartinha na mesa
+  var p = new Painter(17, 13), paper = '#fffaf0', flap = '#f6e6d6', line = '#dcc4ae';
+  p.rect(1, 2, 15, 10, paper);
+  p.poly([[1, 2], [16, 2], [8.5, 8.4]], flap);
+  p.line(1, 2, 8, 8, line); p.line(15, 2, 9, 8, line);
+  p.px(7, 6, C.heart); p.px(9, 6, C.heart); p.rect(7, 7, 3, 1, C.heart); p.px(8, 8, C.heart);
+  p.outline(C.ink);
+  return p.canvas();
+}
 </script>
 <script>(function () {
   'use strict';
@@ -619,6 +711,7 @@ function chestP(open) {
   var cv = document.getElementById('cv'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
   var ui = document.getElementById('ui');
   var TESTE = /[?&]teste/.test(location.search);
+  var TS = (TESTE && /[?&]rapido/.test(location.search)) ? 0.15 : 1;   // só nos testes automáticos
 
   // =====================================================================
   // história (o jotave fala do jeitinho dele)
@@ -633,92 +726,181 @@ function chestP(open) {
     'so ke esses monstro sao forte… a gente precisa de força premero',
     'e a nossa força ta nas nossa brincadeira kkkk',
     'aki na terra das brincadeira tem 8 monstrinho bobo',
+    'eles num sao mau… so kerem brinka 😼',
     'kada um ke vosse vense da um presente pra luta de verdade 🎁',
     'vosse escolhe o kaminho. eo vo junto o tempo todo 🤍'
   ];
-  var MAPHELP = '<b>toque num lugar do mapa</b> pra ir até lá.<br>os monstrinhos bloqueiam o caminho: vença eles pra passar.<br>os bauzinhos têm lanchinhos e lembranças.<br>na 🎒 fica tudo que você ganhar.';
+  var MAPHELP = '<b>como jogar 🗺️</b><div class="rules">' +
+    '<p>👆 <b>toque num lugar</b> do mapa e a gente anda até lá.</p>' +
+    '<p>⭐ os <b>monstrinhos</b> fecham o caminho: vença eles pra passar.</p>' +
+    '<p>🎁 os <b>bauzinhos</b> têm lanchinhos e lembranças.</p>' +
+    '<p>🎒 tudo que você ganha fica na <b>mochila</b>.</p>' +
+    '<p>🚪 com as 8 estrelinhas, o <b>portal</b> lá no alto abre.</p>' +
+    '<p>esqueceu? toque no <b>?</b> lá em cima ✦</p></div>';
   var ALLDONE = ['vosse venceu os 8 monstrinho!! 😼', 'o portal abriu la no alto ✦ bora?'];
   var PORTAL = [
     'vosse pegou as 8 estrelinha ✦',
     'agora vem os monstro de verdade… 😿',
-    'eles num kaem so kom palavra',
+    'eles num sao de brinkadera. brincar num funciona kom eles',
     'a gente vai ter ke luta junto, lado a lado',
     'usa os dom e os lanchinho ke vosse ganhou',
     'eo to kum vosse 🤍'
   ];
-  var RPGHELP = '<b>luta de verdade ⚔️</b><br>a cada rodada, escolha o que a <b>bea</b> e o <b>jotave</b> fazem.' +
-    '<div class="rules"><p>⚔️ <b>atacar</b> tira coração do monstro.</p><p>✨ <b>dons</b> gastam carinho 💙. 🍪 <b>lanchinhos</b> curam.</p>' +
-    '<p>✦ quando alguém leva dano, a <b>energia</b> sobe. com 3 ✦, depois de um ataque, rola uma <b>dupla</b>.</p>' +
-    '<p class="tri">😊 feliz vence 😡 raiva<br>😡 raiva vence 😢 triste<br>😢 triste vence 😊 feliz</p></div>';
   var PREFINAL = ['esse último monstro… fui eu q criei', 'a culpa é toda minha', 'ele não cai com soco nem com dom', 'mas eu quero muito acabar com ele'];
-  var ENDING = ['vosse konseguiu 🤍', 'nosso coracao ta inteiro dnv', 'agora le isso ake ke eo escrevi pra vosse 😿'];
+  var ENDING = ['vosse konseguiu 🤍', 'nosso coracao ta inteiro dnv', 'vem… eo kero te leva num lugar'];
 
-  // ---------- os 8 monstrinhos das brincadeiras (frases reais da conversa nas lembranças) ----------
+  // campos dos sonhos
+  var DREAM1 = ['ake e o lugar ke a gente sempre kis esta 🤍', 'junto. sem distancia nenhuma', 'olha… a nossa kasinha 🏡'];
+  var DREAM2 = ['eo dexei uma koisa pra vosse na mesa…'];
+  var DREAM_NAUM = 'tabom… ela fika aki te esperando 🤍';
+  // lembranças que ainda não existem (cada uma nasce de uma frase de verdade da conversa)
+  var FUTURO = {
+    cama: { em: '🛏️', lines: ['a gente akordando junto 🤍', 'sem selula, sem distancia'], said: ['você', 'acordar c você do lado', '24/09'] },
+    cozinha: { em: '🍳', lines: ['as 2 cozinha ke faltava kkkk', 'eo fazendo cokie kom leite quente pra vosse 🍪'], said: ['jotave', 'falto mais 2 cozinha', '30/10'] },
+    carrinho: { em: '🚗', lines: ['nosso filho dirigindo aos 11 anos…', 'ixcondido de vosse kkkk', 'e kando vosse precisa, ele te leva no mercado'], said: ['jotave', 'vo ensinar nosso filho digirir aos 11 anos prc', '03/11'] },
+    janela: { em: '🌙', lines: ['aki vosse num precisa mais sonhar kumigo', 'a gente ta junto todo dia ✦'], said: ['você', 'eu sonharia c você todos os dias', '30/10'] },
+    impala: { em: '🚘', lines: ['o impala 70 preti na garagem', 'pronto pra cacar monstro de noite…', 'e o sorvete na volta, eo pago 🍦'], said: ['jotave', 'i a gente vai cacar monstro de noite', '18/11'] }
+  };
+
+  // ---------- os 8 monstrinhos das brincadeiras (todos lutam no mesmo sistema de turnos) ----------
   var FUN = [
-    { id: 'vampiro', name: 'o vampiro', tag: '🦇 vampiro', spr: 'vampiro', mech: 'words',
+    { id: 'vampiro', name: 'vampiro', art: 'o vampiro', tag: '🦇 vampiro', spr: 'vampiro',
       intro: 'olha… um vampiro 🦇 a gente ten ke cacar vampiros premerio kkkk',
-      taunt: 'ninguém caça vampiro sem o kit certo! 🦇', hint: 'toque nas 3 koisa do nosso kit de kaça ✦',
-      good: ['impala 70 preti', 'Winchester', 'sorvete na volta'], bad: ['patinete', 'guarda-chuva', 'alface'],
-      hurt: ['ai! isso é kit de caçador de verdade 😱', 'não! esse kit não!! 😨', 'tá bom… eu vou embora voando 🦇'], laugh: 'kkkk isso não assusta nem morcego',
-      bg: ['#14122e', '#4a3a78'], ground: '#2a2846', fx: 'bats', win: 'vampiro caçado! 🦇', conf: ['#ffffff', '#b8233e', '#cdbfe8'],
+      taunt: 'vampiro: "ninguém caça vampiro sem o kit certo!" 🦇', tip: 'dica: ✦ brincar com o nosso kit de caça (são 3 coisas)',
+      hp: 80, atk: 6, def: 2, spd: 7, emo: 'normal',
+      bg: ['#14122e', '#4a3a78'], ground: '#2a2846', fx: 'bats', conf: ['#ffffff', '#b8233e', '#cdbfe8'],
+      win: 'vampiro caçado! 🦇', winLog: 'o vampiro riu tanto que voou embora 🦇',
+      moves: [
+        { w: 4, kind: 'hit', power: 1.0, text: 'o vampiro deu uma mordidinha em {t} 🦇' },
+        { w: 2, kind: 'drain', amount: 6, text: 'o vampiro sugou o carinho de {t}… (-6 💙)' },
+        { w: 2, kind: 'hit', power: 0.8, emo: 'triste', text: 'o vampiro fez cara de coitado… {t} ficou com dó 😢' },
+        { w: 1, kind: 'nada', text: 'o vampiro ajeitou a capa… 🦇' }
+      ],
+      acts: {
+        good: [['impala 70 preti 🚗', '"um IMPALA 70?? isso é carro de caçador!!" 😱'], ['Winchester', '"WINCHESTER?? não… os caçadores não!!" 😨'], ['sorvete na volta 🍦', '"caçar E tomar sorvete depois?? vocês são profissionais…" 😵']],
+        bad: [['patinete 🛴', '"patinete? kkkk isso não assusta nem morcego" 🦇'], ['guarda-chuva ☂️', '"guarda-chuva? tá chovendo, por acaso?" 🦇'], ['alface 🥬', '"alface? eu sou vampiro, não coelho" kkkk']]
+      },
       reward: { kind: 'especial', id: 'impala' },
       mem: { date: '18/11', lines: [['jotave', 'ndv parsa ja te falei ke te levo no meu impala'], ['você', 'na volta voke podi'], ['jotave', 'e vo musar meu nome pra Winchester'], ['você', 'pagar um sorvete']] } },
-    { id: 'pato', name: 'o pato', tag: '🦆 pato', spr: 'pato', mech: 'whack',
+    { id: 'pato', name: 'pato', art: 'o pato', tag: '🦆 pato', spr: 'pato', gim: 'hide',
       intro: 'kuak?? vosse ouviu isso? 😨',
-      taunt: 'esse pato tá atrás de você….', hint: 'pega o pato kando ele aparecer! ✦',
-      hurt: ['kuak!', 'KUAK!!', 'tá bom… respeita meu pato 🦆'], laugh: 'kuak kuak 😜 (fugiu)',
-      bg: ['#9fd6ec', '#e6f6fc'], ground: '#8cc3d8', fx: 'tiles', win: 'pato pego! 🦆', conf: ['#ffd84a', '#ff8a2a', '#ffffff'],
+      taunt: 'pato: "kuak." (esse pato tá atrás de você….)', tip: 'dica: quando o pato some, ataque não acha ele… mas ✦ brincar sim 👀',
+      hp: 72, atk: 5, def: 2, spd: 11, emo: 'feliz',
+      bg: ['#9fd6ec', '#e6f6fc'], ground: '#8cc3d8', fx: 'tiles', conf: ['#ffd84a', '#ff8a2a', '#ffffff'],
+      win: 'pato respeitado! 🦆', winLog: 'o pato fez "kuak 🥹" e foi embora nadando',
+      moves: [
+        { w: 4, kind: 'hit', power: 1.0, text: 'o pato deu uma bicadinha em {t} 🦆' },
+        { w: 3, kind: 'hide', text: 'o pato sumiu… 👀 esse pato tá atrás de vocês….' },
+        { w: 2, kind: 'all', power: 0.7, text: 'KUAK!! o pato grasnou bem alto 🦆' }
+      ],
+      acts: {
+        good: [['olhar pra trás 👀', '"kuak?!" o pato tava atrás de você mesmo kkkk'], ['respeitar o pato 🦆', '"kuak… 🥹" o pato se sentiu respeitado'], ['olhar no banheiro 🚽', '"KUAK!!" ele ia aparecer no banheiro mesmo kkkk']],
+        bad: [['ignorar o pato', '"KUAK." o pato ficou ofendido 😤'], ['chamar a polícia 🚓', 'a polícia não prende pato kkkk'], ['fechar os olhos 🙈', 'quando abriu… o pato tava mais perto 👀']]
+      },
       reward: { kind: 'snack', id: 'pato', n: 3 },
-      mem: { date: '24/09', lines: [['você', 'respeita meu pato'], ['você', 'esse pato tá atrás de você….']] } },
-    { id: 'arroz', name: 'o saquinho de arroz', tag: '🍚 arroz', spr: 'arroz', mech: 'words',
+      mem: { date: '06/09 · 24/09', lines: [['você', 'esse pato vai aparecer no seu banheiro….'], ['você', 'respeita meu pato'], ['você', 'esse pato tá atrás de você….']] } },
+    { id: 'arroz', name: 'saquinho de arroz', art: 'o saquinho', tag: '🍚 arroz', spr: 'arroz', gim: 'eat',
       intro: 'ixi, o saquinho de arroz… ele vai perguntar se vosse komeu kkkk',
-      taunt: 'JÁ KOMEU?? tem ke kome mais arros!! 🍚', hint: 'toque nas 3 ke o jotave sempre pergunta ✦',
-      good: ['kade vos?', 'komeu?', 'bebeu agua?'], bad: ['pagou o boleto?', 'lavou a louça?', 'fez a lição?'],
-      hurt: ['é… ele pergunta isso mesmo 🍚', 'ok ok… ele cuida de você 🥺', 'tá bom… mas kome direitinho viu 🍚'], laugh: 'isso o jotave nunca perguntou kkkk',
-      bg: ['#b9772e', '#f3cf86'], ground: '#9a6430', fx: 'rice', win: 'saquinho de arroz vencido! 🍚', conf: ['#fffdf5', '#dcb77c', '#ffffff'],
+      taunt: 'saquinho de arroz: "JÁ KOMEU?? tem ke kome mais arros!!" 🍚', tip: 'dica: ✦ brincar com as perguntas do jotave… e comer lanchinho deixa ele feliz demais 🍚',
+      hp: 80, atk: 6, def: 3, spd: 6, emo: 'normal',
+      bg: ['#b9772e', '#f3cf86'], ground: '#9a6430', fx: 'rice', conf: ['#fffdf5', '#dcb77c', '#ffffff'],
+      win: 'saquinho de arroz vencido! 🍚', winLog: 'o saquinho ficou tão feliz que esqueceu de perguntar 🍚',
+      moves: [
+        { w: 3, kind: 'hit', power: 1.0, text: 'o saquinho jogou arros em {t} 🍚' },
+        { w: 3, kind: 'all', power: 0.55, text: '"JÁ KOMEU?? JÁ BEBEU AGUA??" o saquinho perguntou pra todo mundo de uma vez 🍚' },
+        { w: 2, kind: 'buff', buff: 'def', turns: 2, text: 'o saquinho se encheu de arros… (defesa ↑)' }
+      ],
+      acts: {
+        good: [['kade vos?', '"é… ele sempre pergunta isso mesmo" 🍚'], ['komeu?', '"ok ok… ele cuida de você" 🥺'], ['bebeu agua?', '"JÁ BEBEU AGUA?" o saquinho se emocionou 💧']],
+        bad: [['pagou o boleto?', '"boleto??" isso o jotave nunca perguntou kkkk'], ['lavou a louça?', '"louça?" o saquinho ficou confuso 🍚'], ['fez a lição?', '"lição?" isso não é coisa do jotave kkkk']]
+      },
       reward: { kind: 'snack', id: 'arros', n: 2 },
       mem: { date: '17/08', lines: [['jotave', 'kome direito'], ['jotave', 'tem ke comer'], ['jotave', 'mais arros']] } },
-    { id: 'shitzu', name: 'o shitzu', tag: '🐶 shitzu', spr: 'shitzu', mech: 'tickle',
+    { id: 'shitzu', name: 'shitzu', art: 'o shitzu', tag: '🐶 shitzu', spr: 'shitzu', gim: 'laugh',
       intro: 'esse shitzu nunca ri… duvido ke vosse num faz ele ri 😼',
-      taunt: 'eu NUNCA rio. nunca.', hint: 'faz cosquinha: toque no shitzu! ✦',
-      hurt: ['hi…', 'hihi… para…', 'HIHIHIHIHI 😹'],
-      bg: ['#5fae6a', '#c8ecb2'], ground: '#4f9a5a', fx: 'grass', win: 'o shitzu riu! 😹', conf: ['#fff7ec', '#ff6f9c', '#ffffff'],
+      taunt: 'shitzu: "eu NUNCA rio. nunca."', tip: 'dica: ✦ brincar = cosquinha! mas cuidado onde kkkk',
+      hp: 84, atk: 6, def: 2, spd: 8, emo: 'normal',
+      bg: ['#5fae6a', '#c8ecb2'], ground: '#4f9a5a', fx: 'grass', conf: ['#fff7ec', '#ff6f9c', '#ffffff'],
+      win: 'o shitzu riu! 😹', winLog: 'HIHIHIHIHI 😹 o shitzu riu até cair',
+      moves: [
+        { w: 3, kind: 'hit', power: 1.0, text: 'o shitzu latiu na cara de {t} 🐶' },
+        { w: 2, kind: 'buff', buff: 'def', turns: 2, text: 'o shitzu fez cara séria… "eu NUNCA rio." (defesa ↑)' },
+        { w: 2, kind: 'all', power: 0.7, text: 'o shitzu rolou no chão e derrubou todo mundo 🐶' }
+      ],
+      acts: {
+        good: [['cosquinha na barriguinha', '"hi…" o shitzu quase riu 🐶'], ['cosquinha atrás da orelha', '"hihi… para…" 😹'], ['cosquinha no pezinho', '"HIHIHIHI" risada de shitzu!! 😹']],
+        bad: [['dar banho 🛁', '"GRRR" o shitzu odeia banho 😤'], ['dar bronca', 'o shitzu fez cara de ofendido… 🐶'], ['cantar ópera 🎤', 'o shitzu tapou as orelhas kkkk']]
+      },
       reward: { kind: 'dom', id: 'shitzu' },
       mem: { date: '15/10', lines: [['jotave', 'verdoka risada de shitzu'], ['jotave', 'eo te amo']] } },
-    { id: 'kasinha', name: 'a kasinha', tag: '🏠 kasinha', spr: 'kasinha', mech: 'words',
+    { id: 'kasinha', name: 'kasinha', art: 'a kasinha', tag: '🏠 kasinha', spr: 'kasinha', gim: 'house',
       intro: 'a nossa kasinha!! ela ta se achando perfeita kkkk',
-      taunt: 'eu sou uma kasinha PERFEITA. não falta nada!', hint: 'toque nas 3 koisa ke falta na nossa kasinha ✦',
-      good: ['+2 cozinha', 'piscina maior', 'mais quadra de futebau'], bad: ['menos janela', 'parede torta', 'goteira'],
-      hurt: ['…tá, falta cozinha', 'a piscina É pekena 😳', 'tá bom… pode reformar 🏠'], laugh: 'isso ninguém kiz kkkk',
-      bg: ['#6fb6ec', '#d8f0ff'], ground: '#7bbf6a', fx: 'clouds', win: 'kasinha reformada! 🏠', conf: ['#d6403f', '#fff1dc', '#4aa8de'],
+      taunt: 'kasinha: "eu sou uma kasinha PERFEITA. não falta nada!"', tip: 'dica: ela é durona (defesa alta). ✦ brincar com o que falta nela abaixa a defesa 🏠',
+      hp: 90, atk: 5, def: 13, spd: 5, emo: 'normal',
+      bg: ['#6fb6ec', '#d8f0ff'], ground: '#7bbf6a', fx: 'clouds', conf: ['#d6403f', '#fff1dc', '#4aa8de'],
+      win: 'kasinha reformada! 🏠', winLog: 'a kasinha aceitou a reforma 🏠✨',
+      moves: [
+        { w: 3, kind: 'hit', power: 1.0, text: 'a kasinha bateu a porta na cara de {t} 🚪' },
+        { w: 2, kind: 'all', power: 0.6, text: 'a kasinha jogou água da piscina (pequena) em todo mundo 💦' },
+        { w: 2, kind: 'buff', buff: 'def', turns: 2, text: 'a kasinha trancou as portas… (defesa ↑)' }
+      ],
+      acts: {
+        good: [['+2 cozinha 🍳', '"…tá, falta cozinha" (a defesa dela caiu!) 🏠'], ['piscina maior 🏊', '"a piscina É pekena…" 😳 (defesa ↓)'], ['mais quadra de futebau ⚽', '"10 quadra é pouco mesmo…" (defesa ↓) 🏠']],
+        bad: [['menos janela', '"menos janela?" isso ninguém kiz kkkk'], ['parede torta', '"parede torta??" a kasinha ficou brava 😤'], ['goteira 💧', '"goteira NÃO!!" kkkk']]
+      },
       reward: { kind: 'snack', id: 'cokie', n: 2 },
       mem: { date: '30/10', lines: [['você', 'eu ja comprei nossa casa 😡'], ['jotave', 'falto mais 2 cozinha'], ['jotave', 'ea piscina e pequena'], ['jotave', 'e so tem 10 quadra de futebau']] } },
-    { id: 'ourica', name: 'a sinhora ouriça', tag: '🦔 ouriça', spr: 'ourica', mech: 'quiz',
+    { id: 'ourica', name: 'sinhora ouriça', art: 'a sinhora ouriça', tag: '🦔 ouriça', spr: 'ourica', gim: 'quiz',
       intro: 'a sinhora ouriça kiz fazer um kuiz kom vosse 🦔',
-      taunt: 'bem-vinda ao kuiz da sinhora ouriça! 🎤', hint: 'acerte as 3 perguntas ✦',
+      taunt: 'sinhora ouriça: "bem-vinda ao kuiz da sinhora ouriça!" 🎤', tip: 'dica: ✦ brincar = responder o kuiz. só um responde por rodada!',
+      hp: 75, atk: 5, def: 2, spd: 7, emo: 'feliz',
+      bg: ['#3a1650', '#8a3a8a'], ground: '#4a2060', fx: 'stage', conf: ['#ffd84a', '#ff9fbf', '#ffffff'],
+      win: 'kuiz vencido! 🦔', winLog: '"nota mil!!" 🏆 a sinhora ouriça aplaudiu de pé',
+      moves: [
+        { w: 3, kind: 'hit', power: 1.0, text: 'a sinhora ouriça deu uma espetadinha em {t} 🦔' },
+        { w: 2, kind: 'buff', buff: 'atk', turns: 2, text: 'a sinhora ouriça arrumou o microfone 🎤 (ataque ↑)' },
+        { w: 2, kind: 'emoall', emo: 'feliz', text: 'a sinhora ouriça contou uma piada… todo mundo ficou FELIZ 😊' }
+      ],
       quiz: [
         { q: 'o que a sinhora ouriça falou do jotave?', ok: 'que ele é lindu', no: ['que ele ronca', 'que ele é chato'] },
         { q: 'quem tem risada de shitzu?', ok: 'a verdoka', no: ['o jotave', 'a sinhora ouriça'] },
         { q: 'o que o jotave canta quando você tá gripada?', ok: 'scooby do', no: ['parabéns pra você', 'hino nacional'] }
       ],
-      hurt: ['acertou! 🎉', 'acertou de novo!! 🎉', 'nota mil! 🏆'], laugh: 'eeerrou! kkkk tenta de novo',
-      bg: ['#3a1650', '#8a3a8a'], ground: '#4a2060', fx: 'stage', win: 'kuiz vencido! 🦔', conf: ['#ffd84a', '#ff9fbf', '#ffffff'],
+      quizOk: ['"acertou!!" 🎉', '"acertou de novo!!" 🎉', '"NOTA MIL!" 🏆'],
       reward: { kind: 'dom', id: 'lindu' },
       mem: { date: '01/10', lines: [['você', 'sinhora ouriça falou que você é lindu']] } },
-    { id: 'cacau', name: 'cabeludecacau100%amargo', tag: '🍫 cacau', spr: 'cacau', mech: 'words',
+    { id: 'cacau', name: 'cabeludecacau100%amargo', art: 'o cabeludo', tag: '🍫 cacau', spr: 'cacau',
       intro: 'nao acredito… o cabeludecacau100%amargo 😼',
-      taunt: 'kem é a franjatortinhadechoklatu aki?? 😼', hint: 'toque nos 3 apelido ke o jotave te deu ✦',
-      good: ['verdoka', 'beascoita', 'pankeca'], bad: ['colega', 'madame', 'chefia'],
-      hurt: ['ei… esse apelido é fofo 😳', 'para… tô derretendo 😵', 'tá bom… a franja é linda 🍫'], laugh: 'ele nunca te chamou disso kkkk',
-      bg: ['#3b2216', '#b8735a'], ground: '#5a3424', fx: 'choco', win: 'o cabeludo derreteu! 🍫', conf: ['#4b2a1b', '#7d4b33', '#d6403f'],
+      taunt: 'cabeludo: "kem é a franjatortinhadechoklatu aki??" 😼', tip: 'dica: ele tá 😡 com raiva… e 😊 feliz vence 😡 raiva! ✦ brincar com os apelidos que o jotave te deu',
+      hp: 85, atk: 7, def: 3, spd: 8, emo: 'raiva',
+      bg: ['#3b2216', '#b8735a'], ground: '#5a3424', fx: 'choco', conf: ['#4b2a1b', '#7d4b33', '#d6403f'],
+      win: 'o cabeludo derreteu! 🍫', winLog: 'o cabeludo derreteu todinho de vergonha 🍫',
+      moves: [
+        { w: 3, kind: 'hit', power: 1.0, text: 'o cabeludo jogou chokolate amargo em {t} 🍫' },
+        { w: 3, kind: 'hitb', who: 0, power: 0.8, emo: 'triste', text: '"franja tortinha!" o cabeludo zoou a franja da bea… 😢', alt: 'o cabeludo jogou chokolate amargo no jotave 🍫' },
+        { w: 2, kind: 'buff', buff: 'atk', turns: 2, text: 'o cabeludo ficou ainda mais amargo… (ataque ↑)' }
+      ],
+      acts: {
+        good: [['verdoka', '"ei… esse apelido é fofo" 😳'], ['beascoita 🍪', '"para… tô derretendo" 😵'], ['pankeca 🥞', '"tá bom… a franja é linda" 🍫']],
+        bad: [['colega', '"colega??" ele nunca te chamou disso kkkk'], ['madame', '"madame?" kkkk que isso'], ['chefia', '"chefia" é sério demais pra vocês kkkk']]
+      },
       reward: { kind: 'dupla', id: 'kakau' },
       mem: { date: '19/09', lines: [['jotave', 'poh franjatortinhadechoklatu'], ['você', 'poh cabeludecacau100%amargo']] } },
-    { id: 'korretor', name: 'korretor automátiko', tag: '📱 korretor', spr: 'korretor', mech: 'words',
+    { id: 'korretor', name: 'korretor automátiko', art: 'o korretor', tag: '📱 korretor', spr: 'korretor',
       intro: 'o korretor automátiko… ele odeia o jeito ke eo escrevo 😿',
-      taunt: 'é VOCÊ, não VOSSE!! 🤓 deixa eu corrigir isso…', hint: 'toque nas 3 do jeito ke o jotave escreve ✦',
-      good: ['vosse', 'kero', 'nunk'], bad: ['você', 'quero', 'nunca'],
-      hurt: ['ISSO NEM EXISTE… 😵', 'com K??? 🤯', 'tá bom… vosse venceu… VOSSE kkkk 📵'], laugh: 'isso! português certinho 🤓',
-      bg: ['#24406e', '#7fb2e5'], ground: '#2f4f7a', fx: 'redx', win: 'korretor desligado! 📵', conf: ['#e23c3c', '#ffffff', '#9fb6d6'],
+      taunt: 'korretor: "é VOCÊ, não VOSSE!! deixa eu corrigir isso…" 🤓', tip: 'dica: ✦ brincar escrevendo do jeitinho do jotave!',
+      hp: 90, atk: 7, def: 3, spd: 9, emo: 'normal',
+      bg: ['#24406e', '#7fb2e5'], ground: '#2f4f7a', fx: 'redx', conf: ['#e23c3c', '#ffffff', '#9fb6d6'],
+      win: 'korretor desligado! 📵', winLog: '"…VOSSE." o korretor desistiu e desligou 📵',
+      moves: [
+        { w: 3, kind: 'hit', power: 1.0, text: 'o korretor corrigiu {t}: "é VOCÊ, não VOSSE!" 🤓' },
+        { w: 2, kind: 'drain', amount: 7, text: 'o korretor apagou as mensagens de {t}… (-7 💙)' },
+        { w: 2, kind: 'all', power: 0.8, emo: 'raiva', text: 'o korretor sublinhou tudo de vermelho… todo mundo ficou COM RAIVA 😡' }
+      ],
+      acts: {
+        good: [['vosse', '"ISSO NEM EXISTE…" 😵'], ['kero', '"com K???" 🤯'], ['nunk', '"tá bom… VOSSE venceu" 📵']],
+        bad: [['você', '"isso! português certinho" 🤓 (ele adorou)'], ['quero', '"perfeito!" 🤓 o korretor ficou feliz'], ['nunca', '"exato!" 🤓 isso não é do jotave kkkk']]
+      },
       reward: { kind: 'dom', id: 'prova' },
       mem: { date: '15/10', lines: [['jotave', 'i not spek porteguisekkkj']] } }
   ];
@@ -732,14 +914,13 @@ function chestP(open) {
   var MEMS_B = [
     { date: '17/08', lines: [['jotave', 'sabea bea ke eu te amo'], ['você', 'euu te amo']] },
     { date: '09/10', lines: [['jotave', 'a melhor namorka do niverso'], ['você', 'eu te amo, melhor namoreco do universo']] },
-    { date: '12/10', lines: [['jotave', 'verdoma komo vose nao akoda com o cabelo cheio de formiga com tanto chocolatin dess'], ['você', 'é porke você me protege']] },
-    { date: '24/09', lines: [['jotave', 'sdds do que a gente não viveu ainda']] }
+    { date: '12/10', lines: [['jotave', 'verdoma komo vose nao akoda com o cabelo cheio de formiga com tanto chocolatin dess'], ['você', 'é porke você me protege']] }
   ];
 
   // ---------- dons, lanchinhos, duplas e especial (a recompensa das brincadeiras) ----------
   var DONS = {
-    cuidado: { who: 0, name: 'cuidado na rua', em: '🚦', cost: 5, tgt: 'ally', desc: 'protege alguém: leva metade do dano nessa rodada' },
-    chilique: { who: 0, name: 'chilique', em: '😡', cost: 4, tgt: 'self', desc: 'a bea fica COM RAIVA: mais ataque, menos defesa' },
+    cuidado: { who: 0, name: 'cuidado na rua', em: '🚦', cost: 5, tgt: 'ally', desc: 'protege alguém: leva metade do dano nessa rodada (age primeiro)' },
+    chilique: { who: 0, name: 'chilique', em: '😡', cost: 4, tgt: 'self', desc: 'a bea fica COM RAIVA: bate mais forte, defende menos' },
     meliga: { who: 0, name: 'ME LIGA BEBÊ', em: '📞', cost: 7, tgt: 'none', desc: '+4 de energia ✦' },
     shitzu: { who: 0, name: 'risada de shitzu', em: '🐶', cost: 5, tgt: 'ally', desc: 'deixa alguém FELIZ' },
     prova: { who: 0, name: 'boa prova', em: '📝', cost: 7, tgt: 'ally', desc: '"vc vai tirar nota máxima": ataque ↑ por 3 rodadas' },
@@ -750,12 +931,12 @@ function chestP(open) {
     scooby: { who: 1, name: 'kanta scooby do', em: '🎤', cost: 9, tgt: 'none', desc: 'cura 15 dos dois e deixa a bea FELIZ' }
   };
   var LANCHES = {
-    paokeja: { name: 'pão de keja', em: '🧀', tgt: 'ally', desc: 'cura 30 de coração' },
-    arros: { name: 'arros', em: '🍚', tgt: 'any', desc: 'acorda quem desmaiou (ou cura 25)' },
-    cokie: { name: 'cokie kom leite quente', em: '🍪', tgt: 'ally', desc: 'cura 40 e deixa FELIZ' },
-    macarrao: { name: 'macarrao kom salsicha', em: '🍝', tgt: 'ally', desc: 'enche o coração todinho' },
-    sorvete: { name: 'sorvete', em: '🍦', tgt: 'ally', desc: '+15 de carinho' },
-    milk: { name: 'milksheika di pessaga', em: '🥤', tgt: 'ally', desc: '+30 de carinho' },
+    paokeja: { name: 'pão de keja', em: '🧀', tgt: 'ally', food: true, desc: 'cura 30 de coração' },
+    arros: { name: 'arros', em: '🍚', tgt: 'any', food: true, desc: 'acorda quem desmaiou (ou cura 25)' },
+    cokie: { name: 'cokie kom leite quente', em: '🍪', tgt: 'ally', food: true, desc: 'cura 40 e deixa FELIZ' },
+    macarrao: { name: 'macarrao kom salsicha', em: '🍝', tgt: 'ally', food: true, desc: 'enche o coração todinho' },
+    sorvete: { name: 'sorvete', em: '🍦', tgt: 'ally', food: true, desc: '+15 de carinho' },
+    milk: { name: 'milksheika di pessaga', em: '🥤', tgt: 'ally', food: true, desc: '+30 de carinho' },
     pato: { name: 'figurinha do pato', em: '🦆', tgt: 'enemy', desc: 'o monstro fica TRISTE (o pato tá atrás dele….)' }
   };
   var DUPLAS = {
@@ -765,12 +946,12 @@ function chestP(open) {
   var ESPECIAL = { impala: { name: 'IMPALA 70 PRETI', em: '🚗', desc: 'com 10 ✦: vocês passam de impala por cima do monstro' } };
   var INV = { dons: [['cuidado', 'chilique', 'meliga'], ['abrasso', 'kadevos', 'duur']], duplas: ['chama'], especial: [], snacks: { paokeja: 1 } };
 
-  // ---------- os 3 sentimentos ruins (luta por turnos) ----------
+  // ---------- os 3 sentimentos ruins ----------
   var RPGB = [
-    { id: 'inseg', name: 'insegurança', art: 'a insegurança', spr: 0, hp: 180, atk: 9, def: 3, spd: 6, emo: 'triste',
+    { id: 'inseg', name: 'insegurança', art: 'a insegurança', spr: 0, hp: 150, atk: 9, def: 3, spd: 6, emo: 'triste',
       bg: ['#1f3328', '#4f8a5e'], ground: '#3d6b4a', tremble: true,
       intro: ['a insegurança apareceu…', 'insegurança: "e se não for pra sempre…?"'],
-      tip: 'dica: 😡 raiva vence 😢 triste (o chilique da bea!)',
+      tip: 'dica: ela tá 😢 triste… e 😡 raiva vence 😢 triste (o chilique da bea!)',
       moves: [
         { w: 4, kind: 'hit', power: 1.0, emo: 'triste', text: 'a insegurança sussurrou "e se não for pra sempre…?" pra {t}' },
         { w: 3, kind: 'all', power: 0.7, text: 'a insegurança comparou vocês com os outros casais…' },
@@ -779,10 +960,10 @@ function chestP(open) {
       ],
       phase: { lines: ['insegurança: "e se ele cansar de você…?"', 'jotave: "nunk. 😤"'], add: { w: 3, kind: 'all', power: 0.8, emo: 'triste', text: 'a insegurança espalhou dúvida em todo mundo… 😢' } },
       defeat: ['a insegurança foi sumindo na névoa…', 'jotave: "kando a gente konfia um no otro, ela num tem vez 🤍"'] },
-    { id: 'ciume', name: 'ciúme', art: 'o ciúme', spr: 1, hp: 200, atk: 10, def: 4, spd: 9, emo: 'raiva',
+    { id: 'ciume', name: 'ciúme', art: 'o ciúme', spr: 1, hp: 170, atk: 10, def: 4, spd: 9, emo: 'raiva',
       bg: ['#13293d', '#3f86b4'], ground: '#2c5f80',
       intro: ['o ciúme apareceu… 👀', 'ciúme: "com quem será que tá falando agora…?"'],
-      tip: 'dica: 😊 feliz vence 😡 raiva (risada de shitzu, cokie, scooby do!)',
+      tip: 'dica: ele tá 😡 com raiva… 😊 feliz vence 😡 raiva (risada de shitzu, cokie, scooby do!)',
       moves: [
         { w: 4, kind: 'hit', power: 1.1, emo: 'raiva', text: 'o ciúme perguntou "com quem tá falando?" pra {t}' },
         { w: 2, kind: 'debuff', turns: 2, text: 'o ciúme olhou {t} de lado… (defesa ↓)' },
@@ -792,24 +973,46 @@ function chestP(open) {
       phase: { lines: ['ciúme: "…e se ela gostar mais de outro?"', 'jotave: "eo tenho ke aprende a confia 😔"', 'o ciúme começou a fazer drama! 😢'], emo: 'triste',
         add: { w: 3, kind: 'all', power: 0.8, emo: 'triste', text: 'o ciúme fez um drama enorme… todo mundo ficou triste 😢' }, tip: 'dica: agora ele tá 😢 triste… 😡 raiva vence 😢 triste!' },
       defeat: ['o ciúme murchou todinho…', 'jotave: "confiança e respeito… é isso ke eo kero te da 🤍"'] },
-    { id: 'raiva', name: 'raiva', art: 'a raiva', spr: 2, hp: 220, atk: 10, def: 3, spd: 7, emo: 'raiva', smoke: true,
+    { id: 'raiva', name: 'raiva', art: 'a raiva', spr: 2, hp: 190, atk: 10, def: 3, spd: 7, emo: 'raiva', smoke: true,
       bg: ['#2a0d0d', '#b8452e'], ground: '#5a2a22',
       intro: ['a raiva apareceu! 🔥', 'raiva: "GRITA! fala sem pensar!"'],
-      tip: 'dica: 😊 feliz vence 😡 raiva!',
+      tip: 'dica: ela tá 😡 com raiva… 😊 feliz vence 😡 raiva!',
       moves: [
         { w: 3, kind: 'all', power: 0.75, text: 'a raiva deu um GRITO!' },
-        { w: 4, kind: 'hit', power: 1.15, text: 'a raiva deu um soco em {t}!' },
+        { w: 4, kind: 'hit', power: 1.1, text: 'a raiva deu um soco em {t}!' },
         { w: 2, kind: 'hit', power: 0.9, emo: 'raiva', text: 'a raiva fez {t} falar sem pensar…' },
         { w: 1, kind: 'buff', buff: 'atk', turns: 2, text: 'a raiva bufou… (ataque ↑)' }
       ],
-      phase: { lines: ['a raiva ficou FURIOSA! 🔥🔥'], emo: 'furia', charge: true, tip: 'dica: kando ela juntar fogo, usa "cuidado na rua"!' },
+      phase: { lines: ['a raiva ficou FURIOSA! 🔥🔥'], emo: 'furia', charge: true, tip: 'dica: kando ela juntar fogo, usa "cuidado na rua" (age primeiro!)' },
       defeat: ['a raiva foi apagando… 💨', 'jotave: "kalma, paciência e abraço… a gente aprende junto 🤍"'] }
   ];
-  var FINAL = { name: 'você sabe o que eu fiz', taunt: 'vocês nunca mais vão juntar esse coração.', hint: 'toque nas 3 palavras boas ✦ ignore as ruins',
-    good: ['verdade', 'arrependimento', 'mudança'], bad: ['mentira', 'segredo', 'indiferença'], hurt: ['…', 'NÃO…', 'impossível…'], laugh: 'isso… isso me deixa mais forte',
-    bg: ['#050306', '#24091a'], ground: '#140810', final: true };
 
-  var LETTER_HEAD = 'eu sempre vou te amar, independente de tudo, meu amor';
+  // ---------- o último monstro: não cai com ataque (é outra estratégia) ----------
+  var FINAL = { id: 'final', name: 'você sabe o que eu fiz', art: 'o monstro', hp: 100, atk: 9, def: 99, spd: 8, emo: 'normal',
+    bg: ['#050306', '#24091a'], ground: '#140810',
+    intro: ['você sabe o que eu fiz: "vocês nunca mais vão juntar esse coração."', 'o monstro olhou pra bea… e ela ficou com MEDO 😨'],
+    tip: 'dica: 🌬️ respirar tira o medo · 💭 lembrar enfraquece · 🛡️ o jotave protege',
+    mems: [
+      { date: '26/07', lines: [['você', 'eu te amo pra sempre, bebe']] },
+      { date: '14/09', lines: [['você', 'vc n tá atendendo, daí vou ficar acordada até você me ligar']] },
+      { date: '15/10', lines: [['jotave', 'vc acha q isso vai dar certo?'], ['você', 'claro q eu acho']] },
+      { date: '24/09', lines: [['jotave', 'sdds do que a gente não viveu ainda'], ['você', 'acordar c você do lado']] }
+    ],
+    memLog: ['a bea lembrou do primeiro dia… o monstro tremeu', 'a bea lembrou das noites esperando a ligação… o monstro ficou menor',
+      'a bea lembrou que acreditou na gente… o monstro perdeu força', 'a bea lembrou do que a gente ainda vai viver… o monstro tá fraco'],
+    words: { good: [['verdade', 'jotave: "chega de esconder. essa é a verdade."'], ['arrependimento', 'jotave: "eu me arrependo de verdade, bea."'], ['mudança', 'jotave: "com atitude, não só com palavra."']],
+      bad: ['mentira', 'segredo', 'indiferença'], laugh: 'o monstro: "isso… isso me deixa mais forte"' },
+    moves: [
+      { w: 3, kind: 'fear', power: 0.6, text: '"e se acontecer de novo?" a bea ficou com MEDO 😨' },
+      { w: 3, kind: 'hit', power: 1.0, text: 'a dor voltou de uma vez… ({t})' },
+      { w: 2, kind: 'drain', amount: 6, text: 'o monstro tentou apagar as lembranças… (-6 💙 de {t})' },
+      { w: 2, kind: 'all', power: 0.7, text: 'o silêncio ficou pesado…' }
+    ],
+    mid: { w: 3, kind: 'fear', power: 0.7, text: '"como confiar de novo?" a bea ficou com MEDO 😨', reply: 'jotave: "eu sei… eu vou provar todo dia."' },
+    weak: { w: 6, kind: 'nada', text: 'o monstro tá fraco… ele só consegue sussurrar "…"' },
+    defeat: ['o monstro virou pó… ✦'] };
+
+    var LETTER_HEAD = 'eu sempre vou te amar, independente de tudo, meu amor';
   var LETTER = [
     "verdoka 🤍",
     "",
@@ -920,8 +1123,9 @@ function chestP(open) {
   ].join('\n');
   var LETTER_SIGN = 'jotave ti ama 🤍';
 
+
   // =====================================================================
-  // tela, som
+  // tela
   // =====================================================================
   var SC = 1;
   function fit() {
@@ -932,17 +1136,48 @@ function chestP(open) {
   fit(); addEventListener('resize', fit); if (window.visualViewport) visualViewport.addEventListener('resize', fit);
   function toGame(e) { var r = document.getElementById('game').getBoundingClientRect(); return { x: (e.clientX - r.left) / SC, y: (e.clientY - r.top) / SC }; }
 
-  var A = { ctx: null, on: true, drone: null };
-  A.unlock = function () { try { if (!A.ctx) A.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (A.ctx.state === 'suspended') A.ctx.resume(); } catch (e) {} };
+  // =====================================================================
+  // som: efeitos + musiquinhas originais (tudo feito aqui, nota por nota)
+  // =====================================================================
+  var A = { ctx: null, on: true, master: null, mus: null, dly: null, noise: null };
+  var MUS = { cur: null, want: null, song: null, ev: null, i: 0, t0: 0, bus: null, send: null, lp: null, timer: 0 };
+  A.unlock = function () {
+    try {
+      if (!A.ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+        var c = A.ctx = new AC();
+        A.master = c.createGain(); A.master.gain.value = A.on ? 0.9 : 0; A.master.connect(c.destination);
+        A.mus = c.createGain(); A.mus.gain.value = 0.5; A.mus.connect(A.master);
+        // ecozinho suave (deixa a caixinha de música com cara de sonho)
+        A.dly = c.createDelay(1); A.dly.delayTime.value = 0.27;
+        var fb = c.createGain(); fb.gain.value = 0.33;
+        var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+        A.dly.connect(lp); lp.connect(fb); fb.connect(A.dly); lp.connect(A.mus);
+        var len = Math.floor(c.sampleRate * 0.3), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+        A.noise = buf;
+      }
+      if (A.ctx.state === 'suspended') A.ctx.resume();
+      if (MUS.want && MUS.cur !== MUS.want) Music.play(MUS.want);
+    } catch (e) {}
+  };
   A.tone = function (f, dur, type, vol, f2, delay) {
     if (!A.on || !A.ctx) return;
     try {
       var t = A.ctx.currentTime + (delay || 0), o = A.ctx.createOscillator(), gn = A.ctx.createGain();
       o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
       gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(vol || 0.04, t + 0.01); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(gn); gn.connect(A.ctx.destination); o.start(t); o.stop(t + dur + 0.03);
+      o.connect(gn); gn.connect(A.master); o.start(t); o.stop(t + dur + 0.03);
     } catch (e) {}
   };
+  A.setOn = function (on) {
+    A.on = on;
+    if (A.master && A.ctx) { try { var t = A.ctx.currentTime; A.master.gain.cancelScheduledValues(t); A.master.gain.setTargetAtTime(on ? 0.9 : 0, t, 0.05); } catch (e) {} }
+  };
+  document.addEventListener('visibilitychange', function () {
+    if (!A.ctx) return;
+    try { if (document.hidden) A.ctx.suspend(); else A.ctx.resume(); } catch (e) {}
+  });
   var sfx = {
     blip: function () { A.tone(900, 0.035, 'square', 0.012); },
     tap: function () { A.tone(660, 0.05, 'square', 0.03); },
@@ -959,25 +1194,160 @@ function chestP(open) {
     hihi: function () { A.tone(900, 0.06, 'triangle', 0.04, 1300); A.tone(1000, 0.06, 'triangle', 0.035, 1400, 0.07); },
     open: function () { [523, 784, 1046, 1318].forEach(function (f, i) { A.tone(f, 0.12, 'square', 0.04, null, i * 0.06); }); },
     bump: function () { A.tone(140, 0.09, 'square', 0.03); },
-    chime: function () { [1046, 1318, 1568, 2093].forEach(function (f, i) { A.tone(f, 0.6, 'sine', 0.05, null, i * 0.2); }); }
+    chime: function () { [1046, 1318, 1568, 2093].forEach(function (f, i) { A.tone(f, 0.6, 'sine', 0.05, null, i * 0.2); }); },
+    memo: function () { [784, 1046, 1318].forEach(function (f, i) { A.tone(f, 0.5, 'sine', 0.045, null, i * 0.16); }); }
   };
-  A.startDrone = function () {
-    if (!A.on || !A.ctx || A.drone) return;
+
+  // ---------- notas ----------
+  var NOTE = {};
+  (function () {
+    var nm = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'], fl = { 'C#': 'Db', 'D#': 'Eb', 'F#': 'Gb', 'G#': 'Ab', 'A#': 'Bb' };
+    for (var o = 0; o < 9; o++) nm.forEach(function (n, k) { var f = 440 * Math.pow(2, (o * 12 + k - 57) / 12); NOTE[n + o] = f; if (fl[n]) NOTE[fl[n] + o] = f; });
+  })();
+  // cada faixa: [instrumento, volume, 'nota:tempos nota:tempos | …']  (R = pausa, + = acorde)
+  function waltz(chords) {
+    var T = { C: ['C3', 'E4+G4'], G: ['G2', 'B3+D4'], Am: ['A2', 'C4+E4'], Em: ['E3', 'G3+B3'], F: ['F2', 'A3+C4'], Dm: ['D3', 'F3+A3'] };
+    return chords.split(' ').map(function (c) { var t = T[c]; return t[0] + ' ' + t[1] + ' ' + t[1]; }).join(' | ');
+  }
+  function rep(s, n) { var r = []; for (var i = 0; i < n; i++) r.push(s); return r.join(' | '); }
+  var SONGS = {
+    // campos dos sonhos: valsinha de caixinha de música (melodia original)
+    sonhos: { bpm: 84, wet: 0.55, lp: 4200, tracks: [
+      ['box', 0.12, 'E5 G5 C6 | B5:2 G5 | A5 G5 E5 | G5:3 | F5 A5 C6 | B5:2 A5 | G5 E5 D5 | E5:3 | C5 E5 G5 | A5:2 G5 | F5 E5 D5 | G5:3 | E5 G5 C6 | D6 C6 B5 | A5 B5 D6 | C6:3 | ' +
+        'A5 C6 E6 | D6:2 C6 | B5 G5 B5 | C6:3 | A5 C6 F6 | E6:2 D6 | D6 B5 G5 | G5:3'],
+      ['box', 0.045, waltz('C G Am Em F G C Am C F Dm G C Em G C Am Dm G C F C G G')]
+    ] },
+    // luta dos monstrinhos: animadinha
+    luta: { bpm: 140, wet: 0.08, lp: 2600, tracks: [
+      ['sq', 0.026, 'C5:.5 R:.5 E5:.5 G5:.5 A5:.5 G5:.5 E5 | F5:.5 R:.5 A5:.5 C6:.5 A5:.5 G5:.5 F5 | D5:.5 G5:.5 B5:.5 D6:.5 C6:.5 B5:.5 G5 | E5:.5 G5:.5 C6 R G5:.5 A5:.5 | ' +
+        'A5:.5 R:.5 C6:.5 E6:.5 D6:.5 C6:.5 A5 | F5:.5 A5:.5 C6:.5 A5:.5 G5:.5 F5:.5 E5 | D5:.5 E5:.5 F5:.5 G5:.5 A5:.5 B5:.5 C6:.5 D6:.5 | C6 G5:.5 E5:.5 C5 R'],
+      ['tri', 0.075, 'C3 G3 C3 G3 | F2 C3 F2 C3 | G2 D3 G2 D3 | C3 G3 C3 G3 | A2 E3 A2 E3 | F2 C3 F2 C3 | G2 D3 G2 B2 | C3 G2 C3 R'],
+      ['kick', 0.3, rep('C2 R C2 R', 8)],
+      ['hat', 0.05, rep('R:.5 C6:.5 R:.5 C6:.5 R:.5 C6:.5 R:.5 C6:.5', 8)]
+    ] },
+    // sentimentos ruins: tenso, mas sem dar medo
+    chefe: { bpm: 112, wet: 0.1, lp: 2300, tracks: [
+      ['sq', 0.022, 'D5:.5 F5:.5 A5:.5 F5:.5 D5:.5 F5:.5 A5:.5 C6:.5 | Bb5 A5:.5 F5:.5 D5 R | G5:.5 Bb5:.5 D6:.5 Bb5:.5 G5:.5 A5:.5 Bb5:.5 C6:.5 | C#6 A5 E5 R | ' +
+        'D6:.5 C6:.5 A5:.5 F5:.5 D5 F5:.5 E5:.5 | D5:.5 F5:.5 Bb5:.5 A5:.5 F5 D5 | G5:.5 F5:.5 E5:.5 D5:.5 E5 G5 | A5:2 C#5 E5'],
+      ['tri', 0.08, 'D3:2 A2:2 | Bb2:2 F2:2 | G2:2 D3:2 | A2:2 E2:2 | D3:2 A2:2 | Bb2:2 F2:2 | G2:2 C3:2 | A2:2 A2:2'],
+      ['kick', 0.28, rep('C2 R C2 R', 8)],
+      ['snare', 0.06, rep('R C2 R C2', 8)]
+    ] },
+    // o último monstro: batidinha de coração e poucas notas
+    final: { bpm: 60, wet: 0.45, lp: 2000, tracks: [
+      ['kick', 0.3, rep('C2:.25 C2:.75 R:3', 8)],
+      ['box', 0.06, 'A4:2 C5:2 | E5:2 D5:2 | C5:2 B4:2 | A4:4 | F4:2 A4:2 | C5:2 B4:2 | A4:2 G#4:2 | A4:4'],
+      ['pad', 0.028, 'A2+E3:8 | F2+C3:8 | D3+A3:8 | E2+B2:8']
+    ] },
+    // terra das brincadeiras: passeio fofinho
+    mapa: { bpm: 100, wet: 0.2, lp: 3000, tracks: [
+      ['tri', 0.085, 'G4:.5 C5:.5 E5 D5:.5 C5:.5 D5 | E5 A4 C5 R | F5:.5 E5:.5 D5 C5:.5 D5:.5 F5 | E5 D5:2 R | G4:.5 C5:.5 E5 G5:.5 F5:.5 E5 | D5 C5 A4 C5 | F5:.5 A5:.5 G5 F5:.5 E5:.5 D5 | C5:2 R:2'],
+      ['box', 0.05, 'C3:2 G3:2 | A2:2 E3:2 | F2:2 C3:2 | G2:2 D3:2 | C3:2 G3:2 | A2:2 E3:2 | F2:2 G2:2 | C3:2 G2:2']
+    ] },
+    // caminho dos sentimentos: calminho
+    caminho: { bpm: 76, wet: 0.4, lp: 2800, tracks: [
+      ['box', 0.095, 'E5 C5 A4:2 | F5 E5 C5:2 | G5 E5 C5 E5 | D5:3 R | A5 G5 E5:2 | F5 E5 D5 C5 | D5 F5 A5 F5 | E5:3 R'],
+      ['tri', 0.05, 'A2:4 | F2:4 | C3:4 | G2:4 | A2:4 | F2:4 | D3:4 | E2:4']
+    ] }
+  };
+  function buildSong(s) {
+    var ev = [], len = 0;
+    s.tracks.forEach(function (tr) {
+      var t = 0;
+      tr[2].split(/\s+/).forEach(function (tok) {
+        if (!tok || tok === '|') return;
+        var parts = tok.split(':'), dur = parts[1] ? parseFloat(parts[1]) : 1;
+        if (parts[0] !== 'R') parts[0].split('+').forEach(function (n) { ev.push({ t: t, f: NOTE[n] || 0, d: dur, inst: tr[0], v: tr[1] }); });
+        t += dur;
+      });
+      len = Math.max(len, t);
+      tr.len = t;
+    });
+    ev.sort(function (a, b) { return a.t - b.t; });
+    s.ev = ev; s.len = len;
+  }
+  function playNote(e, t, spb, c, bus, send) {
+    var f = e.f, d = e.d * spb, v = e.v;
     try {
-      var o = A.ctx.createOscillator(), o2 = A.ctx.createOscillator(), gn = A.ctx.createGain();
-      o.type = 'sawtooth'; o.frequency.value = 49; o2.type = 'sine'; o2.frequency.value = 52;
-      gn.gain.value = 0.018; o.connect(gn); o2.connect(gn); gn.connect(A.ctx.destination); o.start(); o2.start(); A.drone = [o, o2, gn];
-    } catch (e) {}
+      if (e.inst === 'box') {   // caixinha de música: tom puro + brilhinho que some rápido
+        var o1 = c.createOscillator(), o2 = c.createOscillator(), g1 = c.createGain(), g2 = c.createGain();
+        o1.type = 'sine'; o2.type = 'sine'; o1.frequency.value = f; o2.frequency.value = f * 4.01;
+        g1.gain.setValueAtTime(0.0001, t); g1.gain.exponentialRampToValueAtTime(v, t + 0.005); g1.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+        g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(v * 0.16, t + 0.003); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        o1.connect(g1); o2.connect(g2); g1.connect(bus); g2.connect(bus); if (send) g1.connect(send);
+        o1.start(t); o2.start(t); o1.stop(t + 1.7); o2.stop(t + 0.3);
+      } else if (e.inst === 'kick') {
+        var k = c.createOscillator(), kg = c.createGain();
+        k.type = 'sine'; k.frequency.setValueAtTime(130, t); k.frequency.exponentialRampToValueAtTime(42, t + 0.14);
+        kg.gain.setValueAtTime(0.0001, t); kg.gain.exponentialRampToValueAtTime(v, t + 0.006); kg.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+        k.connect(kg); kg.connect(bus); k.start(t); k.stop(t + 0.22);
+      } else if (e.inst === 'hat' || e.inst === 'snare') {
+        if (!A.noise) return;
+        var n = c.createBufferSource(), hp = c.createBiquadFilter(), ng = c.createGain(), hat = e.inst === 'hat', len = hat ? 0.04 : 0.12;
+        n.buffer = A.noise; hp.type = hat ? 'highpass' : 'bandpass'; hp.frequency.value = hat ? 7000 : 1800;
+        ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(v, t + 0.003); ng.gain.exponentialRampToValueAtTime(0.0001, t + len);
+        n.connect(hp); hp.connect(ng); ng.connect(bus); n.start(t); n.stop(t + len + 0.02);
+      } else if (e.inst === 'pad') {
+        var p = c.createOscillator(), pg = c.createGain();
+        p.type = 'sine'; p.frequency.value = f;
+        pg.gain.setValueAtTime(0.0001, t); pg.gain.exponentialRampToValueAtTime(v, t + 1.6); pg.gain.setValueAtTime(v, t + Math.max(1.7, d - 1.4)); pg.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.3);
+        p.connect(pg); pg.connect(bus); if (send) pg.connect(send); p.start(t); p.stop(t + d + 0.4);
+      } else {   // sq / tri
+        var o = c.createOscillator(), gn = c.createGain(), dd = Math.max(0.06, d * 0.9);
+        o.type = e.inst === 'sq' ? 'square' : 'triangle'; o.frequency.value = f;
+        gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(v, t + 0.012); gn.gain.setTargetAtTime(v * 0.55, t + 0.04, 0.12);
+        gn.gain.setTargetAtTime(0.0001, t + dd, 0.035);
+        o.connect(gn); gn.connect(bus); if (send) gn.connect(send); o.start(t); o.stop(t + dd + 0.25);
+      }
+    } catch (x) {}
+  }
+  function musTick() {
+    if (!A.ctx || !MUS.song || !MUS.bus) return;
+    var s = MUS.song, spb = 60 / s.bpm, now = A.ctx.currentTime, ahead = now + 0.25, guard = 0;
+    if (now > MUS.t0 + s.len * spb + 1) { MUS.t0 = now + 0.05; MUS.i = 0; }   // voltou de uma pausa longa
+    while (guard++ < 400) {
+      var e = MUS.ev[MUS.i], when = MUS.t0 + e.t * spb;
+      if (when > ahead) break;
+      if (when >= now - 0.03) playNote(e, when, spb, A.ctx, MUS.bus, MUS.send);
+      MUS.i++;
+      if (MUS.i >= MUS.ev.length) { MUS.i = 0; MUS.t0 += s.len * spb; }
+    }
+  }
+  var Music = {
+    play: function (name) {
+      MUS.want = name || null;
+      if (!A.ctx || MUS.cur === name) return;
+      Music.kill(0.9);
+      var s = SONGS[name]; if (!s) return;
+      if (!s.ev) buildSong(s);
+      var c = A.ctx;
+      try {
+        MUS.bus = c.createGain(); MUS.bus.gain.setValueAtTime(0.0001, c.currentTime); MUS.bus.gain.exponentialRampToValueAtTime(1, c.currentTime + 1.0);
+        MUS.lp = c.createBiquadFilter(); MUS.lp.type = 'lowpass'; MUS.lp.frequency.value = s.lp || 3000;
+        MUS.bus.connect(MUS.lp); MUS.lp.connect(A.mus);
+        MUS.send = c.createGain(); MUS.send.gain.value = s.wet || 0; MUS.send.connect(A.dly);
+      } catch (e) { MUS.bus = null; return; }
+      MUS.cur = name; MUS.song = s; MUS.ev = s.ev; MUS.i = 0; MUS.t0 = c.currentTime + 0.15;
+      if (!MUS.timer) MUS.timer = setInterval(musTick, 50);
+      musTick();
+    },
+    kill: function (sec) {
+      var b = MUS.bus, s = MUS.send, l = MUS.lp;
+      MUS.cur = null; MUS.song = null; MUS.bus = null; MUS.send = null; MUS.lp = null;
+      if (!b || !A.ctx) return;
+      sec = sec || 0.8;
+      try { var t = A.ctx.currentTime; b.gain.cancelScheduledValues(t); b.gain.setValueAtTime(Math.max(0.0001, b.gain.value), t); b.gain.exponentialRampToValueAtTime(0.0001, t + sec); s.gain.setTargetAtTime(0, t, sec / 3); } catch (e) {}
+      setTimeout(function () { try { b.disconnect(); s.disconnect(); l.disconnect(); } catch (e) {} }, (sec + 2.2) * 1000);
+    },
+    stop: function (sec) { MUS.want = null; Music.kill(sec); }
   };
-  A.stopDrone = function () {
-    if (!A.drone) return;
-    try { var t = A.ctx.currentTime; A.drone[2].gain.setValueAtTime(A.drone[2].gain.value, t); A.drone[2].gain.exponentialRampToValueAtTime(0.0001, t + 0.7); A.drone[0].stop(t + 0.75); A.drone[1].stop(t + 0.75); } catch (e) {}
-    A.drone = null;
-  };
+
   var mute = document.createElement('button'); mute.className = 'mute'; mute.textContent = '🔊'; mute.setAttribute('aria-label', 'som');
-  mute.addEventListener('click', function (e) { e.stopPropagation(); A.on = !A.on; mute.textContent = A.on ? '🔊' : '🔇'; if (!A.on) A.stopDrone(); else if (S.scene === 'final') A.startDrone(); });
+  mute.addEventListener('click', function (e) { e.stopPropagation(); A.unlock(); A.setOn(!A.on); mute.textContent = A.on ? '🔊' : '🔇'; });
   var bagBtn = document.createElement('button'); bagBtn.className = 'bag'; bagBtn.textContent = '🎒'; bagBtn.setAttribute('aria-label', 'mochila');
   bagBtn.addEventListener('click', function (e) { e.stopPropagation(); sfx.tap(); openBag(); });
+  var helpBtn = document.createElement('button'); helpBtn.className = 'help'; helpBtn.textContent = '?'; helpBtn.setAttribute('aria-label', 'ajuda');
+  helpBtn.addEventListener('click', function (e) { e.stopPropagation(); if (helpBtn.fn) { sfx.tap(); helpBtn.fn(); } });
 
   // =====================================================================
   // sprites
@@ -997,19 +1367,21 @@ function chestP(open) {
     halves: splitHeart(heartC(30)),
     fun: { vampiro: monsterVampiro(1.45).canvas(), pato: monsterPato(1.4).canvas(), arroz: monsterArroz(1.4).canvas(), shitzu: monsterShitzu(1.45, false).canvas(),
            shitzuRi: monsterShitzu(1.45, true).canvas(), kasinha: monsterKasinha(1.4).canvas(), ourica: monsterOurica(1.45).canvas(), cacau: monsterCacau(1.38).canvas(), korretor: monsterKorretor(1.4).canvas() },
-    duckW: monsterPato(1.05).canvas(), patoMini: monsterPato(0.42).canvas(),
+    patoMini: monsterPato(0.42).canvas(), patoPeek: monsterPato(0.62).canvas(),
     rpg: [monsterInseguranca(1.5).canvas(), monsterCiume(1.45).canvas(), monsterRaiva(1.45).canvas()],
     fin: monsterTraicao(true).canvas(), finBlink: monsterTraicao(false).canvas(),
     starHud: starP(7, '#ffd84a', '#8a5a14').canvas(), starHudOff: starP(7, '#4a3846', '#1a1018').canvas(), starMid: starP(13, '#ffd84a', '#a8741a').canvas(),
-    impala: impala(), bau: chestP(false), bauOpen: chestP(true)
+    impala: impala(), bau: chestP(false), bauOpen: chestP(true),
+    cub: [bearCub(true, 0), bearCub(true, 1), bearCub(true, 2)], cubB: [bearCub(false, 0), bearCub(false, 1), bearCub(false, 2)],
+    env: envelope()
   };
   var FACES = {};
-  ['normal', 'feliz', 'triste', 'raiva', 'dor', 'dormindo'].forEach(function (e) { FACES['0' + e] = bearFace(true, e).canvas().toDataURL(); FACES['1' + e] = bearFace(false, e).canvas().toDataURL(); });
+  ['normal', 'feliz', 'triste', 'raiva', 'dor', 'dormindo', 'medo'].forEach(function (e) { FACES['0' + e] = bearFace(true, e).canvas().toDataURL(); FACES['1' + e] = bearFace(false, e).canvas().toDataURL(); });
 
   // =====================================================================
-  // mapas
+  // mapas (os dois do capítulo 1 e 2 vêm da versão anterior)
   // =====================================================================
-  function rnd(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+    function rnd(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
   // ---- capítulo 1: terra das brincadeira (caminhos que se dividem) ----
   var NA = {
     start: { x: 90, y: 306, k: 'start' },
@@ -1177,13 +1549,126 @@ function chestP(open) {
   var STARSA = []; (function () { var R = rnd(5); for (var i = 0; i < 18; i++) STARSA.push([Math.floor(R() * W), Math.floor(R() * 32), R() * 6]); })();
   var FLIES = []; (function () { var R = rnd(9); for (var i = 0; i < 9; i++) FLIES.push([10 + Math.floor(R() * 160), 262 + Math.floor(R() * 50), R() * 6]); })();
 
+  // ---- campos dos sonhos ----
+  function hx(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+  function mix(a, b, k) { var P = hx(a), Q = hx(b); return '#' + [0, 1, 2].map(function (i) { var v = Math.round(P[i] + (Q[i] - P[i]) * k); return (v < 16 ? '0' : '') + v.toString(16); }).join(''); }
+  function pathX(y) { return 90 + Math.sin(y / 22) * 6 * Math.max(0, (y - 184) / 136); }
+  function buildCampos() {
+    var p = new Painter(W, H), Rr = rnd(31), x, y, i;
+    var SKY = [[0, '#2b2163'], [46, '#54418f'], [86, '#a35ba5'], [118, '#ef8db1'], [140, '#ffb7a6'], [160, '#ffdcae']];
+    function skyAt(yy) { for (var k = 0; k < SKY.length - 1; k++) if (yy <= SKY[k + 1][0]) return [SKY[k][1], SKY[k + 1][1], (yy - SKY[k][0]) / (SKY[k + 1][0] - SKY[k][0])]; return [SKY[5][1], SKY[5][1], 0]; }
+    for (y = 0; y < 176; y++) { var s = skyAt(y); for (x = 0; x < W; x++) { var kk = s[2] + (((x + y) & 1) ? 0.06 : -0.06); kk = Math.round(Math.max(0, Math.min(1, kk)) * 8) / 8; p.px(x, y, mix(s[0], s[1], kk)); } }
+    // sol se pondo
+    p.circle(48, 150, 22, '#ffe6c0'); p.circle(48, 150, 16, '#fff0cc'); p.circle(48, 150, 12, '#fff8e2');
+    // nuvenzinhas cor-de-rosa
+    function cloud(cx, cy, w) { p.ellipse(cx, cy + 1.4, w * 0.95, 1.6, '#e9a3c4'); p.ellipse(cx, cy, w, 3.2, '#ffc4d6'); p.ellipse(cx - w * 0.35, cy - 2.4, w * 0.45, 3, '#ffd6e4'); p.ellipse(cx + w * 0.25, cy - 2, w * 0.4, 2.6, '#ffd6e4'); }
+    cloud(34, 96, 16); cloud(142, 80, 20); cloud(108, 112, 11); cloud(162, 122, 9); cloud(20, 128, 8);
+    // morros
+    for (x = 0; x < W; x++) {
+      var yb = Math.round(150 + Math.sin(x / 23) * 6 + Math.sin(x / 9 + 1) * 2);
+      for (y = yb; y < H; y++) p.px(x, y, y < yb + 2 ? '#a99bd0' : '#8f84bd');
+      var ym = Math.round(166 + Math.sin(x / 31 + 1) * 5 + Math.sin(x / 11) * 1.5);
+      for (y = ym; y < H; y++) p.px(x, y, y < ym + 2 ? '#9bdc9e' : '#79c48c');
+      var yf = Math.round(198 + Math.sin(x / 19 + 2) * 4);
+      for (y = yf; y < H; y++) p.px(x, y, (y < yf + 2) ? '#b9eb9c' : (((x * 7 + y * 3) % 23 === 0) ? '#90d480' : '#a4df8d'));
+    }
+    // arvorezinhas redondas
+    function tree(tx, ty, r) { p.rect(tx - 1, ty, 3, 6, '#8a5a3a'); p.circle(tx, ty - r + 1, r, '#4f9a6a'); p.circle(tx - r * 0.4, ty - r * 1.2, r * 0.6, '#6fbf7a'); p.px(tx - 2, ty - r * 1.5, '#a6e0a0'); }
+    tree(16, 168, 7); tree(30, 172, 5); tree(166, 164, 8); tree(176, 176, 5);
+    // a nossa kasinha
+    var wall = '#fff3e2', wsh = '#f1dcc4', roof = '#f07a96', roofD = '#cf5d7c';
+    p.rect(68, 146, 44, 36, wall); p.rect(104, 146, 8, 36, wsh); p.rect(68, 146, 44, 2, wsh);
+    p.poly([[60, 149], [90, 118], [120, 149]], roof);
+    for (y = 125; y < 149; y += 6) for (x = 58; x < 122; x++) if (p.get(x, y) === roof) p.px(x, y, roofD);
+    p.rect(100, 121, 7, 15, '#b8606a'); p.rect(99, 119, 9, 3, '#8a4450');
+    p.rect(85, 162, 10, 20, '#8a5030'); p.rect(86, 163, 8, 19, '#c47a4a'); p.px(92, 173, '#ffd84a');
+    p.px(89, 166, '#ff6f9c'); p.px(91, 166, '#ff6f9c'); p.rect(89, 167, 3, 1, '#ff6f9c'); p.px(90, 168, '#ff6f9c');
+    function win(wx) { p.rect(wx, 153, 11, 10, '#8a5a3a'); p.rect(wx + 1, 154, 9, 8, '#ffe08a'); p.rect(wx + 1, 154, 4, 3, '#fff3c0'); p.rect(wx + 5, 154, 1, 8, '#8a5a3a'); p.rect(wx + 1, 158, 9, 1, '#8a5a3a'); p.rect(wx - 1, 163, 13, 2, '#6fb26a'); p.px(wx + 1, 162, '#ff9fbf'); p.px(wx + 5, 162, '#fff3a6'); p.px(wx + 9, 162, '#ff9fbf'); }
+    win(71); win(97);
+    p.rect(83, 182, 14, 2, '#d9c3b0');
+    for (x = 38; x < 66; x += 4) p.rect(x, 175, 2, 8, '#ffffff'); p.rect(38, 178, 28, 1, '#ffffff');
+    // caminho até a porta
+    for (y = 184; y < H; y++) { var cx2 = pathX(y), hw = 5 + (y - 184) / 30; for (x = Math.floor(cx2 - hw); x <= Math.ceil(cx2 + hw); x++) p.px(x, y, (x < cx2 - hw + 1 || x > cx2 + hw - 1) ? '#d9b47e' : (((x + y) % 9 === 0) ? '#e8c894' : '#f3dcae')); }
+    // flores
+    for (i = 0; i < 170; i++) {
+      x = Math.floor(Rr() * W); y = 188 + Math.floor(Rr() * 132);
+      if (Math.abs(x - pathX(y)) < 8 + (y - 184) / 30) continue;
+      var fc = ['#ff9fbf', '#ffffff', '#fff3a6', '#ffc1d6', '#cdb8ff'][i % 5];
+      p.px(x, y, fc); if (i % 3 === 0) { p.px(x + 1, y, fc); p.px(x, y + 1, '#5fae6a'); }
+    }
+    function tulip(tx, ty, c) { p.rect(tx, ty, 1, 4, '#4f9a5a'); p.px(tx + 1, ty + 2, '#4f9a5a'); p.rect(tx - 1, ty - 2, 3, 2, c); p.px(tx - 1, ty - 3, c); p.px(tx + 1, ty - 3, c); }
+    [[20, 250, '#ff6f9c'], [28, 262, '#ffd84a'], [150, 252, '#ff9fbf'], [160, 266, '#ff6f9c'], [14, 290, '#cdb8ff'], [168, 296, '#ffd84a'], [40, 304, '#ff6f9c'], [142, 306, '#ffffff'], [60, 230, '#ffd84a'], [124, 226, '#cdb8ff']].forEach(function (q) { tulip(q[0], q[1], q[2]); });
+    return p.canvas();
+  }
+  function buildCasa() {
+    var p = new Painter(W, H), x, y, i, Rr = rnd(77);
+    // parede com listrinhas e coraçõezinhos
+    for (y = 0; y < 58; y++) for (x = 0; x < W; x++) p.px(x, y, (x % 10 < 5) ? '#fff1e6' : '#ffe8dc');
+    for (y = 6; y < 54; y += 16) for (x = (y % 32 === 6 ? 4 : 14); x < W; x += 20) { p.px(x, y, '#ffbfd2'); p.px(x + 2, y, '#ffbfd2'); p.rect(x, y + 1, 3, 1, '#ffbfd2'); p.px(x + 1, y + 2, '#ffbfd2'); }
+    p.rect(0, 55, W, 5, '#c98a5a'); p.rect(0, 55, W, 1, '#e0a878');
+    // chão de madeira
+    for (y = 60; y < H; y++) for (x = 0; x < W; x++) {
+      var row = Math.floor((y - 60) / 9), off = (row % 2) * 17, seam = (y - 60) % 9 === 0 || ((x + off) % 34 === 0);
+      p.px(x, y, seam ? '#b98256' : (row % 3 === 1 ? '#d29b6c' : '#d9a473'));
+    }
+    for (i = 0; i < 26; i++) p.px(Math.floor(Rr() * W), 62 + Math.floor(Rr() * 256), '#c08a5c');
+    // janela com a noite lá fora
+    p.rect(72, 8, 36, 34, '#b98256');
+    for (y = 10; y < 40; y++) for (x = 74; x < 106; x++) p.px(x, y, mix('#2b2163', '#6a4aa8', Math.round((y - 10) / 30 * 6) / 6));
+    p.circle(99, 17, 3.2, '#fff3c8'); p.circle(100.6, 16, 2.6, '#3a2c78');
+    p.rect(89, 10, 2, 30, '#b98256'); p.rect(74, 24, 32, 2, '#b98256');
+    p.rect(66, 6, 8, 40, '#ff9fbf'); p.rect(106, 6, 8, 40, '#ff9fbf'); p.rect(64, 4, 52, 3, '#d9487a');
+    for (y = 8; y < 46; y += 4) { p.px(69, y, '#ffc1d6'); p.px(110, y, '#ffc1d6'); }
+    // quadrinhos
+    p.rect(22, 14, 18, 16, '#b98256'); p.rect(24, 16, 14, 12, '#fff8ee');
+    p.circle(28.5, 23, 2.6, '#ffffff'); p.circle(34, 23, 2.6, '#ffffff'); p.px(28, 22, '#3b2430'); p.px(33, 22, '#3b2430'); p.px(35, 20, '#ff6f9c'); p.px(31, 26, '#ff6f9c');
+    p.rect(140, 14, 18, 16, '#b98256'); p.rect(142, 16, 14, 12, '#fff8ee');
+    p.px(147, 20, '#ff5c8d'); p.px(151, 20, '#ff5c8d'); p.rect(146, 21, 7, 2, '#ff5c8d'); p.rect(147, 23, 5, 1, '#ff5c8d'); p.rect(148, 24, 3, 1, '#ff5c8d'); p.px(149, 25, '#ff5c8d');
+    // cama de casal
+    p.rect(8, 60, 54, 11, '#a8643a'); p.rect(8, 60, 54, 2, '#c47a4a');
+    p.rect(10, 71, 50, 45, '#fffaf2');
+    p.rect(13, 73, 19, 9, '#ffffff'); p.rect(38, 73, 19, 9, '#ffffff'); p.rect(13, 81, 19, 1, '#e6d8e0'); p.rect(38, 81, 19, 1, '#e6d8e0');
+    p.rect(10, 85, 50, 31, '#ff9fbf'); p.rect(10, 85, 50, 4, '#ffc1d6'); p.rect(10, 115, 50, 1, '#d9487a');
+    for (i = 0; i < 6; i++) { var hx2 = 16 + i * 8, hy = 95 + (i % 2) * 8; p.px(hx2, hy, '#ff6f9c'); p.px(hx2 + 2, hy, '#ff6f9c'); p.rect(hx2, hy + 1, 3, 1, '#ff6f9c'); p.px(hx2 + 1, hy + 2, '#ff6f9c'); }
+    // as 2 cozinhas (finalmente kkkk)
+    function fogao(fx) {
+      p.rect(fx, 62, 28, 32, '#f4f2f8'); p.rect(fx, 62, 28, 3, '#d8d4e4'); p.rect(fx, 93, 28, 1, '#a8a4b8');
+      p.rect(fx + 3, 72, 22, 15, '#d8d4e4'); p.rect(fx + 5, 74, 18, 9, '#3b3446'); p.rect(fx + 6, 75, 6, 2, '#5a5266'); p.rect(fx + 4, 89, 20, 2, '#b8b4c8');
+      p.circle(fx + 8, 67, 2, '#3b3446'); p.circle(fx + 20, 67, 2, '#3b3446');
+    }
+    fogao(112); fogao(144);
+    p.rect(119, 61, 10, 6, '#ff8a7a'); p.rect(118, 61, 12, 1, '#d65a4a'); p.rect(129, 62, 3, 1, '#3b3446');
+    // mesa com toalhinha
+    p.rect(66, 168, 48, 27, '#a8643a'); p.rect(66, 168, 48, 23, '#d68c58'); p.rect(66, 168, 48, 2, '#e8a06a');
+    p.rect(77, 170, 26, 19, '#fff3f7'); for (x = 77; x < 103; x += 3) { p.px(x, 170, '#ff9fbf'); p.px(x, 188, '#ff9fbf'); }
+    p.rect(68, 195, 3, 6, '#8a5030'); p.rect(109, 195, 3, 6, '#8a5030');
+    p.rect(52, 172, 10, 21, '#c47a4a'); p.rect(52, 172, 10, 3, '#a8643a'); p.rect(118, 172, 10, 21, '#c47a4a'); p.rect(118, 172, 10, 3, '#a8643a');
+    // tapete com o carrinho
+    p.ellipse(44, 262, 32, 15, '#e88aa8'); p.ellipse(44, 262, 29, 12.5, '#ffb3c8'); p.ellipse(44, 262, 20, 8, '#ffc9d8');
+    p.rect(36, 255, 15, 5, '#e23c3c'); p.rect(39, 252, 8, 3, '#e23c3c'); p.rect(40, 253, 2, 2, '#9ad8f5'); p.rect(44, 253, 2, 2, '#9ad8f5'); p.rect(36, 255, 15, 1, '#ff6a5a');
+    p.circle(39.5, 260.5, 1.7, '#2a2430'); p.circle(47.5, 260.5, 1.7, '#2a2430');
+    // plantinha e abajur
+    p.rect(160, 140, 10, 9, '#c8704a'); p.rect(159, 139, 12, 2, '#a85a3a'); p.circle(165, 133, 6, '#4f9a5a'); p.circle(161, 130, 3.5, '#6fbf6a'); p.circle(169, 131, 3.5, '#6fbf6a');
+    p.rect(64, 100, 9, 9, '#c47a4a'); p.rect(67, 92, 3, 8, '#8a5030'); p.poly([[63, 92], [74, 92], [71, 84], [66, 84]], '#fff3c0');
+    // tapetinho e porta
+    p.rect(78, 299, 24, 9, '#e8c27a'); p.rect(80, 301, 20, 5, '#f3d898');
+    p.rect(80, 311, 20, 9, '#8a5030'); p.rect(81, 312, 18, 8, '#a8643a');
+    return p.canvas();
+  }
+  var CAMPOS = buildCampos(), CASA = buildCasa();
+  var CSTARS = []; (function () { var Rr = rnd(13); for (var i = 0; i < 30; i++) CSTARS.push([Math.floor(Rr() * W), Math.floor(Rr() * 60), Rr() * 6]); })();
+  var WSTARS = []; (function () { var Rr = rnd(17); for (var i = 0; i < 9; i++) { var x = 75 + Math.floor(Rr() * 30), y = 11 + Math.floor(Rr() * 27); if (Math.abs(x - 89.5) < 2 || Math.abs(y - 24.5) < 2) continue; WSTARS.push([x, y, Rr() * 6]); } })();
+  var FFLIES = []; (function () { var Rr = rnd(19); for (var i = 0; i < 10; i++) FFLIES.push([8 + Math.floor(Rr() * 164), 196 + Math.floor(Rr() * 110), Rr() * 6]); })();
+
   // =====================================================================
   // estado
   // =====================================================================
   var S = { scene: 'title', stars: 0, pieces: 0, mems: 0, hero: { x: NA.start.x, y: NA.start.y, dir: 1, walk: false, wp: 0 },
-            boss: null, img: null, mech: '', hp: 3, hitT: 0, shake: 0, flash: 0, gone: 0, parts: [], fade: 0, lunge: 0, charge: 0, car: 0, duck: null, targetB: 0, clearedB: [false, false, false, false] };
+            img: null, hitT: 0, shake: 0, flash: 0, gone: 0, parts: [], fade: 0, fadeC: '12,6,16', lunge: 0, charge: 0, car: 0, targetB: 0,
+            clearedB: [false, false, false, false], trail: null, heal: 0, pro: null };
   var A1 = { node: 'start', busy: true, done: [false, false, false, false, false, false, false, false], opened: [false, false, false], told: false, go: null };
-  var R = null;   // luta por turnos
+  var R = null;   // a luta que está acontecendo
+  var D = { where: '', node: '', busy: true, go: null, seen: {}, echo: 0, echoMode: 'full', echoEnd: 4.2, read: false };   // campos dos sonhos
   function allDone() { return A1.done.every(Boolean); }
   function blocks(n) { var d = NA[n]; return d.k === 'boss' && !A1.done[d.f]; }
   function route(target) {
@@ -1200,11 +1685,12 @@ function chestP(open) {
   function part(x, y, n, cols, spd, life, up, size) {
     for (var i = 0; i < n; i++) S.parts.push({ x: x, y: y, vx: (Math.random() - 0.5) * spd, vy: (Math.random() - 0.5) * spd - (up || 0), l: life * (0.6 + Math.random() * 0.6), m: life, c: cols[Math.floor(Math.random() * cols.length)], s: size || (Math.random() < 0.3 ? 2 : 1) });
   }
+  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
 
   // =====================================================================
   // desenho
   // =====================================================================
-  function spr(img, x, y, flip) {
+    function spr(img, x, y, flip) {
     x = Math.round(x); y = Math.round(y);
     if (flip) { g.save(); g.translate(x + img.width, y); g.scale(-1, 1); g.drawImage(img, 0, 0); g.restore(); } else g.drawImage(img, x, y);
   }
@@ -1300,7 +1786,7 @@ function chestP(open) {
     hero(t);
     hudHearts();
   }
-  function fxBack(fx, t, dt) {
+    function fxBack(fx, t, dt) {
     var k;
     if (fx === 'bats') {
       g.fillStyle = '#fff6d0'; g.beginPath(); g.arc(148, 36, 11, 0, Math.PI * 2); g.fill(); g.fillStyle = '#e8dcb0'; g.fillRect(143, 33, 3, 2); g.fillRect(150, 40, 2, 2);
@@ -1334,51 +1820,39 @@ function chestP(open) {
       g.fillStyle = 'rgba(255,255,255,.06)'; for (k = 0; k < 6; k++) g.fillRect(((k * 47 + t * 6) % (W + 30)) - 30, 30 + k * 19, 24, 3);
     }
   }
-  function drawFun(t, dt) {
-    var b = S.boss, fin = !!b.final;
-    grad(b.bg[0], b.bg[1]);
-    fxBack(fin ? 'final' : b.fx, t, dt);
-    g.fillStyle = b.ground; g.beginPath(); g.ellipse(90, 146, 70, 12, 0, 0, Math.PI * 2); g.fill();
-    var img = S.img; if (fin && Math.sin(t * 1.7) > 0.96) img = SPR.finBlink;
-    var sx = 0, sy = Math.round(Math.sin(t * (fin ? 1.4 : 2.2)) * 2);
-    if (!fin && S.hitT <= 0) sy += Math.round(Math.abs(Math.sin(t * 3.2)) * -3);
-    if (S.hitT > 0) { sx += Math.round((Math.random() - 0.5) * 6); S.hitT -= dt; }
-    if (S.shake > 0) { S.shake -= dt; g.save(); g.translate(Math.round((Math.random() - 0.5) * 4), Math.round((Math.random() - 0.5) * 3)); }
-    if (img && S.gone < 1) {
-      g.globalAlpha = 1 - S.gone;
-      var bx = 90 - img.width / 2 + sx, by = 146 - img.height + 8 + sy - (fin ? 4 : 0);
-      spr(img, bx, by);
-      if (S.hitT > 0 && Math.floor(t * 30) % 2 === 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.35; spr(img, bx, by); g.globalCompositeOperation = 'source-over'; }
-      g.globalAlpha = 1;
-    }
-    if (S.duck && S.duck.vis) spr(SPR.duckW, S.duck.x, S.duck.y + Math.round(Math.sin(t * 12)), S.duck.flip);
-    if ((S.mech === 'words' || S.mech === 'quiz') && S.gone < 1) { g.globalAlpha = 1 - S.gone; for (var h = 0; h < 3; h++) spr(h < S.hp ? SPR.heartHud : SPR.heartHudOff, 76 + h * 10, 34); g.globalAlpha = 1; }
-    stepParts(dt);
-    if (S.shake > 0) g.restore();
-    spr(SPR.bea[0], 8, 124 + Math.round(Math.sin(t * 3)));
-    if (fin && S.gone > 0) { g.fillStyle = 'rgba(255,196,216,' + (S.gone * 0.55) + ')'; g.fillRect(0, 0, W, H); }
-    if (S.flash > 0) { g.fillStyle = 'rgba(255,255,255,' + Math.min(1, S.flash) + ')'; g.fillRect(0, 0, W, H); S.flash -= dt * 1.2; }
-    if (fin) hudHearts(); else hudStars();
-  }
   var AURA = { feliz: '255,216,74', triste: '111,168,255', raiva: '255,90,90', furia: '255,30,30' };
-  function drawRpg(t, dt) {
-    var d = R.def, b = R.boss;
+  function bossImg(t) {
+    var d = R.def;
+    if (R.kind === 'fun') { if (d.gim === 'laugh' && R.boss.hp <= R.boss.mhp * 0.4) return SPR.fun.shitzuRi; return SPR.fun[d.spr]; }
+    if (R.kind === 'bad') return SPR.rpg[d.spr];
+    return Math.sin(t * 1.7) > 0.96 ? SPR.finBlink : SPR.fin;
+  }
+  function drawBattle(t, dt) {
+    var d = R.def, b = R.boss, k = R.kind, q;
     grad(d.bg[0], d.bg[1]);
-    g.fillStyle = 'rgba(255,255,255,.05)'; for (var k = 0; k < 6; k++) g.fillRect(((k * 47 + t * 6) % (W + 30)) - 30, 56 + k * 15, 24, 2);
+    if (k === 'fun') fxBack(d.fx, t, dt);
+    else if (k === 'final') fxBack('final', t, dt);
+    else { g.fillStyle = 'rgba(255,255,255,.05)'; for (q = 0; q < 6; q++) g.fillRect(((q * 47 + t * 6) % (W + 30)) - 30, 56 + q * 15, 24, 2); }
     var ac = AURA[b.emo];
     if (ac && S.gone < 1) { var rg = g.createRadialGradient(90, 110, 8, 90, 110, 64); rg.addColorStop(0, 'rgba(' + ac + ',' + (0.42 + Math.sin(t * 3) * 0.12) + ')'); rg.addColorStop(1, 'rgba(' + ac + ',0)'); g.fillStyle = rg; g.fillRect(20, 46, 140, 110); }
     if (S.charge) { g.fillStyle = 'rgba(255,120,40,' + (0.25 + Math.sin(t * 12) * 0.15) + ')'; g.beginPath(); g.arc(90, 110, 46 + Math.sin(t * 8) * 3, 0, Math.PI * 2); g.fill(); if (Math.random() < dt * 30) S.parts.push({ x: 50 + Math.random() * 80, y: 150, vx: (Math.random() - 0.5) * 8, vy: -20 - Math.random() * 20, l: 1.2, m: 1.2, c: Math.random() < 0.5 ? '#ffb040' : '#ff5a2a', s: 2 }); }
     g.fillStyle = d.ground; g.beginPath(); g.ellipse(90, 150, 66, 10, 0, 0, Math.PI * 2); g.fill();
-    var img = S.img, sx = 0, sy = Math.round(Math.sin(t * 2.2) * 2);
+    var img = bossImg(t), sx = 0, sy = Math.round(Math.sin(t * (k === 'final' ? 1.4 : 2.2)) * 2), sc = 1;
+    if (k === 'fun' && S.hitT <= 0) sy += Math.round(Math.abs(Math.sin(t * 3.2)) * -3);
+    if (k === 'final') sc = Math.max(0.5, 1 - R.mems * 0.08 - R.words * 0.05);
     if (d.tremble) sx = Math.round(Math.sin(t * 40) * 0.6);
     if (S.lunge > 0) { sy += Math.round(Math.sin((0.35 - S.lunge) / 0.35 * Math.PI) * 10); S.lunge -= dt; }
     if (S.hitT > 0) { sx += Math.round((Math.random() - 0.5) * 6); S.hitT -= dt; }
     if (S.shake > 0) { S.shake -= dt; g.save(); g.translate(Math.round((Math.random() - 0.5) * 4), Math.round((Math.random() - 0.5) * 3)); }
-    if (S.gone < 1) {
-      g.globalAlpha = 1 - S.gone;
-      var bx = 90 - img.width / 2 + sx, by = 152 - img.height + sy;
-      spr(img, bx, by);
-      if (S.hitT > 0 && Math.floor(t * 30) % 2 === 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.4; spr(img, bx, by); g.globalCompositeOperation = 'source-over'; }
+    if (R.hidden > 0) {   // o pato tá atrás de você….
+      var side = R.turn % 2 ? 150 : 6, peek = Math.round((Math.sin(t * 2.6) + 1) * 3);
+      spr(SPR.patoPeek, side, 146 - peek - 10, side > 90);
+      img = null;
+    }
+    if (img && S.gone < 1) {
+      var iw = Math.round(img.width * sc), ih = Math.round(img.height * sc), bx = Math.round(90 - iw / 2 + sx), by = Math.round(152 - ih + sy);
+      g.globalAlpha = 1 - S.gone; g.drawImage(img, bx, by, iw, ih);
+      if (S.hitT > 0 && Math.floor(t * 30) % 2 === 0) { g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.4; g.drawImage(img, bx, by, iw, ih); g.globalCompositeOperation = 'source-over'; }
       g.globalAlpha = 1;
     }
     if (d.smoke && S.gone < 1 && Math.random() < dt * (b.emo === 'furia' ? 12 : 5)) S.parts.push({ x: 70 + Math.random() * 40, y: 74, vx: (Math.random() - 0.5) * 6, vy: -10, l: 1.4, m: 1.4, c: b.emo === 'furia' ? '#ff7a3d' : '#d9cfd4', s: 2 });
@@ -1388,57 +1862,173 @@ function chestP(open) {
     }
     stepParts(dt);
     if (S.shake > 0) g.restore();
+    if (k === 'final' && S.gone > 0) { g.fillStyle = 'rgba(255,196,216,' + (S.gone * 0.55) + ')'; g.fillRect(0, 0, W, H); }
     if (S.flash > 0) { g.fillStyle = 'rgba(255,255,255,' + Math.min(1, S.flash) + ')'; g.fillRect(0, 0, W, H); S.flash -= dt * 1.2; }
   }
-  function drawEnding(t, dt) {
-    grad('#ffb8cf', '#fff2f6');
-    g.fillStyle = 'rgba(255,255,255,.7)'; for (var k = 0; k < 4; k++) { var cx = ((k * 61 + t * 5) % (W + 40)) - 40; g.fillRect(Math.round(cx), 30 + k * 26, 26, 5); g.fillRect(Math.round(cx) + 5, 27 + k * 26, 14, 3); }
-    if (Math.random() < dt * 6) S.parts.push({ x: 60 + Math.random() * 60, y: 160, vx: (Math.random() - 0.5) * 8, vy: -14 - Math.random() * 8, l: 2.5, m: 2.5, c: Math.random() < 0.5 ? '#ff6f9c' : '#ffffff', s: Math.random() < 0.4 ? 2 : 1 });
+  // o coração voltando a ser um só
+  var FROM4 = [[-1, -1], [1, -1], [-1, 0.2], [1, 0.2]];
+  function drawHeal(t, dt) {
+    var k = (performance.now() - S.heal) / 1000;
+    grad('#140b22', '#3a1838');
+    TSTARS.forEach(function (s) { if (Math.sin(t * 2 + s[2]) > -0.3) { g.fillStyle = '#cdbfe8'; g.fillRect(s[0], s[1], 1, 1); } });
+    var a = clamp01((k - 1.4) / 1.2);
+    if (a > 0) { g.globalAlpha = a; grad('#ffb8cf', '#fff2f6'); g.globalAlpha = 1; }
+    if (k < 1.65) {
+      var e = clamp01(k / 1.6), ee = 1 - Math.pow(1 - e, 3);
+      FROM4.forEach(function (dd) {
+        var sx = 82 + dd[0] * 110, sy = 192 + dd[1] * 180, x = sx + (82 - sx) * ee, y = sy + (136 - sy) * ee - Math.sin(ee * Math.PI) * 26;
+        spr(SPR.heartMid, x, y);
+        if (Math.random() < 0.6) S.parts.push({ x: x + 7, y: y + 7, vx: (Math.random() - 0.5) * 8, vy: (Math.random() - 0.5) * 8, l: 0.7, m: 0.7, c: Math.random() < 0.5 ? '#ff9fbf' : '#ffffff', s: 1 });
+      });
+    } else {
+      var pulse = Math.sin(t * 5) > 0.85 ? 1 : 0, bob = Math.round(Math.sin(t * 2) * 2);
+      g.save(); g.translate(90, 144); g.rotate(t * 0.3); g.fillStyle = 'rgba(255,255,255,.35)';
+      for (var r = 0; r < 8; r++) { g.rotate(Math.PI / 4); g.fillRect(-2, 22, 4, 26); }
+      g.restore();
+      spr(SPR.heartBig, 74 - pulse, 128 + bob - pulse);
+      if (Math.random() < dt * 8) S.parts.push({ x: 70 + Math.random() * 40, y: 150, vx: (Math.random() - 0.5) * 8, vy: -14 - Math.random() * 8, l: 2.2, m: 2.2, c: Math.random() < 0.5 ? '#ff6f9c' : '#ffffff', s: Math.random() < 0.4 ? 2 : 1 });
+    }
     stepParts(dt);
-    var bob = Math.round(Math.sin(t * 2) * 2), pulse = Math.sin(t * 5) > 0.85 ? 1 : 0;
-    spr(SPR.heartBig, 74 - pulse, 92 + bob - pulse);
-    g.fillStyle = '#f3c6d6'; g.beginPath(); g.ellipse(90, 182, 40, 7, 0, 0, Math.PI * 2); g.fill();
-    spr(SPR.beaHappy, 73, 160); spr(SPR.jvHappy, 88, 160, true);
-    if (S.scene === 'letter') { g.fillStyle = 'rgba(59,36,48,.55)'; g.fillRect(0, 0, W, H); }
+    g.fillStyle = 'rgba(120,60,90,.18)'; g.beginPath(); g.ellipse(90, 206, 30, 5, 0, 0, Math.PI * 2); g.fill();
+    spr(k > 1.8 ? SPR.beaHappy : SPR.bea[0], 72, 186); spr(k > 1.8 ? SPR.jvHappy : SPR.jv[0], 89, 186, true);
+    if (S.flash > 0) { g.fillStyle = 'rgba(255,255,255,' + Math.min(1, S.flash) + ')'; g.fillRect(0, 0, W, H); S.flash -= dt * 1.1; }
+  }
+  function twinkle(x, y, t, ph) {
+    var s = Math.sin(t * 3 + (ph || 0)); if (s < -0.2) return;
+    g.fillStyle = s > 0.6 ? '#ffffff' : '#fff3a6';
+    g.fillRect(x, y - 2, 1, 5); g.fillRect(x - 2, y, 5, 1);
+    if (s > 0.6) { g.fillRect(x - 1, y - 1, 3, 3); }
+  }
+  function drawCampos(t, dt) {
+    g.drawImage(CAMPOS, 0, 0);
+    CSTARS.forEach(function (s) { if (Math.sin(t * 2 + s[2]) > 0.2) { g.fillStyle = Math.sin(t * 3 + s[2]) > 0.7 ? '#fff6d0' : '#d8c8ff'; g.fillRect(s[0], s[1], 1, 1); } });
+    g.fillStyle = 'rgba(255,236,200,' + (0.1 + Math.sin(t * 1.2) * 0.04) + ')'; g.beginPath(); g.arc(48, 150, 30, Math.PI, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(255,214,228,.75)';
+    for (var c = 0; c < 3; c++) { var cx = ((c * 71 + t * (3 + c)) % (W + 50)) - 40, cy = 40 + c * 22; g.fillRect(Math.round(cx), cy, 22, 3); g.fillRect(Math.round(cx) + 5, cy - 2, 11, 2); }
+    if (Math.random() < dt * 1.6) S.parts.push({ x: 103 + Math.random() * 2, y: 118, vx: 2 + Math.random() * 2, vy: -5, l: 2.8, m: 2.8, c: '#f6ecf4', s: 2 });
+    if (Math.random() < dt * 2.4) S.parts.push({ x: -2, y: 110 + Math.random() * 160, vx: 12 + Math.random() * 10, vy: 1 + Math.random() * 3, l: 15, m: 15, c: Math.random() < 0.5 ? '#ffc1d6' : '#ffffff', s: 1 });
+    FFLIES.forEach(function (f) { if (Math.sin(t * 2.4 + f[2]) > 0.2) { g.fillStyle = '#fff6a0'; g.fillRect(f[0] + Math.round(Math.sin(t * 0.8 + f[2]) * 4), f[1] + Math.round(Math.cos(t * 0.6 + f[2]) * 3), 1, 1); } });
+    for (var fl = 0; fl < 6; fl++) { var fx = 14 + fl * 30 + (fl > 2 ? 10 : 0), fy = 236 + (fl % 2) * 30, sw = Math.round(Math.sin(t * 2 + fl) * 1); g.fillStyle = '#4f9a5a'; g.fillRect(fx, fy, 1, 4); g.fillStyle = ['#ff6f9c', '#fff3a6', '#ffffff'][fl % 3]; g.fillRect(fx - 1 + sw, fy - 2, 3, 2); }
+    spr(SPR.impala, 120, 166);
+    if (!D.seen.impala) twinkle(160, 162, t, 1);
+    stepParts(dt);
+    hero(t);
+  }
+  function trailAt(dist) {
+    var tr = S.trail; if (!tr || !tr.length) return null;
+    var i = tr.length - 1, acc = 0;
+    while (i > 0) {
+      var a = tr[i], b = tr[i - 1], sl = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (acc + sl >= dist) { var k = (dist - acc) / (sl || 1); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, b[2]]; }
+      acc += sl; i--;
+    }
+    return [tr[0][0], tr[0][1], tr[0][2]];
+  }
+  function glow(x, y, r, a) {
+    var rg = g.createRadialGradient(x, y, 1, x, y, r); rg.addColorStop(0, 'rgba(255,248,236,' + a + ')'); rg.addColorStop(1, 'rgba(255,248,236,0)');
+    g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  function ghostPair(q, a, t) {
+    var x = q[0], y = q[1], dir = q[2] || 1, fr = S.hero.walk ? 1 + (Math.floor(t * 6) % 2) : 0, fr2 = S.hero.walk ? 1 + (Math.floor(t * 6 + 1) % 2) : 0;
+    glow(x - 6 * dir, y - 9, 20, a * 0.55);
+    g.globalAlpha = a;
+    spr(SPR.jv[fr2], x - 10 - 12 * dir, y - 18, dir < 0); spr(SPR.bea[fr], x - 10, y - 19, dir < 0);
+    g.globalCompositeOperation = 'lighter'; g.globalAlpha = a * 0.4;
+    spr(SPR.jv[fr2], x - 10 - 12 * dir, y - 18, dir < 0); spr(SPR.bea[fr], x - 10, y - 19, dir < 0);
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+    if (Math.random() < 0.2) S.parts.push({ x: x - 16 + Math.random() * 22, y: y - 16 + Math.random() * 14, vx: 0, vy: -6, l: 0.9, m: 0.9, c: '#ffe3f0', s: 1 });
+  }
+  function cubsAt(q, a, t, fading) {
+    var x = q[0], y = q[1], dir = q[2] || 1, w = S.hero.walk;
+    var h1 = w ? Math.round(Math.abs(Math.sin(t * 9)) * -2) : 0, h2 = w ? Math.round(Math.abs(Math.cos(t * 9)) * -2) : 0, fr = w ? 1 + (Math.floor(t * 7) % 2) : 0;
+    glow(x - 4 * dir, y - 7, 15, a * 0.45);
+    g.globalAlpha = a;
+    spr(SPR.cubB[fr], x - 8 - 10 * dir, y - 15 + h2, dir < 0);
+    spr(SPR.cub[fr], x - 8, y - 15 + h1, dir < 0);
+    g.globalAlpha = 1;
+    if (fading && Math.random() < 0.5) S.parts.push({ x: x - 14 + Math.random() * 18, y: y - 14 + Math.random() * 12, vx: (Math.random() - 0.5) * 6, vy: -10, l: 1.1, m: 1.1, c: Math.random() < 0.5 ? '#fff3a6' : '#ffd6e4', s: 1 });
+  }
+  function drawEcho(t, front) {
+    if (!D.echo) return;
+    var e = (performance.now() - D.echo) / 1000;
+    if (e > 9) { D.echo = 0; return; }
+    var cubsOnly = D.echoMode === 'cubs', c0 = cubsOnly ? 0.1 : 2.3, c1 = cubsOnly ? D.echoEnd : 5.2;
+    var a1 = cubsOnly ? 0 : clamp01((e - 0.3) / 0.5) * (1 - clamp01((e - 1.9) / 1.0)) * 0.6, q1 = a1 > 0 ? trailAt(30) : null;
+    if (q1 && (q1[1] > S.hero.y) === front) ghostPair(q1, a1, t);
+    var a2 = clamp01((e - c0) / 0.6) * (1 - clamp01((e - c1) / 1.1)), q2 = a2 > 0 ? trailAt(24) : null;
+    if (q2 && (q2[1] > S.hero.y) === front) cubsAt(q2, a2 * 0.92, t, e > c1);
+    if (e > c1 + 1.2) D.echo = 0;
+  }
+  var HOTS = { cama: [34, 64], cozinha: [144, 58], janela: [111, 12], carrinho: [56, 248] };
+  function drawCasa(t, dt) {
+    g.drawImage(CASA, 0, 0);
+    WSTARS.forEach(function (s) { if (Math.sin(t * 2.2 + s[2]) > 0) { g.fillStyle = '#fff6d0'; g.fillRect(s[0], s[1], 1, 1); } });
+    if (Math.random() < dt * 2.5) S.parts.push({ x: 121 + Math.random() * 6, y: 59, vx: (Math.random() - 0.5) * 2, vy: -7, l: 1.4, m: 1.4, c: '#ffffff', s: 1 });
+    g.fillStyle = 'rgba(255,243,192,' + (0.18 + Math.sin(t * 2) * 0.05) + ')'; g.beginPath(); g.arc(68, 88, 13, 0, Math.PI * 2); g.fill();
+    var gl = (D.read ? 0.22 : 0.4) + Math.sin(t * 3) * 0.14;
+    var rg = g.createRadialGradient(90, 178, 2, 90, 178, 24); rg.addColorStop(0, 'rgba(255,240,180,' + gl + ')'); rg.addColorStop(1, 'rgba(255,240,180,0)'); g.fillStyle = rg; g.fillRect(64, 152, 52, 52);
+    spr(SPR.env, 82, 171 + Math.round(Math.sin(t * 2) * 1));
+    if (Math.random() < dt * (D.read ? 2 : 5)) S.parts.push({ x: 82 + Math.random() * 17, y: 171 + Math.random() * 6, vx: 0, vy: -8, l: 1, m: 1, c: Math.random() < 0.5 ? '#fff3a6' : '#ffffff', s: 1 });
+    Object.keys(HOTS).forEach(function (id, i) { if (!D.seen[id] && D.where === 'casa') twinkle(HOTS[id][0], HOTS[id][1], t, i * 1.7); });
+    stepParts(dt);
+    drawEcho(t, false);
+    hero(t);
+    drawEcho(t, true);
+    if (S.scene === 'letter') { g.fillStyle = 'rgba(40,20,36,.55)'; g.fillRect(0, 0, W, H); }
   }
   var last = performance.now(), T0 = last;
   function loop(now) {
     var dt = Math.min(0.05, (now - last) / 1000), t = (now - T0) / 1000; last = now;
-    g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     try {
-      if (S.scene === 'title') drawTitle(t);
-      else if (S.scene === 'prologo') drawPrologue(t, dt);
-      else if (S.scene === 'mapA') drawMapA(t, dt);
-      else if (S.scene === 'mapB') drawMapB(t, dt);
-      else if (S.scene === 'fun' || S.scene === 'final') drawFun(t, dt);
-      else if (S.scene === 'rpg') drawRpg(t, dt);
-      else drawEnding(t, dt);
+      var sc = S.scene;
+      if (sc === 'title') drawTitle(t);
+      else if (sc === 'prologo') drawPrologue(t, dt);
+      else if (sc === 'mapA') drawMapA(t, dt);
+      else if (sc === 'mapB') drawMapB(t, dt);
+      else if (sc === 'battle' && R) drawBattle(t, dt);
+      else if (sc === 'heal') drawHeal(t, dt);
+      else if (sc === 'campos') drawCampos(t, dt);
+      else if (sc === 'casa' || sc === 'letter') drawCasa(t, dt);
+      else { g.fillStyle = '#1a1020'; g.fillRect(0, 0, W, H); }
     } catch (e) { if (TESTE) console.error(e); }
-    if (S.fade > 0) { g.fillStyle = 'rgba(12,6,16,' + S.fade + ')'; g.fillRect(0, 0, W, H); }
+    if (S.fade > 0) { g.fillStyle = 'rgba(' + S.fadeC + ',' + S.fade + ')'; g.fillRect(0, 0, W, H); }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+
 
   // =====================================================================
   // interface
   // =====================================================================
   function el(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; (parent || ui).appendChild(e); return e; }
-  function clearUI(bag) { ui.innerHTML = ''; ui.appendChild(mute); if (bag) ui.appendChild(bagBtn); }
+  function clearUI(bag, help) {
+    ui.innerHTML = ''; ui.className = ''; ui.appendChild(mute);
+    if (bag) ui.appendChild(bagBtn);
+    helpBtn.fn = help || null; if (help) ui.appendChild(helpBtn);
+  }
   function u(n) { return 'calc(' + n + '*var(--s))'; }
-  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms * TS); }); }
+  // falas com transição: a caixinha aparece devagar, o texto digita e some suave
   function say(text, who) {
     return new Promise(function (res) {
-      var cover = el('div', 'tapcover'), d = el('div', 'dlg');
+      var cover = el('div', 'tapcover'), d = el('div', 'dlg in');
       if (who) el('div', 'who', d).textContent = who;
       var tx = el('div', '', d), nx = el('div', 'nxt', d); nx.textContent = '▼';
-      var chars = Array.from(text), i = 0, done = false;
-      var iv = setInterval(function () { i++; tx.textContent = chars.slice(0, i).join(''); if (i % 3 === 0) sfx.blip(); if (i >= chars.length) finish(); }, 30);
-      function finish() { clearInterval(iv); tx.textContent = text; done = true; nx.style.opacity = 1; }
-      function adv() { if (!done) { finish(); return; } sfx.tap(); cover.remove(); d.remove(); res(); }
+      var chars = Array.from(text), i = 0, done = false, closing = false, t0 = performance.now(), doneAt = 0;
+      var iv = setInterval(function () { i++; tx.textContent = chars.slice(0, i).join(''); if (i % 3 === 0) sfx.blip(); if (i >= chars.length) finish(); }, Math.max(4, 42 * TS));
+      function finish() { if (done) return; clearInterval(iv); tx.textContent = text; done = true; doneAt = performance.now(); nx.style.opacity = 1; }
+      function adv() {
+        if (closing) return;
+        if (!done) { if (performance.now() - t0 > 180 * TS) finish(); return; }
+        if (performance.now() - doneAt < 380 * TS) return;
+        closing = true; sfx.tap(); cover.remove(); d.classList.add('out');
+        setTimeout(function () { d.remove(); res(); }, 300 * TS);
+      }
       cover.addEventListener('click', adv); d.addEventListener('click', adv);
     });
   }
-  async function sayAll(lines, who) { for (var i = 0; i < lines.length; i++) await say(lines[i], who); }
+  async function sayAll(lines, who) { for (var i = 0; i < lines.length; i++) { await say(lines[i], who); await wait(140); } }
   function button(label, top, cls) {
     return new Promise(function (res) {
       var b = el('button', 'btn' + (cls ? ' ' + cls : '')); b.textContent = label; b.style.top = u(top);
@@ -1448,30 +2038,65 @@ function chestP(open) {
   function card(html, label) {
     return new Promise(function (res) {
       var cover = el('div', 'tapcover dim'), c = el('div', 'howto card'); c.innerHTML = html;
-      var b = el('button', 'btn inl', c); b.textContent = label;
-      b.addEventListener('click', function () { sfx.tap(); cover.remove(); c.remove(); res(); });
+      var b = el('button', 'btn inl', c); b.textContent = label; b.disabled = true;
+      setTimeout(function () { b.disabled = false; }, 650 * TS);
+      b.addEventListener('click', function () { if (b.disabled) return; sfx.tap(); cover.remove(); c.classList.add('out'); setTimeout(function () { c.remove(); res(); }, 220 * TS); });
     });
   }
   function memLines(d, m) {
     m.lines.forEach(function (l) { var q = el('div', 'q', d); var b = el('b', '', q); b.textContent = l[0] + ': '; q.appendChild(document.createTextNode('“' + l[1] + '”')); });
   }
-  function memory(m) {
+  function memory(m, title) {
     return new Promise(function (res) {
-      var cover = el('div', 'tapcover'), d = el('div', 'memo');
-      el('h3', '', d).textContent = '✦ lembrança encontrada ✦';
+      var cover = el('div', 'tapcover dim'), d = el('div', 'memo');
+      el('h3', '', d).textContent = title || '✦ lembrança encontrada ✦';
       memLines(d, m);
       el('div', 'd', d).textContent = m.date + ' · toque pra seguir';
-      sfx.piece(); S.mems++;
-      function adv() { sfx.tap(); cover.remove(); d.remove(); res(); }
-      setTimeout(function () { cover.addEventListener('click', adv); d.addEventListener('click', adv); }, 350);
+      sfx.memo(); S.mems++;
+      var ok = false; setTimeout(function () { ok = true; }, 700 * TS);
+      function adv() { if (!ok) return; ok = false; sfx.tap(); cover.remove(); d.classList.add('out'); setTimeout(function () { d.remove(); res(); }, 220 * TS); }
+      cover.addEventListener('click', adv); d.addEventListener('click', adv);
     });
   }
-  function banner(text, ms) { var b = el('div', 'banner'); b.textContent = text; return wait(ms || 1800).then(function () { b.remove(); }); }
-  function floatAt(x, y, text, cls) { var f = el('div', 'dmg' + (cls ? ' ' + cls : '')); f.textContent = text; f.style.left = u(x); f.style.top = u(y); setTimeout(function () { f.remove(); }, 1000); }
-  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
-  function fade(to) {
-    return new Promise(function (res) { var from = S.fade, t0 = performance.now(); (function f(now) { var k = Math.min(1, (now - t0) / 550); S.fade = from + (to - from) * k; if (k < 1) requestAnimationFrame(f); else res(); })(t0); });
+  function banner(text, ms) {
+    var b = el('div', 'banner'); b.textContent = text;
+    return wait(ms || 2500).then(function () { b.classList.add('out'); return wait(320); }).then(function () { b.remove(); });
   }
+  function floatAt(x, y, text, cls) { var f = el('div', 'dmg' + (cls ? ' ' + cls : '')); f.textContent = text; f.style.left = u(x); f.style.top = u(y); setTimeout(function () { f.remove(); }, 1100); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function fade(to, ms) {
+    return new Promise(function (res) { var from = S.fade, t0 = performance.now(), dur = (ms || 800) * TS; (function f(now) { var k = Math.min(1, (now - t0) / dur); S.fade = from + (to - from) * k; if (k < 1) requestAnimationFrame(f); else res(); })(t0); });
+  }
+
+  // ---------- ajuda (o botão "?") ----------
+  var HELP = {
+    map: MAPHELP,
+    fun: '<b>como lutar ⚔️</b><div class="rules">' +
+      '<p>1️⃣ escolha o que a <b>🎀 bea</b> faz, depois o que o <b>🐻 jotave</b> faz.</p>' +
+      '<p>2️⃣ aí todo mundo age, o mais rápido primeiro. o quadro lá em cima conta tudo (toque nele pra passar mais rápido).</p>' +
+      '<p>✦ <b>brincar</b> é o mais forte aqui: escolha uma brincadeira do nosso jeitinho. acertou = o monstrinho ri e perde muita 😤 <b>seriedade</b>. errou = ele ri de vocês kkkk</p>' +
+      '<p>⚔️ <b>atacar</b> tira um pouquinho · ✨ <b>dons</b> gastam 💙 · 🍪 <b>lanchinhos</b> curam</p>' +
+      '<p>✦ a <b>energia</b> sobe quando vocês apanham ou acertam. com 3 ✦, depois de ⚔️ atacar, o outro pode atacar junto (<b>dupla</b>).</p>' +
+      '<p>😤 seriedade zerou = monstrinho vencido!</p></div>',
+    bad: '<b>sentimentos 💗</b><div class="rules">' +
+      '<p>aqui não tem ✦ brincar: vale tudo que vocês ganharam (dons, duplas, lanchinhos).</p>' +
+      '<p>todo mundo tem um <b>sentimento</b>, e ele muda a luta:</p>' +
+      '<p>😊 <b>feliz</b>: mais rápido e mais sorte, mas às vezes erra</p>' +
+      '<p>😢 <b>triste</b>: defende mais e fica lento; parte do dano vai pro 💙</p>' +
+      '<p>😡 <b>com raiva</b>: bate forte, defende pouco</p>' +
+      '<p class="tri">😊 vence 😡 · 😡 vence 😢 · 😢 vence 😊</p>' +
+      '<p>quem tem vantagem bate <b>1,5×</b> mais forte. olhe o sentimento do monstro do lado do nome!</p>' +
+      '<p>✦ a <b>energia</b> sobe quando vocês apanham ou acertam. com 3 ✦, depois de ⚔️ atacar rola uma <b>dupla</b>. com 10 ✦… surpresa 🚗</p>' +
+      '<p>💤 desmaiou? o 🍚 <b>arros</b> acorda.</p></div>',
+    final: '<b>essa luta é diferente</b><div class="rules">' +
+      '<p>esse monstro <b>não sente ataque</b>. ⚔️ não funciona nele.</p>' +
+      '<p>ele vai encher a bea de <b>medo</b> 😨. com medo, ela não consegue lembrar de nada.</p>' +
+      '<p>🌬️ <b>respirar</b>: tira o medo e cura.</p>' +
+      '<p>💭 <b>lembrar</b>: cada lembrança verdadeira enfraquece ele. precisa de 4.</p>' +
+      '<p>🛡️ o <b>jotave</b> pode ficar do lado da bea: ele age primeiro e aguenta os golpes (e o medo) por ela.</p>' +
+      '<p>💬 depois das 4 lembranças, o jotave vai <b>falar a verdade</b>.</p></div>'
+  };
+  function openHelp(kind) { if (ui.querySelector('.howto.card')) return; card(HELP[kind] || MAPHELP, 'entendi ▶'); }
 
   // ---------- recompensas e mochila ----------
   function info(it) {
@@ -1493,9 +2118,10 @@ function chestP(open) {
       items.forEach(function (it) { grant(it); var f = info(it), r = el('div', 'it', d); el('div', 'em', r).textContent = f.em; var tx = el('div', 'tx', r); el('b', '', tx).textContent = f.name; el('div', 'ds', tx).textContent = f.desc; });
       if (mem) { el('h4', '', d).textContent = '✦ lembrança encontrada ✦'; memLines(d, mem); el('div', 'd', d).textContent = mem.date; S.mems++; }
       el('div', 'go', d).textContent = 'toque pra guardar na mochila 🎒';
-      sfx.open(); setTimeout(sfx.piece, 250);
-      function adv() { sfx.tap(); cover.remove(); d.remove(); res(); }
-      setTimeout(function () { cover.addEventListener('click', adv); d.addEventListener('click', adv); }, 450);
+      sfx.open(); setTimeout(sfx.memo, 250);
+      var ok = false; setTimeout(function () { ok = true; }, 800 * TS);
+      function adv() { if (!ok) return; ok = false; sfx.tap(); cover.remove(); d.classList.add('out'); setTimeout(function () { d.remove(); res(); }, 220 * TS); }
+      cover.addEventListener('click', adv); d.addEventListener('click', adv);
     });
   }
   function openBag() {
@@ -1517,8 +2143,514 @@ function chestP(open) {
     close.addEventListener('click', shut); cover.addEventListener('click', shut);
   }
 
+
   // =====================================================================
-  // capítulo 1: andar pelo mapa
+  // lutas: o mesmo sistema de turnos pra todos os chefes (do jeitinho do omori)
+  // =====================================================================
+  var PARTY0 = [{ name: 'bea', art: 'a bea', mhp: 60, mmp: 30, atk: 10, def: 4, spd: 9 }, { name: 'jotave', art: 'o jotave', mhp: 70, mmp: 26, atk: 11, def: 5, spd: 7 }];
+  var BEATS = { feliz: 'raiva', raiva: 'triste', triste: 'feliz' };
+  var EMO_TXT = { normal: '😐 normal', feliz: '😊 feliz', triste: '😢 triste', raiva: '😡 com raiva', furia: '🔥 furiosa', medo: '😨 com medo' };
+  var TUT = { brincar: false, fup: false };
+  function mkUnit(b) { return { name: b.name, art: b.art, hp: b.hp || b.mhp, mhp: b.hp || b.mhp, mp: b.mmp || 0, mmp: b.mmp || 0, atk: b.atk, def: b.def, spd: b.spd, emo: b.emo || 'normal', buf: { atk: 0, def: 0, brk: 0, weak: 0 }, guard: false, down: false, hurtT: 0, persisted: false }; }
+  function fam(e) { return e === 'furia' ? 'raiva' : e; }
+  function emoMult(a, d) { a = fam(a); d = fam(d); if (BEATS[a] === d) return 1.5; if (BEATS[d] === a) return 0.8; return 1; }
+  function st(x, k) {
+    var v = x[k], e = x.emo;
+    if (k === 'atk') { if (e === 'raiva') v *= 1.3; if (e === 'furia') v *= 1.5; if (x.buf.atk > 0) v *= 1.35; if (x.buf.weak > 0) v *= 0.7; }
+    if (k === 'def') { if (e === 'raiva') v *= 0.5; if (e === 'furia') v *= 0.35; if (e === 'triste') v *= 1.25; if (e === 'medo') v *= 0.75; if (x.buf.def > 0) v *= 1.6; if (x.buf.brk > 0) v *= 0.6; }
+    if (k === 'spd') { if (e === 'feliz') v *= 1.25; if (e === 'triste' || e === 'medo') v *= 0.8; }
+    return v;
+  }
+  function calc(att, tgt, power) {
+    if (fam(att.emo) === 'feliz' && Math.random() < 0.1) return { d: 0, miss: true, adv: 1 };
+    var base = Math.max(2, st(att, 'atk') * 1.5 * (power || 1) - st(tgt, 'def')), adv = emoMult(att.emo, tgt.emo);
+    var d = base * adv * (0.88 + Math.random() * 0.24), crit = Math.random() < (fam(att.emo) === 'feliz' ? 0.25 : 0.05);
+    if (crit) d *= 1.5;
+    if (tgt.guard) d *= 0.5;
+    return { d: Math.max(1, Math.round(d)), crit: crit, adv: adv };
+  }
+  function swait(ms) {
+    return new Promise(function (res) {
+      var over = false, t = setTimeout(fin, ms * TS);
+      if (R) R.skip = fin;
+      function fin() { if (over) return; over = true; clearTimeout(t); if (R && R.skip === fin) R.skip = null; res(); }
+    });
+  }
+  // o quadro de cima: o texto some, o novo aparece e fica um tempinho (tocar passa)
+  function log(text, ms) {
+    if (!R || !R.U) return Promise.resolve();
+    var L = R.U.log; L.classList.add('fo');
+    return swait(170).then(function () {
+      if (!R || !R.U) return;
+      L.textContent = text; L.classList.remove('fo'); L.classList.remove('pop'); void L.offsetWidth; L.classList.add('pop');
+      var n = Array.from(text).length;
+      return swait(ms || Math.max(2000, Math.min(4400, 1400 + n * 36)));
+    });
+  }
+  function setLog(text) { if (R && R.U) { R.U.log.classList.remove('fo'); R.U.log.textContent = text; } }
+  function cardX(p) { return R.party.indexOf(p) === 0 ? 46 : 134; }
+  function faceOf(p) { if (p.down) return 'dormindo'; if (p.hurtT > performance.now()) return 'dor'; return { feliz: 'feliz', triste: 'triste', raiva: 'raiva', furia: 'raiva', medo: 'medo' }[p.emo] || 'normal'; }
+  function refresh() {
+    if (!R || !R.U) return;
+    var U = R.U, b = R.boss;
+    if (R.kind === 'final') { U.be.className = 'emo e-sombra'; U.be.textContent = '🌑 ???'; }
+    else { U.be.className = 'emo e-' + b.emo; U.be.textContent = EMO_TXT[b.emo] || ''; }
+    U.bhp.style.width = Math.max(0, b.hp / b.mhp * 100) + '%';
+    R.party.forEach(function (p, i) {
+      var c = U.cards[i]; c.c.classList.toggle('down', p.down);
+      var src = FACES[i + faceOf(p)]; if (c.f.getAttribute('src') !== src) c.f.setAttribute('src', src);
+      c.f.className = 'face f-' + (p.down ? 'normal' : p.emo);
+      c.em.className = 'emo e-' + (p.down ? 'normal' : p.emo); c.em.textContent = p.down ? '💤 desmaiou' : EMO_TXT[p.emo];
+      c.h.style.width = (p.hp / p.mhp * 100) + '%'; c.hs.textContent = '❤ ' + p.hp + '/' + p.mhp;
+      c.m.style.width = (p.mp / p.mmp * 100) + '%'; c.ms.textContent = '💙 ' + p.mp + '/' + p.mmp;
+      c.c.classList.toggle('guard', !!p.guard);
+    });
+    U.seg.forEach(function (s, k) { s.className = k < R.energy ? 'on' : ''; }); U.enn.textContent = R.energy + '/10';
+  }
+  function battleUI() {
+    clearUI(false, function () { openHelp(R ? R.kind : 'fun'); });
+    ui.classList.add('inb');
+    var U = {}, k = R.kind;
+    U.log = el('div', 'blog'); U.log.addEventListener('click', function (e) { e.stopPropagation(); if (R && R.skip) R.skip(); });
+    U.head = el('div', 'bhead' + (k === 'final' ? ' fin' : ''));
+    var bn = el('span', 'bn', U.head); bn.textContent = R.def.name; if (R.def.name.length > 13) bn.classList.add('long');
+    U.be = el('span', 'emo', U.head);
+    var hb = el('div', 'bar bhp ' + k, U.head); U.bhp = el('i', '', hb); el('span', '', hb).textContent = k === 'fun' ? '😤 seriedade' : (k === 'final' ? '🌑 força' : '❤ coração');
+    U.pcs = el('div', 'pcs');
+    U.cards = [0, 1].map(function (i) {
+      var c = el('div', 'pc', U.pcs), f = el('img', 'face', c), inf = el('div', 'pi', c), nm = el('div', 'pn', inf);
+      el('b', '', nm).textContent = R.party[i].name; var em = el('span', 'emo', nm);
+      var b1 = el('div', 'bar hp', inf), h = el('i', '', b1), hs = el('span', '', b1);
+      var b2 = el('div', 'bar mp', inf), m = el('i', '', b2), ms = el('span', '', b2);
+      f.setAttribute('alt', '');
+      return { c: c, f: f, em: em, h: h, hs: hs, m: m, ms: ms };
+    });
+    U.en = el('div', 'en'); el('span', 'enl', U.en).textContent = 'energia ✦'; U.seg = []; for (var q = 0; q < 10; q++) U.seg.push(el('i', '', U.en)); U.enn = el('b', '', U.en);
+    U.cmd = el('div', 'cmd');
+    R.U = U; refresh();
+  }
+  function chooseAction(i, canBack, rsv) {
+    return new Promise(function (res) {
+      var U = R.U, p = R.party[i], k = R.kind, d = R.def;
+      U.cards.forEach(function (c, j) { c.c.classList.toggle('act', j === i); });
+      function head(txt) { R.menuT = performance.now(); U.cmd.innerHTML = ''; U.cmd.scrollTop = 0; el('div', 't', U.cmd).textContent = txt; return el('div', 'grid', U.cmd); }
+      function btn(box, label, sub, fn, cls, dis) {
+        var b = el('button', 'cb' + (cls ? ' ' + cls : ''), box); el('b', '', b).textContent = label; if (sub) el('small', '', b).textContent = sub;
+        if (dis) b.disabled = true;
+        b.addEventListener('click', function () { if (b.disabled || performance.now() - R.menuT < 230) return; sfx.tap(); fn(); });
+        return b;
+      }
+      function actLeft() {
+        if (d.quiz) return R.quizI < d.quiz.length;
+        return R.opts.some(function (o) { return !R.used[o[0]] && rsv.act.indexOf(o[0]) < 0; });
+      }
+      function main() {
+        var box = head(i === 0 ? 'o ke a bea faz? 🎀' : 'o ke o jotave faz? 🐻');
+        if (k === 'final') return mainFinal(box);
+        btn(box, '⚔️ atacar', k === 'fun' ? 'tira um pouquinho' : 'tira coração do monstro', function () { done({ kind: 'atk' }); });
+        if (k === 'fun') {
+          var quizBusy = !!d.quiz && rsv.act.length > 0, left = actLeft();
+          var bb = btn(box, '✦ brincar', quizBusy ? 'só um responde por rodada' : (left ? 'faz ele rir (o mais forte!)' : 'já brincaram de tudo'), brincar, 'act', quizBusy || !left);
+          if (!TUT.brincar && i === 0) bb.classList.add('hl');
+        }
+        btn(box, '✨ dons', 'gasta carinho 💙', dons);
+        btn(box, '🍪 lanchinho', 'cura e ajuda', lanches);
+        if (canBack) btn(box, '← voltar', 'muda o que a bea faz', function () { done('back'); }, 'back wide');
+      }
+      function mainFinal(box) {
+        var all = R.mems >= d.mems.length;
+        if (i === 0) {
+          btn(box, '⚔️ atacar', 'não funciona nele…', function () {}, '', true);
+          var afraid = p.emo === 'medo';
+          btn(box, '💭 lembrar', all ? 'já lembrou de tudo 🤍' : (afraid ? 'com medo não dá… respira' : 'enfraquece ele (' + R.mems + '/4)'), function () { done({ kind: 'lembrar' }); }, 'act', afraid || all);
+          btn(box, '🌬️ respirar', afraid ? 'tira o medo e cura' : 'cura a bea', function () { done({ kind: 'respirar' }); }, afraid ? 'hl' : '');
+          btn(box, '🍪 lanchinho', 'cura e ajuda', lanches);
+        } else {
+          if (all) btn(box, '💬 falar a verdade', 'chegou a hora', function () { done({ kind: 'verdade' }); }, 'act hl wide');
+          btn(box, '🛡️ ficar do lado dela', 'age primeiro e protege a bea', function () { done({ kind: 'prot', prio: true }); });
+          btn(box, '🤗 abrasso', '6💙 · cura 30 da bea', function () { done({ kind: 'abr' }); }, '', p.mp < 6);
+          btn(box, '💬 assumir a culpa', 'o monstro só ataca ele', function () { done({ kind: 'culpa' }); });
+          btn(box, '🍪 lanchinho', 'cura e ajuda', lanches);
+          if (canBack) btn(box, '← voltar', 'muda o que a bea faz', function () { done('back'); }, 'back wide');
+        }
+      }
+      function brincar() {
+        TUT.brincar = true;
+        if (d.quiz) {
+          var q = d.quiz[R.quizI], box = head('pergunta ' + (R.quizI + 1) + '/3 · ' + q.q); box.classList.add('list');
+          R.qopts[R.quizI].forEach(function (ans) { btn(box, ans, '', function () { done({ kind: 'act', label: ans, good: ans === q.ok, qi: R.quizI }); }, 'op'); });
+          btn(box, '← voltar', '', main, 'back');
+          return;
+        }
+        var box2 = head('✦ brincar · o que tem a ver com a gente?'); box2.classList.add('ops');
+        R.opts.forEach(function (o) {
+          var used = R.used[o[0]], taken = rsv.act.indexOf(o[0]) >= 0;
+          btn(box2, o[0], used === 'ok' ? '✓ já foi' : (used === 'no' ? '✗ não era' : (taken ? 'a bea vai' : '')), function () { done({ kind: 'act', label: o[0], good: o[2], reply: o[1] }); }, 'op' + (used ? ' used ' + used : ''), !!used || taken);
+        });
+        btn(box2, '← voltar', '', main, 'back wide');
+      }
+      function dons() {
+        var box = head('dons ' + (i === 0 ? 'da bea' : 'do jotave') + ' · 💙 ' + p.mp); box.classList.add('list');
+        INV.dons[i].forEach(function (id) {
+          var dd = DONS[id];
+          btn(box, dd.em + ' ' + dd.name + ' · ' + dd.cost + '💙', dd.desc, function () { pick(dd.tgt, function (tg) { done({ kind: 'dom', id: id, tgt: tg, prio: id === 'cuidado' }); }, dons); }, '', p.mp < dd.cost);
+        });
+        btn(box, '← voltar', '', main, 'back');
+      }
+      function lanches() {
+        var box = head('lanchinhos 🍪'); box.classList.add('list'); var any = false;
+        Object.keys(LANCHES).forEach(function (id) {
+          var n = (INV.snacks[id] || 0) - (rsv.snack[id] || 0); if (n <= 0) return; any = true; var l = LANCHES[id];
+          btn(box, l.em + ' ' + l.name + ' ×' + n, l.desc, function () { pick(l.tgt, function (tg) { done({ kind: 'snack', id: id, tgt: tg }); }, lanches); });
+        });
+        if (!any) el('div', 'empty', box).textContent = 'acabaram os lanchinhos 😿';
+        btn(box, '← voltar', '', main, 'back');
+      }
+      function pick(kind, cb, back) {
+        if (kind === 'none' || kind === 'enemy') return cb(null);
+        if (kind === 'self') return cb(i);
+        var box = head('em kem?');
+        R.party.forEach(function (q, j) { btn(box, (j === 0 ? '🎀 ' : '🐻 ') + q.name, q.down ? '💤 desmaiou' : '❤ ' + q.hp + '/' + q.mhp, function () { cb(j); }, '', kind === 'any' ? false : q.down); });
+        btn(box, '← voltar', '', back, 'back');
+      }
+      function done(a) { U.cmd.innerHTML = ''; U.cards.forEach(function (c) { c.c.classList.remove('act'); }); if (R) R.choose = null; res(a); }
+      main();
+      if (TESTE) R.choose = done;
+    });
+  }
+  async function commandPhase() {
+    var acts = [null, null], i = 0, rsv = { act: [], snack: {} };
+    ui.classList.add('choosing');
+    while (i < 2) {
+      if (R.party[i].down) { acts[i] = null; i++; continue; }
+      var canBack = i === 1 && !R.party[0].down;
+      setLog(i === 0 ? (R.kind === 'fun' && !TUT.brincar ? 'escolha o que a bea faz ✦\n(dica: toque em ✦ brincar)' : 'escolha o que a bea faz ✦') : 'agora o jotave ✦');
+      var a = await chooseAction(i, canBack, rsv);
+      if (a === 'back') { i = 0; if (acts[0]) { if (acts[0].kind === 'snack') rsv.snack[acts[0].id]--; if (acts[0].kind === 'act') rsv.act = []; } acts[0] = null; continue; }
+      if (a.kind === 'snack') rsv.snack[a.id] = (rsv.snack[a.id] || 0) + 1;
+      if (a.kind === 'act') rsv.act.push(a.label);
+      acts[i] = a; i++;
+    }
+    ui.classList.remove('choosing');
+    return acts;
+  }
+  function speed(x) { return st(x, 'spd'); }
+  function pickT() {
+    var alive = R.party.filter(function (p) { return !p.down; });
+    if (R.taunt > 0 && !R.party[1].down) return R.party[1];
+    if (R.kind === 'final' && !R.party[0].down && Math.random() < 0.7) return R.party[0];
+    return alive[Math.floor(Math.random() * alive.length)];
+  }
+  function bossPick() {
+    var d = R.def, pool;
+    if (R.kind === 'final') {
+      if (R.mems >= d.mems.length) pool = [d.weak, d.moves[1]];
+      else {
+        pool = d.moves.slice(); if (R.mems >= 2) pool.push(d.mid);
+        if (R.party[0].emo === 'medo') pool = pool.filter(function (m) { return m.kind !== 'fear'; });
+      }
+    } else if (R.kind === 'bad') {
+      if (d.phase.charge && R.phase2) {
+        if (S.charge) { S.charge = 0; return { kind: 'all', power: 1.0, text: 'EXPLOSÃO DE RAIVA!! 💥' }; }
+        if ((R.turn - R.phaseTurn) % 3 === 1) return { kind: 'charge', text: 'a raiva tá juntando fogo… 🔥 (dica: "cuidado na rua" age primeiro e protege!)' };
+      }
+      pool = d.moves.concat(R.phase2 && d.phase.add ? [d.phase.add] : []);
+    } else pool = d.moves.filter(function (m) { return !(m.kind === 'hide' && R.hidden > 0); });
+    var tot = 0; pool.forEach(function (m) { tot += m.w; });
+    var r = Math.random() * tot;
+    for (var k = 0; k < pool.length; k++) { r -= pool[k].w; if (r <= 0) return pool[k]; }
+    return pool[0];
+  }
+  function addEnergy(n) { R.energy = Math.max(0, Math.min(10, R.energy + n)); refresh(); }
+  function heal(q, n, quiet) { if (q.down) return 0; var v = Math.min(n, q.mhp - q.hp); q.hp += v; floatAt(cardX(q), 166, '+' + v, 'heal'); if (!quiet) sfx.heal(); refresh(); return v; }
+  function giveMp(q, n) { var v = Math.min(n, q.mmp - q.mp); q.mp += v; floatAt(cardX(q), 166, '+' + v + '💙', 'mp'); sfx.heal(); refresh(); return v; }
+  function atkText(i) { return R.kind === 'fun' ? (i === 0 ? 'a bea deu uma travesseirada!' : 'o jotave deu uma travesseirada!') : (i === 0 ? 'a bea ataca!' : 'o jotave ataca!'); }
+  async function hitBoss(i, power, text) {
+    var p = R.party[i], b = R.boss;
+    if (R.hidden > 0) { sfx.bump(); floatAt(90, 98, 'cadê? 👀', 'miss'); await log(text + ' …mas cadê o pato? 👀\n(ele tá atrás de alguém….)'); return false; }
+    var r = calc(p, b, power);
+    if (r.miss) { sfx.bump(); floatAt(90, 98, 'errou', 'miss'); await log(text + ' …errou! 😅'); return false; }
+    b.hp = Math.max(0, b.hp - r.d); S.hitT = 0.35; sfx.good(); part(90, 104, 12, ['#ffffff', '#ffd6e5', '#ff6f9c'], 60, 0.7);
+    floatAt(90 + (Math.random() - 0.5) * 20, 92, '-' + r.d + (r.crit ? '!' : ''), r.crit ? 'crit' : (r.adv > 1 ? 'adv' : 'hit'));
+    addEnergy(1);
+    var extra = r.crit ? ' CRÍTICO! ✨' : (r.adv > 1 ? ' (o sentimento ajudou!)' : (r.adv < 1 ? ' (o sentimento atrapalhou…)' : ''));
+    await log(text + ' ' + R.def.art + ' perdeu ' + r.d + (R.kind === 'fun' ? ' de seriedade.' : ' de coração.') + extra);
+    return true;
+  }
+  async function hurt(p, power, emo, multi) {
+    var orig = p, fin = R.kind === 'final';
+    if (fin && R.prot && p === R.party[0] && !R.party[1].down && !multi) { p = R.party[1]; floatAt(cardX(orig), 164, 'protegida 🛡️', 'miss'); }
+    var r = calc(R.boss, p, power);
+    if (r.miss) { floatAt(cardX(p), 164, 'desviou!', 'miss'); return; }
+    var d = r.d, toMp = 0, saved = '';
+    if (fin && R.prot && orig === R.party[0]) d = Math.max(1, Math.round(d * 0.5));
+    if (p.emo === 'triste' && p.mp > 0) { toMp = Math.min(p.mp, Math.round(d * 0.3)); d -= toMp; p.mp -= toMp; }
+    if (p.hp - d <= 0) {
+      if (fin) { d = Math.max(0, p.hp - 1); saved = p === R.party[0] ? (R.persistB ? 'a bea continua de pé ✦' : 'a bea quase desistiu… mas não desistiu ✦') : 'o jotave não vai desistir 🤍'; if (p === R.party[0]) R.persistB = true; }
+      else if (!p.persisted && p.hp > 1) { p.persisted = true; d = p.hp - 1; saved = p.art + ' quase desmaiou… mas aguentou firme ✦'; }
+    }
+    p.hp = Math.max(0, p.hp - d); p.hurtT = performance.now() + 520;
+    addEnergy(1);
+    var c = R.U.cards[R.party.indexOf(p)].c; c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit');
+    sfx.hurt(); floatAt(cardX(p), 162, '-' + d + (toMp ? ' -' + toMp + '💙' : ''), 'hurt');
+    if (emo && p.hp > 0 && !(emo === 'medo' && p !== R.party[0])) p.emo = emo;
+    refresh(); setTimeout(refresh, 560);
+    if (saved) { await log(saved, 2400); return; }
+    if (p.hp <= 0) { p.down = true; p.emo = 'normal'; p.buf = { atk: 0, def: 0, brk: 0, weak: 0 }; refresh(); await log(p.art + ' desmaiou… 💤 (o 🍚 arros acorda!)', 2200); }
+    else if (!multi) await swait(320);
+  }
+  async function bossAct(m) {
+    var alive = R.party.filter(function (p) { return !p.down; }); if (!alive.length) return;
+    var b = R.boss, t;
+    S.lunge = 0.35;
+    if (m.kind === 'hit') { t = pickT(); await log(m.text.replace('{t}', t.name)); await hurt(t, m.power, m.emo); }
+    else if (m.kind === 'hitb') {
+      t = R.party[m.who];
+      if (t.down || (R.taunt > 0 && !R.party[1].down)) { t = pickT(); await log(m.alt || m.text); await hurt(t, m.power); }
+      else { await log(m.text); await hurt(t, m.power, m.emo); }
+    }
+    else if (m.kind === 'all') { await log(m.text); for (var k = 0; k < alive.length; k++) await hurt(alive[k], m.power, m.emo, true); await swait(450); }
+    else if (m.kind === 'buff') { b.buf[m.buff] = m.turns; sfx.boing(); refresh(); await log(m.text); }
+    else if (m.kind === 'debuff') { t = pickT(); t.buf.brk = m.turns; sfx.bad(); refresh(); await log(m.text.replace('{t}', t.name)); }
+    else if (m.kind === 'drain') { t = pickT(); var v = Math.min(m.amount, t.mp); t.mp -= v; floatAt(cardX(t), 162, '-' + v + '💙', 'mp'); sfx.bad(); refresh(); await log(m.text.replace('{t}', t.name)); }
+    else if (m.kind === 'charge') { S.charge = 1; sfx.boom(); await log(m.text, 2800); }
+    else if (m.kind === 'hide') { R.hidden = 2; S.lunge = 0; sfx.quack(); await log(m.text); }
+    else if (m.kind === 'emoall') { alive.forEach(function (p) { p.emo = m.emo; }); sfx.hihi(); refresh(); await log(m.text); }
+    else if (m.kind === 'fear') {
+      var bea = R.party[0], q = m.text.slice(0, m.text.indexOf('"', 1) + 1);
+      if (R.prot || (R.taunt > 0 && !R.party[1].down)) { sfx.heal(); await log(q + '\no jotave segurou a mão da bea… o medo não pegou 🛡️'); }
+      else { bea.emo = 'medo'; refresh(); await log(m.text); await hurt(bea, m.power, 'medo'); }
+      if (m.reply) await log(m.reply, 2800);
+    }
+    else { S.lunge = 0; await log(m.text); }
+  }
+  function setBossEmo(e, turns) { R.boss.emo = e; R.emoT = turns || 3; refresh(); }
+  async function doDom(i, id, tg) {
+    var p = R.party[i], q = tg != null ? R.party[tg] : null;
+    if (id === 'cuidado') { q.guard = true; sfx.heal(); refresh(); await log('a bea falou "cuidado na rua"! 🚦 ' + (tg === i ? 'ela' : q.art) + ' leva metade do dano nessa rodada'); }
+    else if (id === 'chilique') { p.emo = 'raiva'; sfx.bad(); refresh(); await log('a bea deu um chilique 😡😡😡 ficou COM RAIVA (bate mais forte, defende menos)'); }
+    else if (id === 'meliga') { sfx.chime(); addEnergy(4); await log('a bea gritou "ME LIGA BEBÊ"! 📞 +4 de energia ✦'); }
+    else if (id === 'shitzu') { q.emo = 'feliz'; sfx.hihi(); refresh(); await log('a bea deu uma risada de shitzu 🐶 ' + (tg === i ? 'ela mesma' : q.art) + ' ficou FELIZ'); }
+    else if (id === 'prova') { q.buf.atk = 3; sfx.good(); refresh(); await log('"vc vai tirar nota máxima"! 📝 o ataque ' + (tg === 0 ? 'da bea' : 'do jotave') + ' subiu'); }
+    else if (id === 'abrasso') { heal(q, 25); await log('o jotave deu um abrasso 🤗 ' + (tg === 1 ? 'nele mesmo kkk' : 'na bea') + ' (+25 de coração)'); }
+    else if (id === 'kadevos') { R.taunt = 2; p.buf.def = 2; sfx.boing(); refresh(); await log('o jotave gritou "kade vos?" 📢 o monstro só vê ele agora (defesa do jotave ↑)'); }
+    else if (id === 'duur') { setBossEmo('normal'); sfx.boing(); await log('o jotave falou "duur" 🌀 o monstro ficou confuso e voltou ao normal'); }
+    else if (id === 'lindu') { R.boss.buf.weak = 3; sfx.hihi(); await log('o jotave ficou tão lindu 🦔 que o monstro ficou sem jeito (ataque ↓)'); }
+    else if (id === 'scooby') { R.party.forEach(function (x) { if (!x.down) heal(x, 15, true); }); if (!R.party[0].down) R.party[0].emo = 'feliz'; sfx.heal(); refresh(); await log('o jotave kantou scooby do pra bea 🎤 (+15 pros dois, a bea ficou FELIZ)'); }
+  }
+  async function doSnack(i, id, tg) {
+    var q = tg != null ? R.party[tg] : null, who = i === 0 ? 'a bea' : 'o jotave';
+    if (id === 'paokeja') { heal(q, 30); await log(who + ' deu pão de keja pra ' + (tg === i ? (i === 0 ? 'ela mesma' : 'ele mesmo') : q.name) + ' 🧀 (+30)'); }
+    else if (id === 'arros') {
+      if (q.down) { q.down = false; q.hp = 25; q.emo = 'normal'; sfx.heal(); floatAt(cardX(q), 166, '+25', 'heal'); refresh(); await log(q.name + ' komeu arros e acordou! 🍚 tem ke kome mais arros'); }
+      else { heal(q, 25); await log(q.name + ' komeu arros 🍚 (+25)'); }
+    }
+    else if (id === 'cokie') { heal(q, 40); q.emo = 'feliz'; refresh(); await log('cokie kom leite quente pra ' + q.name + ' 🍪 (+40 e ficou FELIZ)'); }
+    else if (id === 'macarrao') { heal(q, 999); await log('macarrao kom salsicha pra ' + q.name + ' 🍝 coração cheinho!'); }
+    else if (id === 'sorvete') { giveMp(q, 15); await log(q.name + ' tomou sorvete 🍦 (+15 de carinho)'); }
+    else if (id === 'milk') { giveMp(q, 30); await log(q.name + ' tomou milksheika di pessaga 🥤 (+30 de carinho)'); }
+    else if (id === 'pato') {
+      if (R.kind === 'final') { await log(who + ' mandou a figurinha do pato 🦆… mas esse monstro não liga pra pato'); return; }
+      setBossEmo('triste'); sfx.quack(); await log(who + ' mandou a figurinha do pato 🦆 "esse pato tá atrás de você…." o monstro ficou TRISTE');
+    }
+    if (R.def.gim === 'eat' && LANCHES[id].food && R.boss.hp > 0) {
+      var dd = Math.ceil(R.boss.mhp * 0.25); R.boss.hp = Math.max(0, R.boss.hp - dd); S.hitT = 0.4; sfx.hihi(); floatAt(90, 92, '-' + dd + ' 🥹', 'adv'); refresh();
+      await log('o saquinho viu vocês komendo: "VOCÊS KOMERAM!!" 🥹\n(-' + dd + ' de seriedade)');
+    }
+  }
+  async function impalaRun() {
+    sfx.boom(); S.car = performance.now(); S.shake = 1.3; await log('IMPALA 70 PRETI!!! 🚗💨', 1000);
+    var d = Math.round(64 + Math.random() * 14); R.boss.hp = Math.max(0, R.boss.hp - d); S.hitT = 0.7; S.flash = 0.8; sfx.boom();
+    part(90, 110, 50, ['#ffffff', '#ffd84a', '#ff6f9c', '#141218'], 120, 1.2, 6);
+    floatAt(90, 92, '-' + d + '!!', 'crit');
+    R.party.forEach(function (p) { if (!p.down) p.emo = 'feliz'; }); refresh();
+    await log('vocês passaram de impala por cima do monstro! ' + R.def.art + ' perdeu ' + d + ' e vocês ficaram FELIZES 😊', 2600);
+  }
+  function followUp(i) {
+    if (R.energy < 3 || R.boss.hp <= 0 || R.hidden > 0 || R.kind === 'final') return Promise.resolve();
+    var partner = R.party[1 - i], opts = [];
+    if (!partner.down) opts.push({ id: 'chama', label: '📞 chama ' + (i === 0 ? 'o jotave' : 'a bea'), sub: '3 ✦ · ' + (i === 0 ? 'ele' : 'ela') + ' ataca junto, mais forte' });
+    if (INV.duplas.indexOf('kakau') >= 0 && !partner.down) opts.push({ id: 'kakau', label: '🍫 dupla do kakau', sub: '3 ✦ · os dois atacam e a defesa do monstro cai' });
+    if (INV.especial.indexOf('impala') >= 0 && R.energy >= 10) opts.push({ id: 'impala', label: '🚗 IMPALA 70 PRETI', sub: '10 ✦ · ATAQUE ESPECIAL!!', cls: 'sp' });
+    if (!opts.length) return Promise.resolve();
+    return new Promise(function (res) {
+      var cover = el('div', 'tapcover dim'), box = el('div', 'fup'), t0 = performance.now();
+      el('div', 't', box).textContent = 'DUPLA! ✦ energia ' + R.energy;
+      if (!TUT.fup) { el('div', 'tut', box).textContent = 'com 3 ✦ de energia, depois de ⚔️ atacar, o outro pode atacar junto!'; TUT.fup = true; }
+      opts.forEach(function (o) { var b = el('button', 'cb' + (o.cls ? ' ' + o.cls : ''), box); el('b', '', b).textContent = o.label; el('small', '', b).textContent = o.sub; b.addEventListener('click', function () { if (performance.now() - t0 < 300) return; close(); run(o.id).then(res); }); });
+      var no = el('button', 'cb back', box); el('b', '', no).textContent = 'agora não';
+      no.addEventListener('click', function () { if (performance.now() - t0 < 300) return; close(); res(); });
+      function close() { sfx.tap(); cover.remove(); box.remove(); if (R) R.fup = null; }
+      if (TESTE) R.fup = function (id) { if (id) { close(); run(id).then(res); } else { close(); res(); } };
+    });
+    async function run(id) {
+      if (id === 'chama') { addEnergy(-3); await hitBoss(1 - i, 1.3, i === 0 ? 'a bea chamou o jotave! 📞' : 'o jotave chamou a bea! 📞'); }
+      else if (id === 'kakau') { addEnergy(-3); await log('dupla do kakau!! 🍫 a franjatortinhadechoklatu e o cabeludecacau100%amargo atacam juntos!', 2200); await hitBoss(0, 0.9, 'franja tortinha!'); if (R.boss.hp > 0) { await hitBoss(1, 0.9, 'cabeludo de cacau!'); R.boss.buf.brk = 2; } }
+      else if (id === 'impala') { addEnergy(-10); await impalaRun(); }
+    }
+  }
+  async function doAct(i, a) {
+    var p = R.party[i], d = R.def, b = R.boss, dmg = Math.ceil(b.mhp * 0.36);
+    if (d.quiz) {
+      if (a.qi !== R.quizI) { await log(p.art + ' ia responder… mas a pergunta já mudou kkkk'); return; }
+      if (a.good) {
+        R.quizI++; b.hp = Math.max(0, b.hp - dmg); S.hitT = 0.45; sfx.good(); part(90, 104, 16, d.conf, 70, 0.8);
+        floatAt(90, 92, '-' + dmg + ' 🎉', 'adv'); addEnergy(1); refresh();
+        await log(p.art + ': "' + a.label + '"\n' + d.quizOk[R.quizI - 1]);
+      } else { sfx.bad(); await log(p.art + ': "' + a.label + '"\n"eeerrou! kkkk" a sinhora ouriça espetou de leve 🦔'); await hurt(p, 0.5); }
+      return;
+    }
+    if (R.used[a.label]) { await log('vocês já brincaram disso… 😅'); return; }
+    R.used[a.label] = a.good ? 'ok' : 'no';
+    if (a.good) {
+      b.hp = Math.max(0, b.hp - dmg); S.hitT = 0.45; sfx.hihi(); part(90, 104, 16, d.conf, 70, 0.8);
+      floatAt(90 + (Math.random() - 0.5) * 16, 92, '-' + dmg + ' 😹', 'adv');
+      if (d.gim === 'house') b.def = Math.max(2, b.def - 4);
+      if (R.hidden > 0 && a.label.indexOf('olhar pra trás') === 0) R.hidden = 0;
+      addEnergy(1); refresh();
+      await log(p.art + ': "' + a.label + '"\n' + a.reply);
+    } else {
+      var was = b.emo === 'feliz'; sfx.bad(); setBossEmo('feliz', 2);
+      await log(p.art + ': "' + a.label + '"\n' + a.reply + (was ? '' : ' (ele ficou 😊 feliz)'));
+    }
+  }
+  // o último monstro: lembrar, respirar, proteger… e a verdade
+  function truthWords() {
+    return new Promise(function (res) {
+      var WD = R.def.words, cover = el('div', 'tapcover dim'), box = el('div', 'truth');
+      el('div', 't', box).textContent = 'o que o jotave fala? 💬';
+      var line = el('div', 's', box); line.textContent = 'toque nas palavras certas ✦';
+      var grid = el('div', 'chips final', box), hits = 0, over = false;
+      shuffle(WD.good.concat(WD.bad.map(function (w) { return [w, null]; }))).forEach(function (wd) {
+        var c = el('button', 'chip', grid); c.textContent = wd[0];
+        c.addEventListener('click', function () {
+          if (over || c.disabled) return;
+          c.disabled = true;
+          if (wd[1]) {
+            c.classList.add('ok'); hits++; R.words = hits; sfx.good();
+            R.boss.hp = Math.max(0, Math.round(20 * (1 - hits / 3))); S.hitT = 0.5; S.shake = 0.4; part(90, 100, 18, ['#ffffff', '#ffd0da', '#ff2a52'], 70, 0.8); refresh();
+            line.textContent = wd[1]; line.classList.remove('pop'); void line.offsetWidth; line.classList.add('pop');
+            if (hits >= 3) { over = true; [].forEach.call(grid.children, function (x) { x.disabled = true; }); setTimeout(function () { cover.remove(); box.remove(); if (R) R.truth = null; res(); }, 2800 * TS); }
+          } else { c.classList.add('no'); sfx.bad(); S.shake = 0.4; line.textContent = WD.laugh; line.classList.remove('pop'); void line.offsetWidth; line.classList.add('pop'); }
+        });
+      });
+      if (TESTE) R.truth = function (w) { var b2 = [].filter.call(grid.children, function (x) { return x.textContent === w; })[0]; if (b2) b2.click(); };
+    });
+  }
+  async function doFinal(i, a) {
+    var p = R.party[i], bea = R.party[0], jv = R.party[1], b = R.boss, d = R.def, v;
+    if (a.kind === 'respirar') {
+      var was = p.emo === 'medo'; p.emo = 'normal'; v = heal(p, Math.round(p.mhp * 0.5), true); sfx.heal(); refresh();
+      await log('a bea respirou fundo… 🌬️ ' + (was ? 'o medo foi passando. ' : '') + (v ? '(+' + v + ' de coração)' : (was ? '' : 'tá tudo bem 🤍')));
+    } else if (a.kind === 'lembrar') {
+      if (p.emo === 'medo') { sfx.bad(); await log('a bea tentou lembrar… mas o medo não deixou 😨' + (R.hintProt ? '' : '\n(dica: 🛡️ o jotave age primeiro e protege ela do medo)'), 3400); R.hintProt = true; return; }
+      var m = d.mems[R.mems]; if (!m) return;
+      await memory(m, '✦ lembrança ✦');
+      R.mems++;
+      b.hp = Math.max(20, Math.round(b.mhp * (1 - 0.2 * R.mems))); S.hitT = 0.6; S.flash = 0.5; sfx.piece();
+      part(90, 104, 26, ['#ffffff', '#ffd0da', '#ff9fbf'], 80, 1.0); refresh();
+      await log(d.memLog[R.mems - 1] + ' (' + R.mems + '/4)');
+      if (R.mems === d.mems.length) await log('o monstro tá fraco… agora o jotave pode falar a verdade 💬', 3400);
+    } else if (a.kind === 'prot') {
+      R.prot = true; jv.guard = true; sfx.heal(); refresh();
+      await log('o jotave ficou do lado da bea 🛡️ (nessa rodada ele aguenta tudo por ela)');
+    } else if (a.kind === 'abr') {
+      if (jv.mp < 6) { await log('o jotave tá sem carinho pra isso… 😿'); return; }
+      jv.mp -= 6; v = heal(bea, 30); refresh();
+      await log('o jotave abraçou a bea 🤗 (+' + v + ' de coração)');
+    } else if (a.kind === 'culpa') {
+      R.taunt = 2; jv.buf.def = 2; sfx.boing(); refresh();
+      await log('o jotave assumiu: "a culpa é toda minha." 💬\n(o monstro só ataca ele por 2 rodadas)');
+    } else if (a.kind === 'verdade') {
+      await log('o jotave respirou fundo… e falou.', 2400);
+      await truthWords();
+    }
+  }
+  async function partyAct(i, a) {
+    var p = R.party[i];
+    if (R.kind === 'final' && a.kind !== 'snack') return doFinal(i, a);
+    if (a.kind === 'atk') { var hit = await hitBoss(i, 1, atkText(i)); if (hit && R.boss.hp > 0) await followUp(i); return; }
+    if (a.kind === 'act') return doAct(i, a);
+    if (a.kind === 'dom') {
+      var d = DONS[a.id];
+      if (p.mp < d.cost) { await log(p.art + ' tá sem carinho pra isso… 😿'); return; }
+      if (a.tgt != null && a.tgt !== i && R.party[a.tgt].down && a.id !== 'cuidado') a.tgt = i;
+      p.mp -= d.cost; refresh(); await doDom(i, a.id, a.tgt); return;
+    }
+    if (!INV.snacks[a.id]) { await log('acabou esse lanchinho… 😿'); return; }
+    if (a.tgt != null && R.party[a.tgt].down && a.id !== 'arros') a.tgt = i;
+    INV.snacks[a.id]--; await doSnack(i, a.id, a.tgt);
+  }
+  async function checkPhase() {
+    var d = R.def, b = R.boss;
+    if (R.kind !== 'bad' || R.phase2 || b.hp <= 0 || b.hp > b.mhp / 2) return;
+    R.phase2 = true; R.phaseTurn = R.turn;
+    S.flash = 0.7; S.shake = 0.7; sfx.boom();
+    for (var k = 0; k < d.phase.lines.length; k++) await log(d.phase.lines[k], 2400);
+    if (d.phase.emo) { b.emo = d.phase.emo; R.emoT = 0; refresh(); }
+    if (d.phase.tip) await log(d.phase.tip, 3000);
+  }
+  async function endTurn() {
+    R.turn++; R.prot = false;
+    [R.boss].concat(R.party).forEach(function (x) { x.guard = false; Object.keys(x.buf).forEach(function (k) { if (x.buf[k] > 0) x.buf[k]--; }); });
+    if (R.taunt > 0) R.taunt--;
+    if (R.emoT > 0) { R.emoT--; if (R.emoT === 0) R.boss.emo = R.phase2 && R.def.phase && R.def.phase.emo ? R.def.phase.emo : R.def.emo; }
+    refresh();
+    if (R.hidden > 0) { R.hidden--; if (!R.hidden && R.boss.hp > 0) { sfx.quack(); await log('o pato voltou… "kuak." 🦆', 2000); } }
+  }
+  async function resolveTurn(acts) {
+    var list = [];
+    acts.forEach(function (a, i) { if (a) list.push({ who: i, a: a, s: speed(R.party[i]) + (a.prio ? 100 : 0) + Math.random() }); });
+    list.push({ who: 'boss', a: bossPick(), s: speed(R.boss) + Math.random() });
+    list.sort(function (x, y) { return y.s - x.s; });
+    for (var k = 0; k < list.length; k++) {
+      var it = list[k];
+      if (it.who === 'boss') await bossAct(it.a);
+      else if (!R.party[it.who].down) await partyAct(it.who, it.a);
+      if (R.boss.hp <= 0) { R.over = 'win'; break; }
+      if (R.party.every(function (p) { return p.down; })) { R.over = 'lose'; break; }
+      await checkPhase();
+    }
+    if (!R.over) await endTurn();
+  }
+  function setupBattle(d, kind) {
+    var boss = mkUnit({ name: d.name, art: d.art, hp: d.hp, atk: d.atk, def: d.def, spd: d.spd, emo: d.emo });
+    R = { kind: kind, def: d, boss: boss, party: [mkUnit(PARTY0[0]), mkUnit(PARTY0[1])], energy: 3, turn: 0, over: null, phase2: false, phaseTurn: 0, taunt: 0, emoT: 0, skip: null,
+          used: {}, quizI: 0, hidden: 0, mems: 0, words: 0, prot: false, persistB: false, hintProt: false, menuT: 0,
+          opts: d.acts ? shuffle(d.acts.good.map(function (o) { return [o[0], o[1], true]; }).concat(d.acts.bad.map(function (o) { return [o[0], o[1], false]; }))) : null,
+          qopts: d.quiz ? d.quiz.map(function (q) { return shuffle([q.ok].concat(q.no)); }) : null };
+    if (kind === 'final') R.party[0].emo = 'medo';
+    S.scene = 'battle'; S.gone = 0; S.parts = []; S.charge = 0; S.car = 0; S.flash = 0.6; S.hitT = 0; S.lunge = 0;
+    battleUI();
+  }
+  function loseCard() { return card('<b>vocês desmaiaram… 💤</b><br><br>ei, tá tudo bem.<br>a gente tenta de novo, junto 🤍', 'tentar de novo ▶'); }
+  async function battle(def, kind) {
+    var snap = JSON.stringify(INV.snacks);
+    Music.play(kind === 'fun' ? 'luta' : (kind === 'bad' ? 'chefe' : 'final'));
+    for (;;) {
+      setupBattle(def, kind);
+      if (kind === 'final') { S.shake = 1.2; sfx.boom(); } else if (kind === 'bad') { S.shake = 0.8; sfx.boom(); } else sfx.boing();
+      await swait(600);
+      var intro = kind === 'fun' ? [def.taunt] : def.intro;
+      for (var k = 0; k < intro.length; k++) await log(intro[k]);
+      if (def.tip) await log(def.tip, 3800);
+      while (!R.over) { var acts = await commandPhase(); await resolveTurn(acts); }
+      if (R.over === 'win') break;
+      INV.snacks = JSON.parse(snap);
+      await loseCard();
+    }
+    R.U.cmd.innerHTML = '';
+    if (kind === 'final') { sfx.boom(); S.flash = 1.4; S.shake = 1; part(90, 100, 90, ['#0a0608', '#1d1418', '#ff2a52', '#3a0612'], 140, 1.6, 10, 2); }
+    else { sfx.win(); part(90, 104, 50, def.conf || ['#d9cfd4', '#ffffff', '#ff9fbf'], 100, 1.4, 6); }
+    var t0 = performance.now(); (function fd(now) { S.gone = Math.min(1, (now - t0) / 1100); if (S.gone < 1) requestAnimationFrame(fd); })(t0);
+    var lines = kind === 'fun' ? [def.winLog] : def.defeat;
+    for (var j = 0; j < lines.length; j++) await log(lines[j], 2800);
+    clearUI();
+  }
+
+
+  // =====================================================================
+  // andar (mapas e campos dos sonhos)
   // =====================================================================
   function walkPoly(pts, speed) {
     return new Promise(function (res) {
@@ -1526,18 +2658,23 @@ function chestP(open) {
       var seg = 0, pos = 0, stepT = 0, lt = performance.now(); S.hero.walk = true;
       (function tick(now) {
         var dt = Math.min(0.05, (now - lt) / 1000); lt = now;
-        pos += speed * dt; stepT += dt; if (stepT > 0.22) { stepT = 0; sfx.step(); }
+        pos += speed * dt / TS; stepT += dt; if (stepT > 0.24) { stepT = 0; sfx.step(); }
         var a = pts[seg], b = pts[seg + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 0.01;
         while (pos >= len && seg < pts.length - 2) { pos -= len; seg++; a = pts[seg]; b = pts[seg + 1]; len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 0.01; }
         if (b[0] !== a[0]) S.hero.dir = b[0] > a[0] ? 1 : -1;
-        if (seg >= pts.length - 2 && pos >= len) { S.hero.x = b[0]; S.hero.y = b[1]; S.hero.walk = false; res(); return; }
+        if (seg >= pts.length - 2 && pos >= len) { S.hero.x = b[0]; S.hero.y = b[1]; S.hero.walk = false; if (S.trail) S.trail.push([S.hero.x, S.hero.y, S.hero.dir]); res(); return; }
         S.hero.x = a[0] + (b[0] - a[0]) * pos / len; S.hero.y = a[1] + (b[1] - a[1]) * pos / len;
+        if (S.trail) { S.trail.push([S.hero.x, S.hero.y, S.hero.dir]); if (S.trail.length > 900) S.trail.splice(0, 300); }
         requestAnimationFrame(tick);
       })(lt);
     });
   }
+
+  // =====================================================================
+  // capítulo 1: terra das brincadeiras
+  // =====================================================================
   function renderA() {
-    clearUI(true); S.scene = 'mapA';
+    clearUI(true, function () { openHelp('map'); }); S.scene = 'mapA';
     var tap = el('div', 'tapmap');
     tap.addEventListener('click', function (e) {
       if (A1.busy) return; var pt = toGame(e), best = null, bd = 15;
@@ -1556,7 +2693,7 @@ function chestP(open) {
       A1.go = async function (id) {
         if (A1.busy) return;
         var path = route(id);
-        if (!path) { sfx.bump(); A1.busy = true; await banner('vença os monstrinhos do caminho primeiro ✦', 1500); A1.busy = false; return; }
+        if (!path) { sfx.bump(); A1.busy = true; await banner('vença os monstrinhos do caminho primeiro ✦', 1800); A1.busy = false; return; }
         A1.busy = true; sfx.tap();
         var pts = [[S.hero.x, S.hero.y]];
         for (var i = 0; i + 1 < path.length; i++) { var e = edgePts(path[i], path[i + 1]); pts = pts.concat(e.slice(1)); }
@@ -1575,9 +2712,11 @@ function chestP(open) {
     if (d.k === 'boss' && !A1.done[d.f]) {
       var f = FUN[d.f];
       clearUI(); await say(f.intro, 'jotave');
-      await funBattle(f);
+      if (!TUT.funCard) { TUT.funCard = true; await card(HELP.fun, 'bora lutar ▶'); }
+      await battle(f, 'fun');
       A1.done[d.f] = true; S.stars = A1.done.filter(Boolean).length;
-      S.scene = 'mapA'; clearUI(true);
+      S.scene = 'mapA'; clearUI(true); Music.play('mapa');
+      sfx.piece(); await banner(f.win + ' ' + S.stars + '/8', 2400);
       await rewardCard([f.reward], f.mem);
       if (allDone() && !A1.told) { A1.told = true; await sayAll(ALLDONE, 'jotave'); }
     } else if (d.k === 'bau' && !A1.opened[d.b]) {
@@ -1592,432 +2731,10 @@ function chestP(open) {
   }
 
   // =====================================================================
-  // capítulo 1: as lutinhas engraçadas
-  // =====================================================================
-  function funSetup(b, mech) {
-    S.scene = b.final ? 'final' : 'fun'; S.boss = b; S.mech = mech; S.img = b.final ? SPR.fin : SPR.fun[b.spr]; S.hp = 3; S.gone = 0; S.parts = []; S.flash = 0.6; S.hitT = 0; S.duck = null;
-    clearUI();
-    if (b.final) { A.startDrone(); S.shake = 1.2; sfx.boom(); } else sfx.boing();
-    var o = {};
-    o.nm = el('div', 'bname'); o.nm.textContent = b.name;
-    if (b.name.length > 17) o.nm.style.fontSize = u(7.2);
-    if (b.final) { o.nm.style.color = '#ff2a52'; o.nm.style.textTransform = 'none'; o.nm.style.letterSpacing = '.03em'; o.nm.style.fontSize = u(8); }
-    o.bub = el('div', 'bubble' + (b.final ? ' dark' : '')); o.bub.textContent = b.taunt;
-    o.hint = el('div', 'hint'); o.hint.textContent = b.hint;
-    return o;
-  }
-  function funWin(b, o, n) {
-    return new Promise(function (res) {
-      if (b.final) { A.stopDrone(); sfx.boom(); S.flash = 1.4; S.shake = 1; part(90, 100, 90, ['#0a0608', '#1d1418', '#ff2a52', '#3a0612'], 140, 1.6, 10, 2); }
-      else { sfx.win(); part(90, 100, 40, b.conf || ['#d9cfd4', '#ffffff', '#ff9fbf'], 90, 1.2, 6); }
-      var t0 = performance.now();
-      (function fd(now) { S.gone = Math.min(1, (now - t0) / 900); if (S.gone < 1) requestAnimationFrame(fd); })(t0);
-      setTimeout(function () {
-        clearUI(); S.duck = null;
-        var msg = b.final ? 'o monstro virou pó… ✦' : b.win + ' ' + n + '/8';
-        sfx.piece(); banner(msg, 2000).then(res);
-      }, b.final ? 1500 : 1000);
-    });
-  }
-  function funBattle(f) {
-    if (f.mech === 'tickle') return tickleBattle(f);
-    if (f.mech === 'whack') return whackBattle(f);
-    if (f.mech === 'quiz') return quizBattle(f);
-    return wordsBattle(f);
-  }
-  function wordsBattle(b) {
-    var o = funSetup(b, 'words');
-    return new Promise(function (res) {
-      var box = el('div', 'chips' + (b.final ? ' final' : '')), hits = 0, over = false;
-      shuffle(b.good.map(function (w) { return [w, true]; }).concat(b.bad.map(function (w) { return [w, false]; }))).forEach(function (wd) {
-        var c = el('button', 'chip', box); c.textContent = wd[0];
-        c.addEventListener('click', function () {
-          if (over || c.classList.contains('ok') || c.classList.contains('no')) return;
-          if (wd[1]) {
-            c.classList.add('ok'); sfx.good(); S.hp--; S.hitT = 0.35; hits++;
-            part(90, 100, 14, b.final ? ['#ffffff', '#ffd0da', '#ff2a52'] : ['#ffffff', '#ffd6e5', '#ff6f9c'], 60, 0.7);
-            o.bub.textContent = b.hurt[Math.min(hits - 1, 2)];
-            if (hits === 3) { over = true; Array.prototype.forEach.call(box.children, function (x) { x.disabled = true; }); setTimeout(function () { funWin(b, o, S.stars + 1).then(res); }, 450); }
-          } else { c.classList.add('no'); sfx.bad(); o.bub.textContent = b.laugh; if (b.final) S.shake = 0.4; }
-        });
-      });
-    });
-  }
-  function tickleBattle(f) {
-    var o = funSetup(f, 'tickle'), need = 14, n = 0, done = false;
-    var meter = el('div', 'meter'), fill = el('i', '', meter), lab = el('span', '', meter); lab.textContent = 'risada 0/' + need;
-    var pad = el('div', 'tickpad');
-    return new Promise(function (res) {
-      function hit(pt) {
-        if (done) return;
-        n++; S.hitT = 0.16; sfx.hihi(); fill.style.width = (n / need * 100) + '%'; lab.textContent = 'risada ' + n + '/' + need;
-        floatAt(pt.x, pt.y, ['hihi', 'kkk', 'hehe', 'hi!'][n % 4], 'laugh'); part(pt.x, pt.y, 4, ['#ffffff', '#ff9fbf'], 40, 0.5);
-        if (n === 5) o.bub.textContent = f.hurt[0];
-        if (n === 10) o.bub.textContent = f.hurt[1];
-        if (n >= need) { done = true; S.img = SPR.fun.shitzuRi; o.bub.textContent = f.hurt[2]; pad.remove(); setTimeout(function () { funWin(f, o, S.stars + 1).then(res); }, 900); }
-      }
-      pad.addEventListener('pointerdown', function (e) { e.preventDefault(); hit(toGame(e)); });
-      S.tickHit = function () { hit({ x: 90, y: 100 }); };
-    });
-  }
-  function whackBattle(f) {
-    var o = funSetup(f, 'whack'), need = 6, n = 0, done = false, timer = 0;
-    S.img = null; S.duck = { x: 70, y: 80, vis: false, flip: false };
-    var meter = el('div', 'meter'), fill = el('i', '', meter), lab = el('span', '', meter); lab.textContent = 'pato pego 0/' + need;
-    var pad = el('div', 'tickpad full');
-    var dw = SPR.duckW.width, dh = SPR.duckW.height;
-    return new Promise(function (res) {
-      function pop() {
-        if (done) return;
-        S.duck.x = 14 + Math.random() * (150 - dw); S.duck.y = 48 + Math.random() * (100 - dh); S.duck.flip = Math.random() < 0.5; S.duck.vis = true; sfx.quack();
-        clearTimeout(timer);
-        timer = setTimeout(function () { if (done || !S.duck.vis) return; S.duck.vis = false; o.bub.textContent = f.laugh; setTimeout(pop, 420); }, 1700);
-      }
-      function hit() {
-        if (done || !S.duck.vis) return;
-        clearTimeout(timer); n++; S.duck.vis = false; sfx.good(); fill.style.width = (n / need * 100) + '%'; lab.textContent = 'pato pego ' + n + '/' + need;
-        floatAt(S.duck.x + dw / 2, S.duck.y + dh / 2, 'pegou! 🦆', 'laugh'); part(S.duck.x + dw / 2, S.duck.y + dh / 2, 10, ['#ffd84a', '#ffffff', '#ff8a2a'], 60, 0.6);
-        if (n === 2) o.bub.textContent = f.hurt[0]; if (n === 4) o.bub.textContent = f.hurt[1];
-        if (n >= need) { done = true; o.bub.textContent = f.hurt[2]; pad.remove(); S.img = SPR.fun.pato; setTimeout(function () { funWin(f, o, S.stars + 1).then(res); }, 900); }
-        else setTimeout(pop, 480);
-      }
-      pad.addEventListener('pointerdown', function (e) {
-        e.preventDefault(); var pt = toGame(e);
-        if (S.duck.vis && pt.x > S.duck.x - 9 && pt.x < S.duck.x + dw + 9 && pt.y > S.duck.y - 9 && pt.y < S.duck.y + dh + 9) hit();
-        else { floatAt(pt.x, pt.y, 'cadê? 👀', 'miss'); }
-      });
-      S.whackHit = hit;
-      setTimeout(pop, 900);
-    });
-  }
-  function quizBattle(f) {
-    var o = funSetup(f, 'quiz'), qi = 0, done = false;
-    var box = el('div', 'chips quiz');
-    return new Promise(function (res) {
-      function ask() {
-        var q = f.quiz[qi]; o.bub.textContent = q.q; box.innerHTML = '';
-        shuffle([[q.ok, true]].concat(q.no.map(function (x) { return [x, false]; }))).forEach(function (op) {
-          var c = el('button', 'chip', box); c.textContent = op[0];
-          c.addEventListener('click', function () {
-            if (done || c.disabled) return;
-            if (op[1]) {
-              c.classList.add('ok'); sfx.good(); S.hp--; S.hitT = 0.35; part(90, 100, 14, ['#ffd84a', '#ffffff', '#ff9fbf'], 60, 0.7);
-              Array.prototype.forEach.call(box.children, function (x) { x.disabled = true; });
-              o.bub.textContent = f.hurt[qi]; qi++;
-              if (qi >= f.quiz.length) { done = true; setTimeout(function () { funWin(f, o, S.stars + 1).then(res); }, 900); }
-              else setTimeout(ask, 1300);
-            } else { c.classList.add('no'); c.disabled = true; sfx.bad(); o.bub.textContent = f.laugh; }
-          });
-        });
-      }
-      ask();
-    });
-  }
-
-  // =====================================================================
-  // capítulo 2: luta por turnos (bea + jotave contra os sentimentos ruins)
-  // =====================================================================
-  var PARTY0 = [{ name: 'bea', art: 'a bea', mhp: 60, mmp: 30, atk: 10, def: 4, spd: 9 }, { name: 'jotave', art: 'o jotave', mhp: 70, mmp: 26, atk: 11, def: 5, spd: 7 }];
-  var BEATS = { feliz: 'raiva', raiva: 'triste', triste: 'feliz' };
-  var EMO_TXT = { normal: '😐 normal', feliz: '😊 feliz', triste: '😢 triste', raiva: '😡 com raiva', furia: '🔥 furiosa' };
-  function mkUnit(b) { return { name: b.name, art: b.art, hp: b.hp || b.mhp, mhp: b.hp || b.mhp, mp: b.mmp || 0, mmp: b.mmp || 0, atk: b.atk, def: b.def, spd: b.spd, emo: b.emo || 'normal', buf: { atk: 0, def: 0, brk: 0, weak: 0 }, guard: false, down: false, hurtT: 0 }; }
-  function fam(e) { return e === 'furia' ? 'raiva' : e; }
-  function emoMult(a, d) { a = fam(a); d = fam(d); if (BEATS[a] === d) return 1.5; if (BEATS[d] === a) return 0.8; return 1; }
-  function st(x, k) {
-    var v = x[k], e = x.emo;
-    if (k === 'atk') { if (e === 'raiva') v *= 1.3; if (e === 'furia') v *= 1.4; if (x.buf.atk > 0) v *= 1.35; if (x.buf.weak > 0) v *= 0.7; }
-    if (k === 'def') { if (e === 'raiva') v *= 0.7; if (e === 'furia') v *= 0.55; if (e === 'triste') v *= 1.5; if (x.buf.def > 0) v *= 1.6; if (x.buf.brk > 0) v *= 0.6; }
-    if (k === 'spd') { if (e === 'feliz') v *= 1.4; if (e === 'triste') v *= 0.7; }
-    return v;
-  }
-  function calc(att, tgt, power) {
-    if (fam(att.emo) === 'feliz' && Math.random() < 0.1) return { d: 0, miss: true, adv: 1 };
-    var base = Math.max(2, st(att, 'atk') * 1.5 * (power || 1) - st(tgt, 'def')), adv = emoMult(att.emo, tgt.emo);
-    var d = base * adv * (0.88 + Math.random() * 0.24), crit = fam(att.emo) === 'feliz' && Math.random() < 0.3;
-    if (crit) d *= 1.5;
-    if (tgt.guard) d *= 0.5;
-    return { d: Math.max(1, Math.round(d)), crit: crit, adv: adv };
-  }
-  function swait(ms) { return new Promise(function (res) { var t = setTimeout(done, ms); R.skip = done; function done() { clearTimeout(t); if (R) R.skip = null; res(); } }); }
-  function log(text, ms) { var L = R.U.log; L.textContent = text; L.classList.remove('pop'); void L.offsetWidth; L.classList.add('pop'); return swait(ms || Math.min(2000, 800 + text.length * 18)); }
-  function cardX(p) { return R.party.indexOf(p) === 0 ? 46 : 134; }
-  function faceOf(p) { if (p.down) return 'dormindo'; if (p.hurtT > performance.now()) return 'dor'; return { feliz: 'feliz', triste: 'triste', raiva: 'raiva', furia: 'raiva' }[p.emo] || 'normal'; }
-  function refresh() {
-    if (!R || !R.U) return;
-    var U = R.U, b = R.boss;
-    U.be.className = 'emo e-' + b.emo; U.be.textContent = EMO_TXT[b.emo];
-    U.bhp.style.width = (b.hp / b.mhp * 100) + '%';
-    R.party.forEach(function (p, i) {
-      var c = U.cards[i]; c.c.classList.toggle('down', p.down);
-      var src = FACES[i + faceOf(p)]; if (c.f.getAttribute('src') !== src) c.f.setAttribute('src', src);
-      c.em.className = 'emo e-' + (p.down ? 'normal' : p.emo); c.em.textContent = p.down ? '💤 desmaiou' : EMO_TXT[p.emo];
-      c.h.style.width = (p.hp / p.mhp * 100) + '%'; c.hs.textContent = '❤ ' + p.hp + '/' + p.mhp;
-      c.m.style.width = (p.mp / p.mmp * 100) + '%'; c.ms.textContent = '💙 ' + p.mp + '/' + p.mmp;
-      c.c.classList.toggle('guard', p.guard);
-    });
-    U.seg.forEach(function (s, k) { s.className = k < R.energy ? 'on' : ''; }); U.enn.textContent = R.energy + '/10';
-  }
-  function rpgUI() {
-    clearUI();
-    var U = {};
-    U.log = el('div', 'blog'); U.log.addEventListener('click', function () { if (R && R.skip) R.skip(); });
-    U.head = el('div', 'bhead'); var bn = el('span', 'bn', U.head); bn.textContent = R.def.name; U.be = el('span', 'emo', U.head);
-    var hb = el('div', 'bar bhp', U.head); U.bhp = el('i', '', hb);
-    U.pcs = el('div', 'pcs');
-    U.cards = [0, 1].map(function (i) {
-      var c = el('div', 'pc', U.pcs), f = el('img', 'face', c), inf = el('div', 'pi', c), nm = el('div', 'pn', inf);
-      el('b', '', nm).textContent = R.party[i].name; var em = el('span', 'emo', nm);
-      var b1 = el('div', 'bar hp', inf), h = el('i', '', b1), hs = el('span', '', b1);
-      var b2 = el('div', 'bar mp', inf), m = el('i', '', b2), ms = el('span', '', b2);
-      f.setAttribute('alt', '');
-      return { c: c, f: f, em: em, h: h, hs: hs, m: m, ms: ms };
-    });
-    U.en = el('div', 'en'); el('span', 'enl', U.en).textContent = 'energia ✦'; U.seg = []; for (var k = 0; k < 10; k++) U.seg.push(el('i', '', U.en)); U.enn = el('b', '', U.en);
-    U.cmd = el('div', 'cmd');
-    R.U = U; refresh();
-  }
-  function chooseAction(i, canBack, reserved) {
-    return new Promise(function (res) {
-      var U = R.U, p = R.party[i];
-      U.cards.forEach(function (c, k) { c.c.classList.toggle('act', k === i); });
-      function head(txt) { U.cmd.innerHTML = ''; el('div', 't', U.cmd).textContent = txt; return el('div', 'grid', U.cmd); }
-      function btn(box, label, sub, fn, cls, dis) {
-        var b = el('button', 'cb' + (cls ? ' ' + cls : ''), box); el('b', '', b).textContent = label; if (sub) el('small', '', b).textContent = sub;
-        if (dis) b.disabled = true;
-        b.addEventListener('click', function () { if (b.disabled) return; sfx.tap(); fn(); }); return b;
-      }
-      function main() {
-        var box = head(i === 0 ? 'o ke a bea faz? 🎀' : 'o ke o jotave faz? 🐻');
-        btn(box, '⚔️ atacar', 'tira coração do monstro', function () { done({ kind: 'atk' }); });
-        btn(box, '✨ dons', 'gasta carinho 💙', dons);
-        btn(box, '🍪 lanchinho', 'cura e ajuda', lanches);
-        if (canBack) btn(box, '← voltar', 'muda o que a bea faz', function () { done('back'); }, 'back');
-      }
-      function dons() {
-        var box = head('dons ' + (i === 0 ? 'da bea' : 'do jotave') + ' · 💙 ' + p.mp); box.classList.add('list');
-        INV.dons[i].forEach(function (id) {
-          var d = DONS[id];
-          btn(box, d.em + ' ' + d.name + ' · ' + d.cost + '💙', d.desc, function () { pick(d.tgt, function (tg) { done({ kind: 'dom', id: id, tgt: tg, prio: id === 'cuidado' }); }, dons); }, '', p.mp < d.cost);
-        });
-        btn(box, '← voltar', '', main, 'back');
-      }
-      function lanches() {
-        var box = head('lanchinhos 🍪'); box.classList.add('list'); var any = false;
-        Object.keys(LANCHES).forEach(function (id) {
-          var n = (INV.snacks[id] || 0) - (reserved[id] || 0); if (n <= 0) return; any = true; var l = LANCHES[id];
-          btn(box, l.em + ' ' + l.name + ' ×' + n, l.desc, function () { pick(l.tgt, function (tg) { done({ kind: 'snack', id: id, tgt: tg }); }, lanches); });
-        });
-        if (!any) el('div', 'empty', box).textContent = 'acabaram os lanchinhos 😿';
-        btn(box, '← voltar', '', main, 'back');
-      }
-      function pick(kind, cb, back) {
-        if (kind === 'none' || kind === 'enemy') return cb(null);
-        if (kind === 'self') return cb(i);
-        var box = head('em kem?');
-        R.party.forEach(function (q, k) { btn(box, (k === 0 ? '🎀 ' : '🐻 ') + q.name, q.down ? '💤 desmaiou' : '❤ ' + q.hp + '/' + q.mhp, function () { cb(k); }, '', kind === 'any' ? false : q.down); });
-        btn(box, '← voltar', '', back, 'back');
-      }
-      function done(a) { U.cmd.innerHTML = ''; U.cards.forEach(function (c) { c.c.classList.remove('act'); }); res(a); }
-      main();
-      if (TESTE) R.menu = { atk: function () { done({ kind: 'atk' }); }, act: done };
-    });
-  }
-  async function commandPhase() {
-    var acts = [null, null], i = 0, reserved = {};
-    while (i < 2) {
-      if (R.party[i].down) { acts[i] = null; i++; continue; }
-      var canBack = i === 1 && !R.party[0].down;
-      R.U.log.textContent = i === 0 ? 'escolha o que a bea faz ✦' : 'agora o jotave ✦';
-      var a = await chooseAction(i, canBack, reserved);
-      if (a === 'back') { i = 0; if (acts[0] && acts[0].kind === 'snack') reserved[acts[0].id]--; acts[0] = null; continue; }
-      if (a.kind === 'snack') reserved[a.id] = (reserved[a.id] || 0) + 1;
-      acts[i] = a; i++;
-    }
-    return acts;
-  }
-  function speed(x) { return st(x, 'spd'); }
-  function pickT() { var alive = R.party.filter(function (p) { return !p.down; }); if (R.taunt > 0 && !R.party[1].down) return R.party[1]; return alive[Math.floor(Math.random() * alive.length)]; }
-  function bossPick() {
-    var d = R.def;
-    if (d.phase.charge && R.phase2) {
-      if (S.charge) { S.charge = 0; return { kind: 'all', power: 1.0, text: 'EXPLOSÃO DE RAIVA!! 💥' }; }
-      if ((R.turn - R.phaseTurn) % 3 === 1) return { kind: 'charge', text: 'a raiva tá juntando fogo… 🔥 (dica: "cuidado na rua" protege!)' };
-    }
-    var pool = d.moves.concat(R.phase2 && d.phase.add ? [d.phase.add] : []), tot = 0;
-    pool.forEach(function (m) { tot += m.w; });
-    var r = Math.random() * tot;
-    for (var k = 0; k < pool.length; k++) { r -= pool[k].w; if (r <= 0) return pool[k]; }
-    return pool[0];
-  }
-  function addEnergy(n) { R.energy = Math.max(0, Math.min(10, R.energy + n)); refresh(); }
-  function heal(q, n, quiet) { if (q.down) return 0; var v = Math.min(n, q.mhp - q.hp); q.hp += v; floatAt(cardX(q), 166, '+' + v, 'heal'); if (!quiet) sfx.heal(); refresh(); return v; }
-  function giveMp(q, n) { var v = Math.min(n, q.mmp - q.mp); q.mp += v; floatAt(cardX(q), 166, '+' + v + '💙', 'mp'); sfx.heal(); refresh(); }
-  async function hitBoss(i, power, text) {
-    var p = R.party[i], b = R.boss, r = calc(p, b, power);
-    if (r.miss) { sfx.bump(); floatAt(90, 98, 'errou', 'miss'); await log(text + ' …errou! 😅'); return; }
-    b.hp = Math.max(0, b.hp - r.d); S.hitT = 0.35; sfx.good(); part(90, 104, 12, ['#ffffff', '#ffd6e5', '#ff6f9c'], 60, 0.7);
-    floatAt(90 + (Math.random() - 0.5) * 20, 92, '-' + r.d + (r.crit ? '!' : ''), r.crit ? 'crit' : (r.adv > 1 ? 'adv' : 'hit'));
-    refresh();
-    var extra = r.crit ? ' CRÍTICO! ✨' : (r.adv > 1 ? ' (a emoção ajudou!)' : (r.adv < 1 ? ' (a emoção atrapalhou…)' : ''));
-    await log(text + ' ' + R.def.art + ' perdeu ' + r.d + ' de coração.' + extra);
-  }
-  async function hurt(p, power, emo, multi) {
-    var r = calc(R.boss, p, power);
-    if (r.miss) { floatAt(cardX(p), 164, 'desviou!', 'miss'); return; }
-    var d = r.d, toMp = 0;
-    if (p.emo === 'triste' && p.mp > 0) { toMp = Math.min(p.mp, Math.round(d * 0.3)); d -= toMp; p.mp -= toMp; }
-    p.hp = Math.max(0, p.hp - d); p.hurtT = performance.now() + 520;
-    addEnergy(1);
-    var c = R.U.cards[R.party.indexOf(p)].c; c.classList.remove('hit'); void c.offsetWidth; c.classList.add('hit');
-    sfx.hurt(); floatAt(cardX(p), 162, '-' + d + (toMp ? ' -' + toMp + '💙' : ''), 'hurt');
-    if (emo && p.hp > 0) p.emo = emo;
-    refresh(); setTimeout(refresh, 560);
-    if (p.hp <= 0) { p.down = true; p.emo = 'normal'; p.buf = { atk: 0, def: 0, brk: 0, weak: 0 }; refresh(); await log(p.art + ' desmaiou… 💤 (o arros acorda!)', 1300); }
-    else if (!multi) await swait(280);
-  }
-  async function bossAct(m) {
-    var alive = R.party.filter(function (p) { return !p.down; }); if (!alive.length) return;
-    S.lunge = 0.35;
-    if (m.kind === 'hit') { var t = pickT(); await log(m.text.replace('{t}', t.name)); await hurt(t, m.power, m.emo); }
-    else if (m.kind === 'all') { await log(m.text); for (var k = 0; k < alive.length; k++) await hurt(alive[k], m.power, m.emo, true); await swait(450); }
-    else if (m.kind === 'buff') { R.boss.buf[m.buff] = m.turns; sfx.boing(); await log(m.text); }
-    else if (m.kind === 'debuff') { var t2 = pickT(); t2.buf.brk = m.turns; sfx.bad(); refresh(); await log(m.text.replace('{t}', t2.name)); }
-    else if (m.kind === 'drain') { var t3 = pickT(), v = Math.min(m.amount, t3.mp); t3.mp -= v; floatAt(cardX(t3), 162, '-' + v + '💙', 'mp'); sfx.bad(); refresh(); await log(m.text.replace('{t}', t3.name)); }
-    else if (m.kind === 'charge') { S.charge = 1; sfx.boom(); await log(m.text, 2000); }
-    else { S.lunge = 0; await log(m.text); }
-  }
-  function setBossEmo(e) { R.boss.emo = e; R.emoT = 3; refresh(); }
-  async function doDom(i, id, tg) {
-    var p = R.party[i], q = tg != null ? R.party[tg] : null;
-    if (id === 'cuidado') { q.guard = true; sfx.heal(); refresh(); await log('a bea falou "cuidado na rua"! 🚦 ' + (tg === i ? 'ela' : q.art) + ' leva metade do dano nessa rodada'); }
-    else if (id === 'chilique') { p.emo = 'raiva'; sfx.bad(); refresh(); await log('a bea deu um chilique 😡😡😡 ficou COM RAIVA (mais ataque, menos defesa)'); }
-    else if (id === 'meliga') { sfx.chime(); addEnergy(4); await log('a bea gritou "ME LIGA BEBÊ"! 📞 +4 de energia ✦'); }
-    else if (id === 'shitzu') { q.emo = 'feliz'; sfx.hihi(); refresh(); await log('a bea deu uma risada de shitzu 🐶 ' + (tg === i ? 'ela mesma' : q.art) + ' ficou FELIZ'); }
-    else if (id === 'prova') { q.buf.atk = 3; sfx.good(); refresh(); await log('"vc vai tirar nota máxima"! 📝 o ataque ' + (tg === 0 ? 'da bea' : 'do jotave') + ' subiu'); }
-    else if (id === 'abrasso') { heal(q, 25); await log('o jotave deu um abrasso 🤗 ' + (tg === 1 ? 'nele mesmo kkk' : 'na bea') + ' (+25 de coração)'); }
-    else if (id === 'kadevos') { R.taunt = 2; p.buf.def = 2; sfx.boing(); refresh(); await log('o jotave gritou "kade vos?" 📢 o monstro só vê ele agora (defesa do jotave ↑)'); }
-    else if (id === 'duur') { setBossEmo('normal'); sfx.boing(); await log('o jotave falou "duur" 🌀 o monstro ficou confuso e voltou ao normal'); }
-    else if (id === 'lindu') { R.boss.buf.weak = 3; sfx.hihi(); await log('o jotave ficou tão lindu 🦔 que o monstro ficou sem jeito (ataque ↓)'); }
-    else if (id === 'scooby') { R.party.forEach(function (x) { if (!x.down) heal(x, 15, true); }); if (!R.party[0].down) R.party[0].emo = 'feliz'; sfx.heal(); refresh(); await log('o jotave kantou scooby do pra bea 🎤 (+15 pros dois, a bea ficou FELIZ)'); }
-  }
-  async function doSnack(i, id, tg) {
-    var q = tg != null ? R.party[tg] : null, who = i === 0 ? 'a bea' : 'o jotave';
-    if (id === 'paokeja') { heal(q, 30); await log(who + ' deu pão de keja pra ' + (tg === i ? 'si mesmo' : q.name) + ' 🧀 (+30)'); }
-    else if (id === 'arros') {
-      if (q.down) { q.down = false; q.hp = 25; q.emo = 'normal'; sfx.heal(); floatAt(cardX(q), 166, '+25', 'heal'); refresh(); await log(q.name + ' komeu arros e acordou! 🍚 tem ke kome mais arros'); }
-      else { heal(q, 25); await log(q.name + ' komeu arros 🍚 (+25)'); }
-    }
-    else if (id === 'cokie') { heal(q, 40); q.emo = 'feliz'; refresh(); await log('cokie kom leite quente pra ' + q.name + ' 🍪 (+40 e ficou FELIZ)'); }
-    else if (id === 'macarrao') { heal(q, 999); await log('macarrao kom salsicha pra ' + q.name + ' 🍝 coração cheinho!'); }
-    else if (id === 'sorvete') { giveMp(q, 15); await log(q.name + ' tomou sorvete 🍦 (+15 de carinho)'); }
-    else if (id === 'milk') { giveMp(q, 30); await log(q.name + ' tomou milksheika di pessaga 🥤 (+30 de carinho)'); }
-    else if (id === 'pato') { setBossEmo('triste'); sfx.quack(); await log(who + ' mandou a figurinha do pato 🦆 "esse pato tá atrás de você…." o monstro ficou TRISTE'); }
-  }
-  async function impalaRun() {
-    sfx.boom(); S.car = performance.now(); S.shake = 1.3; await log('IMPALA 70 PRETI!!! 🚗💨', 900);
-    var d = Math.round(64 + Math.random() * 14); R.boss.hp = Math.max(0, R.boss.hp - d); S.hitT = 0.7; S.flash = 0.8; sfx.boom();
-    part(90, 110, 50, ['#ffffff', '#ffd84a', '#ff6f9c', '#141218'], 120, 1.2, 6);
-    floatAt(90, 92, '-' + d + '!!', 'crit');
-    R.party.forEach(function (p) { if (!p.down) p.emo = 'feliz'; }); refresh();
-    await log('vocês passaram de impala por cima do monstro! ' + R.def.art + ' perdeu ' + d + ' de coração e vocês ficaram FELIZES 😊', 2200);
-  }
-  function followUp(i) {
-    if (R.energy < 3 || R.boss.hp <= 0) return Promise.resolve();
-    var partner = R.party[1 - i], opts = [];
-    if (!partner.down) opts.push({ id: 'chama', label: '📞 chama ' + (i === 0 ? 'o jotave' : 'a bea'), sub: '3 ✦ · ' + (i === 0 ? 'ele' : 'ela') + ' ataca junto, mais forte' });
-    if (INV.duplas.indexOf('kakau') >= 0 && !partner.down) opts.push({ id: 'kakau', label: '🍫 dupla do kakau', sub: '3 ✦ · os dois atacam e a defesa do monstro cai' });
-    if (INV.especial.indexOf('impala') >= 0 && R.energy >= 10) opts.push({ id: 'impala', label: '🚗 IMPALA 70 PRETI', sub: '10 ✦ · ATAQUE ESPECIAL!!', cls: 'sp' });
-    if (!opts.length) return Promise.resolve();
-    return new Promise(function (res) {
-      var cover = el('div', 'tapcover dim'), box = el('div', 'fup');
-      el('div', 't', box).textContent = 'DUPLA! ✦ energia ' + R.energy;
-      opts.forEach(function (o) { var b = el('button', 'cb' + (o.cls ? ' ' + o.cls : ''), box); el('b', '', b).textContent = o.label; el('small', '', b).textContent = o.sub; b.addEventListener('click', function () { close(); run(o.id).then(res); }); });
-      var no = el('button', 'cb back', box); el('b', '', no).textContent = 'agora não';
-      no.addEventListener('click', function () { close(); res(); });
-      function close() { sfx.tap(); cover.remove(); box.remove(); if (R) R.fup = null; }
-      if (TESTE) R.fup = function (id) { if (id) { close(); run(id).then(res); } else { close(); res(); } };
-    });
-    async function run(id) {
-      if (id === 'chama') { addEnergy(-3); await hitBoss(1 - i, 1.3, i === 0 ? 'a bea chamou o jotave! 📞' : 'o jotave chamou a bea! 📞'); }
-      else if (id === 'kakau') { addEnergy(-3); await log('dupla do kakau!! 🍫 a franjatortinhadechoklatu e o cabeludecacau100%amargo atacam juntos!', 1500); await hitBoss(0, 0.9, 'franja tortinha!'); if (R.boss.hp > 0) { await hitBoss(1, 0.9, 'cabeludo de cacau!'); R.boss.buf.brk = 2; } }
-      else if (id === 'impala') { addEnergy(-10); await impalaRun(); }
-    }
-  }
-  async function partyAct(i, a) {
-    var p = R.party[i];
-    if (a.kind === 'atk') { await hitBoss(i, 1, p.art + ' ataca!'); if (R.boss.hp > 0) await followUp(i); return; }
-    if (a.kind === 'dom') {
-      var d = DONS[a.id];
-      if (p.mp < d.cost) { await log(p.art + ' tá sem carinho pra isso… 😿'); return; }
-      if (a.tgt != null && a.tgt !== i && R.party[a.tgt].down && a.id !== 'cuidado') a.tgt = i;
-      p.mp -= d.cost; refresh(); await doDom(i, a.id, a.tgt); return;
-    }
-    if (!INV.snacks[a.id]) { await log('acabou esse lanchinho… 😿'); return; }
-    if (a.tgt != null && R.party[a.tgt].down && a.id !== 'arros') a.tgt = i;
-    INV.snacks[a.id]--; await doSnack(i, a.id, a.tgt);
-  }
-  async function checkPhase() {
-    var d = R.def, b = R.boss;
-    if (R.phase2 || b.hp <= 0 || b.hp > b.mhp / 2) return;
-    R.phase2 = true; R.phaseTurn = R.turn;
-    S.flash = 0.7; S.shake = 0.7; sfx.boom();
-    for (var k = 0; k < d.phase.lines.length; k++) await log(d.phase.lines[k], 1700);
-    if (d.phase.emo) { b.emo = d.phase.emo; R.emoT = 0; refresh(); }
-    if (d.phase.tip) await log(d.phase.tip, 1700);
-  }
-  function endTurn() {
-    R.turn++;
-    [R.boss].concat(R.party).forEach(function (x) { x.guard = false; Object.keys(x.buf).forEach(function (k) { if (x.buf[k] > 0) x.buf[k]--; }); });
-    if (R.taunt > 0) R.taunt--;
-    if (R.emoT > 0) { R.emoT--; if (R.emoT === 0) R.boss.emo = R.phase2 && R.def.phase.emo ? R.def.phase.emo : R.def.emo; }
-    refresh();
-  }
-  async function resolveTurn(acts) {
-    var list = [];
-    acts.forEach(function (a, i) { if (a) list.push({ who: i, a: a, s: speed(R.party[i]) + (a.prio ? 100 : 0) + Math.random() }); });
-    list.push({ who: 'boss', a: bossPick(), s: speed(R.boss) + Math.random() });
-    list.sort(function (x, y) { return y.s - x.s; });
-    for (var k = 0; k < list.length; k++) {
-      var it = list[k];
-      if (it.who === 'boss') await bossAct(it.a);
-      else if (!R.party[it.who].down) await partyAct(it.who, it.a);
-      if (R.boss.hp <= 0) { R.over = 'win'; break; }
-      if (R.party.every(function (p) { return p.down; })) { R.over = 'lose'; break; }
-      await checkPhase();
-    }
-    endTurn();
-  }
-  function setupRpg(d) {
-    R = { def: d, boss: mkUnit({ name: d.name, art: d.art, hp: d.hp, atk: d.atk, def: d.def, spd: d.spd, emo: d.emo }), party: [mkUnit(PARTY0[0]), mkUnit(PARTY0[1])],
-          energy: 3, turn: 0, over: null, phase2: false, phaseTurn: 0, taunt: 0, emoT: 0, skip: null };
-    S.scene = 'rpg'; S.img = SPR.rpg[d.spr]; S.gone = 0; S.parts = []; S.charge = 0; S.car = 0; S.flash = 0.6; S.hitT = 0; S.lunge = 0;
-    rpgUI();
-  }
-  function loseCard() { return card('<b>vocês desmaiaram… 💤</b><br><br>ei, tá tudo bem.<br>a gente tenta de novo, junto 🤍', 'tentar de novo ▶'); }
-  async function rpgBattle(idx) {
-    var d = RPGB[idx], snap = JSON.stringify(INV.snacks);
-    for (;;) {
-      setupRpg(d); sfx.boom(); S.shake = 0.8;
-      for (var k = 0; k < d.intro.length; k++) await log(d.intro[k], 1700);
-      if (d.tip) await log(d.tip, 1900);
-      while (!R.over) { var acts = await commandPhase(); await resolveTurn(acts); }
-      if (R.over === 'win') break;
-      INV.snacks = JSON.parse(snap);
-      await loseCard();
-    }
-    R.U.cmd.innerHTML = '';
-    sfx.win(); part(90, 104, 50, ['#d9cfd4', '#ffffff', '#ff9fbf'], 100, 1.4, 6);
-    var t0 = performance.now(); (function fd(now) { S.gone = Math.min(1, (now - t0) / 1000); if (S.gone < 1) requestAnimationFrame(fd); })(t0);
-    for (k = 0; k < d.defeat.length; k++) await log(d.defeat[k], 1900);
-    S.pieces = idx + 1; S.clearedB[idx] = true; sfx.piece();
-    clearUI(); await banner('pedaço do coração recuperado! ' + (idx + 1) + '/4 🤍', 2000);
-  }
-
-  // =====================================================================
   // capítulo 2: o caminho dos sentimentos
   // =====================================================================
   function renderB() {
-    clearUI(true); S.scene = 'mapB';
+    clearUI(true, function () { openHelp('bad'); }); S.scene = 'mapB';
     PLACESB.forEach(function (pl, i) { var l = el('div', 'lbl' + (S.clearedB[i] ? ' done' : '')); l.textContent = (S.clearedB[i] ? '♥ ' : '') + pl; l.style.left = u(LABELSB[i][0]); l.style.top = u(LABELSB[i][1]); });
   }
   async function walkB(i, mem) {
@@ -2031,69 +2748,224 @@ function chestP(open) {
   }
 
   // =====================================================================
+  // final: o coração inteiro de novo e os campos dos sonhos
+  // =====================================================================
+  var CAMPN = { start: [90, 300], mid: [90, 236], door: [90, 184], impala: [140, 200] };
+  var CAMPE = [['start', 'mid'], ['mid', 'door'], ['mid', 'impala'], ['impala', 'door']];
+  var CASAN = { entrada: [90, 312], mesa: [90, 214], esq: [34, 214], dir: [146, 214], cama: [36, 136], cozinha: [146, 120], janela: [90, 128], carrinho: [56, 286] };
+  var CASAE = [['entrada', 'mesa'], ['mesa', 'esq'], ['mesa', 'dir'], ['esq', 'cama'], ['dir', 'cozinha'], ['esq', 'carrinho'], ['carrinho', 'entrada'], ['cama', 'janela'], ['cozinha', 'janela']];
+  var HOTC = { door: [58, 110, 64, 76], impala: [114, 156, 50, 30] };
+  var HOTH = { mesa: [60, 158, 60, 46], cama: [6, 56, 60, 62], cozinha: [108, 54, 70, 42], janela: [62, 0, 56, 48], carrinho: [8, 240, 76, 38] };
+  function gpath(N, E, from, to) {   // caminho mais curto (pela distância de verdade)
+    if (from === to) return [from];
+    var dist = {}, prev = {}, done = {}, keys = Object.keys(N);
+    keys.forEach(function (k) { dist[k] = Infinity; }); dist[from] = 0;
+    for (;;) {
+      var cur = null; keys.forEach(function (k) { if (!done[k] && dist[k] < Infinity && (cur === null || dist[k] < dist[cur])) cur = k; });
+      if (cur === null || cur === to) break;
+      done[cur] = true;
+      E.forEach(function (e) { var m = e[0] === cur ? e[1] : (e[1] === cur ? e[0] : null); if (!m || done[m]) return; var w = Math.hypot(N[m][0] - N[cur][0], N[m][1] - N[cur][1]); if (dist[cur] + w < dist[m]) { dist[m] = dist[cur] + w; prev[m] = cur; } });
+    }
+    if (dist[to] === Infinity) return null;
+    var path = [], c = to; while (c !== undefined) { path.unshift(c); c = prev[c]; } return path;
+  }
+  function gwalk(N, E, to, speed) {
+    var path = gpath(N, E, D.node, to); if (!path) return Promise.resolve();
+    var pts = [[S.hero.x, S.hero.y]]; path.slice(1).forEach(function (n) { pts.push(N[n]); });
+    return walkPoly(pts, speed).then(function () { D.node = to; });
+  }
+  function hotAt(H2, pt) { for (var k in H2) { var r = H2[k]; if (pt.x >= r[0] && pt.x <= r[0] + r[2] && pt.y >= r[1] && pt.y <= r[1] + r[3]) return k; } return null; }
+  function futureCard(id) {
+    var f = FUTURO[id];
+    return new Promise(function (res) {
+      var cover = el('div', 'tapcover dim'), d = el('div', 'memo dream');
+      el('h3', '', d).textContent = '✦ lembrança que ainda não existe ✦';
+      el('div', 'fe', d).textContent = f.em;
+      f.lines.forEach(function (l) { el('div', 'fl', d).textContent = l; });
+      el('div', 'said', d).textContent = f.said[0] === 'você' ? 'porque um dia você disse:' : 'porque um dia eu disse:';
+      el('div', 'q', d).textContent = '“' + f.said[1] + '”';
+      el('div', 'd', d).textContent = f.said[2] + ' · toque pra seguir';
+      sfx.chime(); D.seen[id] = true;
+      var ok = false; setTimeout(function () { ok = true; }, 900 * TS);
+      function adv() { if (!ok) return; ok = false; sfx.tap(); cover.remove(); d.classList.add('out'); setTimeout(function () { d.remove(); res(); }, 260 * TS); }
+      cover.addEventListener('click', adv); d.addEventListener('click', adv);
+    });
+  }
+  async function healScene() {
+    clearUI(); Music.stop(1.4);
+    S.scene = 'heal'; S.heal = performance.now(); S.parts = []; S.flash = 0; sfx.piece();
+    await wait(1700); S.flash = 1.1; sfx.chime();
+    await wait(1700);
+    await sayAll(ENDING, 'jotave');
+    S.fadeC = '255,255,255'; await fade(1, 1300);
+    await campos();
+  }
+  async function campos() {
+    S.scene = 'campos'; S.parts = []; S.trail = null; D.where = 'campos'; D.node = 'start'; D.busy = true;
+    S.hero.x = 90; S.hero.y = 336; S.hero.dir = 1; S.hero.walk = false;
+    clearUI(); Music.play('sonhos');
+    var tt = el('div', 'dtitle'); tt.innerHTML = 'campos dos sonhos<span>✦</span>';
+    await fade(0, 1800);
+    await wait(2600); tt.classList.add('out'); await wait(900); tt.remove();
+    S.fadeC = '12,6,16';
+    await walkPoly([[90, 336], CAMPN.start], 26);
+    await sayAll(DREAM1, 'jotave');
+    await new Promise(function (finish) {
+      function tag(txt, x, y, id) { var t = el('div', 'maptag dtag'); t.textContent = txt; t.style.left = u(x); t.style.top = u(y); t.addEventListener('click', function (e) { e.stopPropagation(); if (!D.busy) D.go(id); }); }
+      function render() {
+        clearUI();
+        var tap = el('div', 'tapmap');
+        tap.addEventListener('click', function (e) { if (D.busy) return; var h = hotAt(HOTC, toGame(e)); if (h) D.go(h); });
+        tag('🏡 kasinha', 90, 104, 'door'); tag('🚘 impala' + (D.seen.impala ? '' : ' ✦'), 139, 148, 'impala');
+        el('div', 'dtip').textContent = 'toque na kasinha pra entrar 🏡';
+      }
+      D.go = async function (id) {
+        if (D.busy) return; D.busy = true; sfx.tap();
+        ui.querySelectorAll('.dtag,.dtip').forEach(function (x) { x.style.opacity = 0.4; });
+        await gwalk(CAMPN, CAMPE, id, 32);
+        if (id === 'door') { finish(); return; }
+        await futureCard(id);
+        D.busy = false; render();
+      };
+      D.busy = false; render();
+    });
+    D.busy = true; clearUI(); sfx.open();
+    await fade(1, 900);
+    await casa();
+  }
+  async function casa() {
+    S.scene = 'casa'; S.parts = []; D.where = 'casa'; D.node = 'entrada'; D.busy = true;
+    S.hero.x = CASAN.entrada[0]; S.hero.y = CASAN.entrada[1]; S.hero.dir = 1; S.hero.walk = false;
+    S.trail = [[S.hero.x, S.hero.y, 1]];
+    clearUI();
+    await fade(0, 1000);
+    await wait(500);
+    D.echoMode = 'full'; D.echo = performance.now();
+    await gwalk(CASAN, CASAE, 'mesa', 24);   // poucos passinhos… e os ursinhos vêm junto
+    await wait(1800);
+    await sayAll(DREAM2, 'jotave');
+    for (;;) {
+      var yes = await letterPrompt();
+      if (yes) { var r = await showLetter(); if (r !== 'kasinha') return; }
+      else await say(DREAM_NAUM, 'jotave');
+      await roam();
+    }
+  }
+  function roam() {
+    return new Promise(function (finish) {
+      function render() {
+        clearUI();
+        var tap = el('div', 'tapmap');
+        tap.addEventListener('click', function (e) { if (D.busy) return; var h = hotAt(HOTH, toGame(e)); if (h) D.go(h); });
+        var left = ['cama', 'cozinha', 'carrinho', 'janela'].filter(function (k) { return !D.seen[k]; }).length;
+        el('div', 'dtip').textContent = left ? 'toque nas koisinha brilhando ✦ · a carta tá na mesa 💌' : 'a carta tá te esperando na mesa 💌';
+      }
+      D.go = async function (id) {
+        if (D.busy) return; D.busy = true; sfx.tap();
+        var tip = ui.querySelector('.dtip'); if (tip) tip.style.opacity = 0.35;
+        if (id === 'carrinho' && !D.seen.carrinho) { D.echoMode = 'cubs'; D.echoEnd = 4.2; D.echo = performance.now(); }   // os filhotinhos vêm junto até o carrinho
+        await gwalk(CASAN, CASAE, id, 34);
+        if (id === 'mesa') { finish(); return; }
+        await futureCard(id);
+        D.busy = false; render();
+      };
+      D.busy = false; render();
+    });
+  }
+  function letterPrompt() {
+    return new Promise(function (res) {
+      clearUI(); D.busy = true;
+      var cover = el('div', 'tapcover dim'), box = el('div', 'ask');
+      el('div', 'env', box).textContent = '💌';
+      el('div', 'q', box).innerHTML = 'Deseja ler carta de:<br><b>Jotave</b>';
+      var row = el('div', 'row', box), no = el('button', 'btn alt', row), yes = el('button', 'btn', row);
+      no.textContent = 'Naum'; yes.textContent = 'sinhe';
+      var t0 = performance.now(), done = false; sfx.memo();
+      function pick(v) { if (done || performance.now() - t0 < 450 * TS) return; done = true; sfx.tap(); cover.remove(); box.classList.add('out'); setTimeout(function () { box.remove(); res(v); }, 240 * TS); }
+      no.addEventListener('click', function () { pick(false); }); yes.addEventListener('click', function () { pick(true); });
+    });
+  }
+  function showLetter() {
+    return new Promise(function (res) {
+      S.scene = 'letter'; clearUI(); D.read = true; sfx.open();
+      var L = el('div', 'letter');
+      el('div', 'lh', L).textContent = LETTER_HEAD;
+      el('div', 'lb', L).textContent = LETTER;
+      el('div', 'ls', L).textContent = LETTER_SIGN;
+      var more = el('div', 'more'); more.textContent = 'continua ↓';
+      L.addEventListener('scroll', function () { more.style.opacity = (L.scrollTop + L.clientHeight >= L.scrollHeight - 40) ? '0' : ''; }, { passive: true });
+      var bt = el('div', 'lbtns');
+      var back = el('button', 'btn', bt); back.textContent = 'voltar pra conversa 💬';
+      var row = el('div', 'lrow', bt);
+      var home = el('button', 'btn alt', row); home.textContent = '🏡 ficar na kasinha';
+      var again = el('button', 'btn alt', row); again.textContent = '↺ jogar de novo';
+      again.addEventListener('click', function () { location.reload(); });
+      home.addEventListener('click', function () { sfx.tap(); S.scene = 'casa'; clearUI(); res('kasinha'); });
+      back.addEventListener('click', function () {
+        try { window.close(); } catch (e) {}
+        setTimeout(function () { location.href = './'; }, 300);
+      });
+    });
+  }
+
+  // =====================================================================
   // roteiro
   // =====================================================================
   async function main() {
-    clearUI();
+    clearUI(); S.scene = 'title';
     var tt = el('div', 'title'); tt.innerHTML = 'missão<br>coração';
     el('div', 'sub').textContent = 'um joguinho do jotave pra verdoka 🤍';
     await button('começar ▶', 214);
     A.unlock();
-    // prólogo: o coração quebra
-    if (!(TESTE && /cap2/.test(location.search))) {
+    var Q = location.search, jump = TESTE ? (/sonho/.test(Q) ? 'sonho' : (/final/.test(Q) ? 'final' : (/cap2/.test(Q) ? 'cap2' : ''))) : '';
+    if (!jump) {
+      // prólogo: o coração quebra
       S.scene = 'prologo'; S.pro = { k: 0, t: performance.now() }; S.parts = []; clearUI();
+      await wait(500);
       await sayAll(PROLOGO, null);
-      S.pro = { k: 1, t: performance.now() }; S.flash = 0.9; S.shake = 0.8; sfx.boom(); await wait(1100);
-      S.pro = { k: 2, t: performance.now() }; sfx.bad(); await wait(1600);
+      S.pro = { k: 1, t: performance.now() }; S.flash = 0.9; S.shake = 0.8; sfx.boom(); await wait(1300);
+      S.pro = { k: 2, t: performance.now() }; sfx.bad(); await wait(1900);
       await sayAll(PROLOGO2, null);
       await fade(1); S.scene = 'mapA'; S.parts = []; await fade(0);
+      // capítulo 1
+      clearUI(); Music.play('mapa');
+      await sayAll(INTRO, 'jotave');
+      await card(MAPHELP, 'bora ▶');
+      await exploreA();
+    } else {
+      A1.done = A1.done.map(function () { return true; }); A1.opened = [true, true, true]; S.stars = 8; A1.node = 'portal';
+      FUN.forEach(function (f) { grant(f.reward); }); BAUS.forEach(function (b) { b.items.forEach(grant); });
+      TUT.funCard = true; TUT.brincar = true;
     }
-    // capítulo 1
-    S.scene = 'mapA'; clearUI();
-    if (TESTE && /cap2/.test(location.search)) { A1.done = A1.done.map(function () { return true; }); A1.opened = [true, true, true]; S.stars = 8; FUN.forEach(function (f) { grant(f.reward); }); BAUS.forEach(function (b) { b.items.forEach(grant); }); A1.node = 'portal'; }
-    else {
-    await sayAll(INTRO, 'jotave');
-    await card(MAPHELP, 'bora ▶');
-    await exploreA();
-    }
+    if (jump === 'sonho') { S.pieces = 4; await healScene(); return; }
     // portal
-    clearUI(); await sayAll(PORTAL, 'jotave');
+    clearUI(); Music.play('caminho');
+    if (jump !== 'final') await sayAll(PORTAL, 'jotave');
     await fade(1);
     S.hero.wp = 0; S.hero.x = WPB[0][0]; S.hero.y = WPB[0][1]; S.hero.dir = 1; S.parts = []; S.targetB = 0;
     renderB(); S.scene = 'mapB';
     await fade(0);
     // capítulo 2
-    for (var i = 0; i < 3; i++) {
-      renderB(); S.targetB = i; await wait(300);
-      await walkB(i, MEMS_B[i]);
-      if (i === 0) await card(RPGHELP, 'entendi ▶');
-      await rpgBattle(i);
+    if (jump === 'final') { S.pieces = 3; S.clearedB = [true, true, true, false]; S.hero.wp = NODESB[2]; S.hero.x = WPB[NODESB[2]][0]; S.hero.y = WPB[NODESB[2]][1]; }
+    else {
+      for (var i = 0; i < 3; i++) {
+        renderB(); S.targetB = i; await wait(300);
+        await walkB(i, MEMS_B[i]);
+        if (i === 0) await card(HELP.bad, 'entendi ▶');
+        await battle(RPGB[i], 'bad');
+        S.pieces = i + 1; S.clearedB[i] = true;
+        renderB(); Music.play('caminho'); sfx.piece();
+        await banner('pedaço do coração recuperado! ' + (i + 1) + '/4 🤍', 2600);
+      }
     }
     renderB(); S.targetB = 3; await wait(300);
-    await walkB(3, MEMS_B[3]);
-    clearUI(); await sayAll(PREFINAL, 'jotave');
-    await wordsBattle(FINAL);
+    await walkB(3, null);
+    clearUI(); Music.play('final');
+    await sayAll(PREFINAL, 'jotave');
+    await card(HELP.final, 'tô pronta ▶');
+    await battle(FINAL, 'final');
     S.pieces = 4; S.clearedB[3] = true;
-    // final
-    clearUI(); S.scene = 'ending'; S.parts = []; sfx.chime();
-    await wait(900);
-    await sayAll(ENDING, 'jotave');
-    await button('abrir carta 💌', 238);
-    S.scene = 'letter'; clearUI();
-    var L = el('div', 'letter');
-    el('div', 'lh', L).textContent = LETTER_HEAD;
-    el('div', 'lb', L).textContent = LETTER;
-    el('div', 'ls', L).textContent = LETTER_SIGN;
-    var more = el('div', 'more'); more.textContent = 'continua ↓';
-    L.addEventListener('scroll', function () { more.style.opacity = (L.scrollTop + L.clientHeight >= L.scrollHeight - 40) ? '0' : ''; }, { passive: true });
-    var bt = el('div', 'lbtns');
-    var again = el('button', 'btn alt', bt); again.textContent = '↺ jogar de novo';
-    var back = el('button', 'btn', bt); back.textContent = 'voltar pra conversa 💬';
-    again.addEventListener('click', function () { location.reload(); });
-    back.addEventListener('click', function () {
-      try { window.close(); } catch (e) {}
-      setTimeout(function () { location.href = './'; }, 300);
-    });
+    await healScene();
   }
 
   // ---------- só visualização ----------
@@ -2101,14 +2973,41 @@ function chestP(open) {
   document.addEventListener('dragstart', function (e) { e.preventDefault(); });
   document.addEventListener('copy', function (e) { e.preventDefault(); });
   document.addEventListener('keydown', function (e) { var k = (e.key || '').toLowerCase(); if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p')) e.preventDefault(); });
+  // o som volta sozinho depois de trocar de app (alguns celulares pausam o áudio)
+  document.addEventListener('pointerdown', function () { try { if (A.ctx && A.ctx.state !== 'running' && !document.hidden) A.ctx.resume(); } catch (e) {} }, { passive: true });
+  // tocar no fundo durante a luta passa o texto
+  ui.addEventListener('click', function (e) { if (e.target === ui && R && R.skip && S.scene === 'battle') R.skip(); });
 
   if (TESTE) window.__T = {
-    st: function () { return { scene: S.scene, node: A1.node, busy: A1.busy, done: A1.done.slice(), opened: A1.opened.slice(), stars: S.stars, pieces: S.pieces, mech: S.mech,
-      duck: !!(S.duck && S.duck.vis), rpg: R ? { over: R.over, energy: R.energy, bhp: R.boss.hp, turn: R.turn, fup: !!R.fup, party: R.party.map(function (p) { return [p.hp, p.mp, p.emo, p.down]; }) } : null }; },
+    st: function () { return {
+      scene: S.scene, node: A1.node, busy: A1.busy, done: A1.done.slice(), opened: A1.opened.slice(), stars: S.stars, pieces: S.pieces, music: MUS.cur,
+      rpg: R ? { kind: R.kind, id: R.def.id, over: R.over, energy: R.energy, bhp: R.boss.hp, bmhp: R.boss.mhp, bemo: R.boss.emo, turn: R.turn, fup: !!R.fup, choose: !!R.choose, truth: !!R.truth,
+        mems: R.mems, quizI: R.quizI, hidden: R.hidden, party: R.party.map(function (p) { return [p.hp, p.mp, p.emo, p.down]; }) } : null,
+      dream: { where: D.where, node: D.node, busy: D.busy, seen: Object.keys(D.seen), read: D.read, echo: !!D.echo, trail: S.trail ? S.trail.length : 0 }
+    }; },
     go: function (id) { if (A1.go) A1.go(id); }, route: function (id) { return route(id); },
-    whack: function () { if (S.whackHit) S.whackHit(); }, tick: function () { if (S.tickHit) S.tickHit(); },
     fup: function (id) { if (R && R.fup) R.fup(id); }, skip: function () { if (R && R.skip) R.skip(); },
-    weak: function () { if (R) R.party.forEach(function (p) { p.hp = 1; }); refresh(); }
+    weak: function () { if (R) R.party.forEach(function (p) { p.hp = 1; p.persisted = true; }); refresh(); },
+    truth: function (w) { if (R && R.truth) R.truth(w); },
+    good: function () { if (!R) return []; if (R.def.quiz) { var q = R.def.quiz[R.quizI]; return q ? [q.ok] : []; } return R.def.acts ? R.def.acts.good.map(function (x) { return x[0]; }) : []; },
+    dgo: function (id) { if (D.go) D.go(id); },
+    songs: function () { return Object.keys(SONGS).map(function (k) { var s = SONGS[k]; if (!s.ev) buildSong(s); return [k, s.len, s.tracks.map(function (t) { return t.len; }), s.ev.length]; }); },
+    render: function (name, sec) {
+      var s = SONGS[name]; if (!s.ev) buildSong(s);
+      var sr = 22050, c = new OfflineAudioContext(1, Math.ceil(sr * sec), sr), spb = 60 / s.bpm;
+      var bus = c.createGain(), lp = c.createBiquadFilter(), mus = c.createGain(), master = c.createGain();
+      lp.type = 'lowpass'; lp.frequency.value = s.lp || 3000; mus.gain.value = 0.5; master.gain.value = 0.9;
+      bus.connect(lp); lp.connect(mus); mus.connect(master); master.connect(c.destination);
+      var dly = c.createDelay(1), fb = c.createGain(), lp2 = c.createBiquadFilter(), send = c.createGain();
+      dly.delayTime.value = 0.27; fb.gain.value = 0.33; lp2.type = 'lowpass'; lp2.frequency.value = 2400; send.gain.value = s.wet || 0;
+      dly.connect(lp2); lp2.connect(fb); fb.connect(dly); lp2.connect(mus); send.connect(dly);
+      var keep = A.noise, nb = c.createBuffer(1, Math.floor(sr * 0.3), sr), nd = nb.getChannelData(0); for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+      A.noise = nb;
+      var loopSec = s.len * spb;
+      for (var L = 0; L * loopSec < sec; L++) s.ev.forEach(function (e) { var t = L * loopSec + e.t * spb + 0.05; if (t < sec) playNote(e, t, spb, c, bus, send); });
+      A.noise = keep;
+      return c.startRendering().then(function (buf) { var d = buf.getChannelData(0), pk = 0, ss = 0; for (var j = 0; j < d.length; j++) { var v = Math.abs(d[j]); if (v > pk) pk = v; ss += d[j] * d[j]; } return { peak: +pk.toFixed(3), rms: +Math.sqrt(ss / d.length).toFixed(4), loopSec: +loopSec.toFixed(1) }; });
+    }
   };
   main();
 })();
